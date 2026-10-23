@@ -8,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectInquiryController;
 use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +19,9 @@ Route::get('/projects/{slug}', [ProjectController::class, 'show'])->where('slug'
 
 Route::get('/team', TeamController::class)->name('team');
 Route::get('/contact', ContactController::class)->name('contact');
+
+Route::get('/start-a-project', [ProjectInquiryController::class, 'create'])->name('project-inquiry.create');
+Route::post('/start-a-project', [ProjectInquiryController::class, 'store'])->middleware('throttle:inquiries')->name('project-inquiry.store');
 
 /*
 | Sign-in, sign-out, password reset and two-factor endpoints are registered

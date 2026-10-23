@@ -32,7 +32,8 @@ return [
         'disciplines' => ['Architecture', 'Engineering', 'Construction'],
         'lead' => 'We design, engineer and build spaces, structures and environments created for lasting impact — with one team accountable from first sketch to final handover.',
         'primary_cta' => ['label' => 'Explore our projects', 'anchor' => 'projects'],
-        'secondary_cta' => ['label' => 'Start a project', 'anchor' => 'contact'],
+        // A `route` key links to a dedicated page instead of the `anchor` section.
+        'secondary_cta' => ['label' => 'Start a project', 'anchor' => 'contact', 'route' => 'project-inquiry.create'],
         'slide_interval' => 7000,
         'slides' => [
             ['image' => 'hero-architecture', 'label' => 'Architecture', 'caption' => 'Form shaped by purpose', 'alt' => 'Symmetrical glass towers rising into an overcast sky'],

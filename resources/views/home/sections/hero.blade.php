@@ -82,7 +82,7 @@
 
             <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-hero-animate data-reveal-delay="4">
                 <x-button :href="'#'.$hero['primary_cta']['anchor']" variant="light">{{ $hero['primary_cta']['label'] }}</x-button>
-                <x-button :href="'#'.$hero['secondary_cta']['anchor']" variant="outline-light">{{ $hero['secondary_cta']['label'] }}</x-button>
+                <x-button :href="isset($hero['secondary_cta']['route']) ? route($hero['secondary_cta']['route']) : '#'.$hero['secondary_cta']['anchor']" variant="outline-light">{{ $hero['secondary_cta']['label'] }}</x-button>
             </div>
         </div>
     </div>

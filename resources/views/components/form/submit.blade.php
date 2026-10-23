@@ -1,13 +1,25 @@
 @props([
     // Label shown while the request is in flight (see resources/js/portal/submit-state.js).
     'busyLabel' => null,
+    // Matches the x-button variants: "dark" on paper surfaces, "primary" (brass) on ink surfaces.
+    'variant' => 'dark',
 ])
+
+@php
+    $variants = [
+        'dark' => 'bg-ink text-paper hover:bg-graphite disabled:bg-graphite',
+        'primary' => 'bg-brass text-ink hover:bg-paper disabled:bg-brass/70',
+    ];
+@endphp
 
 <button
     type="submit"
     data-submit-button
     @if ($busyLabel) data-busy-label="{{ $busyLabel }}" @endif
-    {{ $attributes->class('group inline-flex min-h-13 w-full items-center justify-center gap-4 bg-ink px-7 text-[0.78rem] font-medium tracking-[0.16em] text-paper uppercase transition-colors duration-300 hover:bg-graphite disabled:cursor-wait disabled:bg-graphite') }}
+    {{ $attributes->class([
+        'group inline-flex min-h-13 w-full items-center justify-center gap-4 px-7 text-[0.78rem] font-medium tracking-[0.16em] uppercase transition-colors duration-300 disabled:cursor-wait',
+        $variants[$variant] ?? $variants['dark'],
+    ]) }}
 >
     <span data-submit-label>{{ $slot }}</span>
     <x-icon name="arrow-right" class="size-4 shrink-0 transition-transform duration-500 ease-architect group-hover:translate-x-1 group-aria-busy:hidden" />

@@ -30,7 +30,7 @@
             </h2>
             <p class="mt-8 max-w-xl text-base leading-relaxed text-paper/75 sm:text-lg" data-reveal data-reveal-delay="3">{{ $cta['text'] }}</p>
             <div class="mt-10" data-reveal data-reveal-delay="4">
-                <x-button :href="$email ? 'mailto:'.$email.'?subject='.rawurlencode('New project enquiry') : route('contact')" variant="primary" class="w-full sm:w-auto">{{ $cta['button'] }}</x-button>
+                <x-button :href="route('project-inquiry.create')" variant="primary" class="w-full sm:w-auto">{{ $cta['button'] }}</x-button>
             </div>
         </div>
 

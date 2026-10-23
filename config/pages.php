@@ -51,6 +51,35 @@ return [
         'title' => ['Want to chat', 'further?'],
         'intro' => 'We’d love to hear from you. Have a project in mind? Send us a message.',
         'button' => 'Send a message',
+        'project_button' => 'Start a project',
+    ],
+
+    'project_inquiry' => [
+        'meta' => [
+            'title' => 'Start a Project — Foundrio Design & Consultant',
+            'description' => 'Tell Foundrio Design & Consultant about your architecture, interior design, construction or renovation project in Bangladesh.',
+        ],
+        'eyebrow' => 'Start a project',
+        'title' => ['Tell us about', 'your project.'],
+        'intro' => 'Share your requirements — what you want to build, your budget and your timeline — and our team will review your brief and get in touch.',
+
+        'steps_title' => 'What happens next',
+        'steps' => [
+            ['title' => 'Share your brief', 'text' => 'Tell us about the project, the budget range you have in mind and when you would like to start.'],
+            ['title' => 'We review it', 'text' => 'Our architects and engineers study your requirements to understand the scope.'],
+            ['title' => 'We get in touch', 'text' => 'We contact you by your preferred method to discuss the next steps.'],
+        ],
+        'direct_title' => 'Prefer to talk?',
+
+        'form_title' => 'Project details',
+        'form_intro' => 'All fields are required unless marked optional.',
+        'submit' => 'Submit project inquiry',
+
+        'success' => [
+            'title' => 'Thank you — your project inquiry has been received.',
+            'text' => 'Our team will review your requirements and contact you by your preferred method.',
+        ],
+        'error_summary' => 'Some details need your attention. Please correct the highlighted fields and submit again.',
     ],
 
 ];

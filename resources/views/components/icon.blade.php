@@ -14,6 +14,9 @@
         @case('arrow-down')
             <path d="M12 4v15M6.5 13.5 12 19l5.5-5.5" />
             @break
+        @case('chevron-down')
+            <path d="m6 9 6 6 6-6" />
+            @break
         @case('pause')
             <path d="M9 5.5v13M15 5.5v13" />
             @break

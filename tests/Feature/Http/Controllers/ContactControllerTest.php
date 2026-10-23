@@ -13,6 +13,13 @@ it('renders the published address, phone, email addresses, map and facebook page
     $response->assertSee('href="mailto:info@foundrio-bd.com?subject=New%20project%20enquiry"', escape: false);
 });
 
+it('links the start a project button to the project inquiry form', function () {
+    $content = $this->get(route('contact'))->getContent();
+
+    // Case-sensitive, so the header's "Start a Project" buttons do not count.
+    expect($content)->toMatch('/<a href="'.preg_quote(route('project-inquiry.create'), '/').'"[^>]*>\s*<span>Start a project<\/span>/');
+});
+
 it('shows the plus code and office hours when they are configured', function () {
     useFoundrioFixture();
     config(['site.office' => ['plus_code' => 'QCV3+8Q Dhaka', 'hours' => 'Saturday – Thursday, 10:00 – 19:00']]);

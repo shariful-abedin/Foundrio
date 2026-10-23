@@ -7,6 +7,7 @@
     ]);
     $company = app(\App\Support\FoundrioData::class)->company();
     $email = $company['emails'][0] ?? null;
+    $startProject = route('project-inquiry.create');
 @endphp
 
 {{-- The mobile menu sits outside <header>: the header gains a backdrop-filter
@@ -29,7 +30,7 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <x-button :href="$home.'#contact'" variant="light" class="min-h-11! px-5! max-sm:hidden lg:max-xl:hidden">Start a Project</x-button>
+                <x-button :href="$startProject" variant="light" class="min-h-11! px-5! max-sm:hidden lg:max-xl:hidden">Start a Project</x-button>
 
                 <button
                     type="button"
@@ -76,7 +77,7 @@
                         </div>
                     @endif
                 </dl>
-                <x-button :href="$home.'#contact'" variant="primary" class="w-full sm:w-auto sm:justify-self-end">Start a Project</x-button>
+                <x-button :href="$startProject" variant="primary" class="w-full sm:w-auto sm:justify-self-end">Start a Project</x-button>
             </div>
         </div>
     </div>

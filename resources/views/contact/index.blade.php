@@ -7,9 +7,12 @@
 
 @section('content')
     <x-page-header :eyebrow="$page['eyebrow']" :title="$page['title']" :intro="$page['intro']">
-        @if ($primaryEmail)
-            <x-button :href="'mailto:'.$primaryEmail.'?subject='.rawurlencode('New project enquiry')" variant="primary" class="mt-8 w-full sm:w-auto">{{ $page['button'] }}</x-button>
-        @endif
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <x-button :href="route('project-inquiry.create')" variant="primary">{{ $page['project_button'] }}</x-button>
+            @if ($primaryEmail)
+                <x-button :href="'mailto:'.$primaryEmail.'?subject='.rawurlencode('New project enquiry')" variant="outline-light">{{ $page['button'] }}</x-button>
+            @endif
+        </div>
     </x-page-header>
 
     <section class="bg-paper py-16 sm:py-20 lg:py-28" aria-labelledby="details-title">

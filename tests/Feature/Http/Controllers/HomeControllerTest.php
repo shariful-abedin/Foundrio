@@ -98,6 +98,15 @@ it('links the navigation to the projects, team and contact pages', function () {
     }
 });
 
+it('links every start a project button to the project inquiry form', function () {
+    $content = $this->get(route('home'))->getContent();
+
+    preg_match_all('/<a href="([^"]*)"[^>]*>\s*<span>Start a project<\/span>/i', $content, $matches);
+
+    // The header and mobile menu buttons, the hero and the closing call to action.
+    expect($matches[1])->toBe(array_fill(0, 4, route('project-inquiry.create')));
+});
+
 it('escapes content so markup in editable copy cannot inject scripts', function () {
     config(['homepage.hero.lead' => '<script>alert("xss")</script>']);
 

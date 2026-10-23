@@ -1,3 +1,4 @@
+import { initSubmitStates } from './portal/submit-state';
 import { initCounters } from './site/counters';
 import { loadDeferredImages } from './site/deferred-images';
 import { initExpertise } from './site/expertise';
@@ -13,4 +14,5 @@ initCounters();
 initParallax();
 initHeroSlider();
 initExpertise();
+initSubmitStates();
 loadDeferredImages();
