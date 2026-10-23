@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\InquiryStatus;
+use App\Enums\InquiryType;
+use Database\Factories\InquiryFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+/**
+ * A message submitted through the public contact or quote forms. `type`,
+ * `status` and the request metadata are set by the application, never from
+ * the submitted payload.
+ */
+#[Fillable(['name', 'email', 'phone', 'company', 'project_type', 'subject', 'message'])]
+#[Hidden(['ip_address', 'user_agent'])]
+class Inquiry extends Model
+{
+    /** @use HasFactory<InquiryFactory> */
+    use HasFactory, SoftDeletes;
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'type' => InquiryType::class,
+            'status' => InquiryStatus::class,
+            'read_at' => 'datetime',
+            'contacted_at' => 'datetime',
+        ];
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function handler(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'handled_by')->withTrashed();
+    }
+
+    /**
+     * @param  Builder<Inquiry>  $query
+     */
+    #[Scope]
+    protected function unread(Builder $query): void
+    {
+        $query->where('status', InquiryStatus::New);
+    }
+}

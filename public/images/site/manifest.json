@@ -1,0 +1,199 @@
+{
+    "cta": {
+        "widths": [
+            640,
+            1024,
+            1600,
+            2400
+        ],
+        "width": 2560,
+        "height": 1440,
+        "fallback": 1024
+    },
+    "hero-architecture": {
+        "widths": [
+            640,
+            1024,
+            1600,
+            2400
+        ],
+        "width": 2560,
+        "height": 1706,
+        "fallback": 1024
+    },
+    "hero-construction": {
+        "widths": [
+            640,
+            1024,
+            1600,
+            2400
+        ],
+        "width": 2560,
+        "height": 1440,
+        "fallback": 1024
+    },
+    "hero-residential": {
+        "widths": [
+            640,
+            1024,
+            1600,
+            2400
+        ],
+        "width": 2560,
+        "height": 1707,
+        "fallback": 1024
+    },
+    "hero-site-team": {
+        "widths": [
+            640,
+            1024
+        ],
+        "width": 2560,
+        "height": 1707,
+        "fallback": 1024
+    },
+    "hero-urban": {
+        "widths": [
+            640,
+            1024,
+            1600,
+            2400
+        ],
+        "width": 2560,
+        "height": 2047,
+        "fallback": 1024
+    },
+    "intro-architecture": {
+        "widths": [
+            640,
+            1024,
+            1600
+        ],
+        "width": 2560,
+        "height": 1707,
+        "fallback": 1024
+    },
+    "intro-drafting": {
+        "widths": [
+            640,
+            1024
+        ],
+        "width": 2560,
+        "height": 1440,
+        "fallback": 1024
+    },
+    "og-default": {
+        "widths": [
+            1200
+        ],
+        "width": 2560,
+        "height": 1344,
+        "fallback": 1200
+    },
+    "project-commercial": {
+        "widths": [
+            640,
+            1024,
+            1600,
+            2400
+        ],
+        "width": 2560,
+        "height": 1491,
+        "fallback": 1024
+    },
+    "project-hospitality": {
+        "widths": [
+            640,
+            1024,
+            1600
+        ],
+        "width": 2560,
+        "height": 1707,
+        "fallback": 1024
+    },
+    "project-infrastructure": {
+        "widths": [
+            640,
+            1024,
+            1600
+        ],
+        "width": 2560,
+        "height": 1707,
+        "fallback": 1024
+    },
+    "project-residential": {
+        "widths": [
+            640,
+            1024,
+            1600
+        ],
+        "width": 2560,
+        "height": 3413,
+        "fallback": 1024
+    },
+    "service-architecture": {
+        "widths": [
+            640,
+            1024
+        ],
+        "width": 2560,
+        "height": 3200,
+        "fallback": 1024
+    },
+    "service-construction": {
+        "widths": [
+            640,
+            1024
+        ],
+        "width": 2560,
+        "height": 1696,
+        "fallback": 1024
+    },
+    "service-consultancy": {
+        "widths": [
+            640,
+            1024
+        ],
+        "width": 2301,
+        "height": 1536,
+        "fallback": 1024
+    },
+    "service-engineering": {
+        "widths": [
+            640,
+            1024
+        ],
+        "width": 2560,
+        "height": 1864,
+        "fallback": 1024
+    },
+    "service-interior": {
+        "widths": [
+            640,
+            1024
+        ],
+        "width": 2560,
+        "height": 1350,
+        "fallback": 1024
+    },
+    "service-project-management": {
+        "widths": [
+            640,
+            1024
+        ],
+        "width": 2560,
+        "height": 1919,
+        "fallback": 1024
+    },
+    "statement": {
+        "widths": [
+            640,
+            1024,
+            1600,
+            2400
+        ],
+        "width": 2560,
+        "height": 1707,
+        "fallback": 1024
+    }
+}

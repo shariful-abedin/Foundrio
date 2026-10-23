@@ -8,9 +8,21 @@ export default defineConfig({
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
+            // Fonts are downloaded at build time and served from /build, so
+            // visitors never make requests to a third-party font CDN.
             fonts: [
-                bunny('Instrument Sans', {
+                bunny('Archivo', {
                     weights: [400, 500, 600],
+                    preload: [{ weight: 500 }],
+                }),
+                bunny('Inter', {
+                    weights: [400, 500, 600],
+                    preload: [{ weight: 400 }],
+                }),
+                bunny('Instrument Serif', {
+                    weights: [400],
+                    styles: ['italic'],
+                    preload: false,
                 }),
             ],
         }),
