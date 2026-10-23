@@ -1,0 +1,18 @@
+{
+    "_readme": "Upcoming projects. foundrio-bd.com does not publish future work, so this file is maintained by hand and is never overwritten by `npm run scrape`. Add one object per project to \"projects\" using the fields shown in \"_example\". Required: title and location.name. Use null for anything not yet confirmed; never enter guessed data. While \"projects\" is empty the website shows \"No upcoming projects announced yet\".",
+    "_example": {
+        "id": "unique-id-for-the-project",
+        "title": "Project name",
+        "category": "residential | commercial | interior | mixeduse | religious",
+        "description": "One or two sentences, or null",
+        "expectedStart": "e.g. 2027 or Q1 2027, or null",
+        "source": "manual",
+        "location": {
+            "name": "Area or city shown in the location filter, e.g. Aftabnagar, Dhaka",
+            "address": "Street address, or null",
+            "lat": null,
+            "lng": null
+        }
+    },
+    "projects": []
+}

@@ -4,10 +4,13 @@ namespace App\Providers;
 
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
+use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Responses\LoginResponse;
 use App\Http\Responses\PasswordResetLinkResponse;
 use App\Models\User;
+use Illuminate\Auth\Events\Lockout;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
@@ -19,6 +22,8 @@ use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 use Laravel\Fortify\Contracts\SuccessfulPasswordResetLinkRequestResponse;
 use Laravel\Fortify\Contracts\TwoFactorLoginResponse as TwoFactorLoginResponseContract;
 use Laravel\Fortify\Fortify;
+use Laravel\Fortify\Http\Requests\LoginRequest as FortifyLoginRequest;
+use Symfony\Component\HttpFoundation\Response;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -27,9 +32,7 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // Authentication screens are built in a later phase. Until then no
-        // Fortify endpoint is exposed; remove this line to enable them.
-        Fortify::ignoreRoutes();
+        $this->app->bind(FortifyLoginRequest::class, LoginRequest::class);
 
         $this->app->singleton(LoginResponseContract::class, LoginResponse::class);
         $this->app->singleton(TwoFactorLoginResponseContract::class, LoginResponse::class);
@@ -80,13 +83,38 @@ class FortifyServiceProvider extends ServiceProvider
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
 
             return [
-                Limit::perMinute(5)->by($throttleKey),
-                Limit::perMinute(30)->by('login-ip|'.$request->ip()),
+                Limit::perMinute(5)->by($throttleKey)->response($this->lockedOutResponse(...)),
+                Limit::perMinute(30)->by('login-ip|'.$request->ip())->response($this->lockedOutResponse(...)),
             ];
         });
 
         RateLimiter::for('two-factor', function (Request $request) {
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
+    }
+
+    /**
+     * Shown when the login limiter trips: the throttle message appears on the
+     * sign-in form instead of a bare 429 page, and the lockout is audited.
+     *
+     * @param  array<string, int|string>  $headers
+     */
+    private function lockedOutResponse(Request $request, array $headers): Response
+    {
+        event(new Lockout($request));
+
+        $seconds = (int) ($headers['Retry-After'] ?? 60);
+        $message = __('auth.throttle', ['seconds' => $seconds, 'minutes' => (int) ceil($seconds / 60)]);
+
+        if ($request->expectsJson()) {
+            return new JsonResponse([
+                'message' => $message,
+                'errors' => [Fortify::username() => [$message]],
+            ], Response::HTTP_TOO_MANY_REQUESTS, $headers);
+        }
+
+        return redirect()->route('login')
+            ->withInput($request->only(Fortify::username(), 'remember'))
+            ->withErrors([Fortify::username() => $message]);
     }
 }

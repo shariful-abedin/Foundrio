@@ -6,7 +6,9 @@
         </div>
         <p class="max-w-xl text-base leading-relaxed text-slate lg:col-span-4" data-reveal data-reveal-delay="1">{{ $careers['text'] }}</p>
         <div class="lg:col-span-3 lg:justify-self-end" data-reveal data-reveal-delay="2">
-            <x-button :href="'mailto:'.config('site.contact.careers_email').'?subject='.rawurlencode('Career enquiry')" variant="dark" class="w-full sm:w-auto">{{ $careers['cta_label'] }}</x-button>
+            {{-- No careers address is published, so CVs go to the general inbox. --}}
+            @php($email = app(\App\Support\FoundrioData::class)->company()['emails'][0] ?? null)
+            <x-button :href="$email ? 'mailto:'.$email.'?subject='.rawurlencode('Career enquiry') : route('contact')" variant="dark" class="w-full sm:w-auto">{{ $careers['cta_label'] }}</x-button>
         </div>
     </div>
 </section>

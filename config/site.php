@@ -5,18 +5,16 @@
 | Public Website Identity
 |--------------------------------------------------------------------------
 |
-| Company details shared by every public page (header, footer, metadata).
-| Values marked PLACEHOLDER must be replaced with the company's verified
-| information before launch.
+| Branding and navigation shared by every public page. Company facts
+| (registered name, address, phone, emails, social links) are not kept here:
+| they are scraped from https://foundrio-bd.com/ into
+| resources/data/foundrio.json and read through App\Support\FoundrioData.
 |
 */
 
 return [
 
     'name' => env('APP_NAME', 'Foundrio'),
-
-    // PLACEHOLDER: registered company name.
-    'legal_name' => 'Foundrio Ltd.',
 
     'descriptor' => 'Architecture · Engineering · Construction',
 
@@ -31,38 +29,30 @@ return [
     // Image registered in public/images/site/manifest.json used for social previews.
     'og_image' => 'og-default',
 
-    // PLACEHOLDER: contact details.
-    'contact' => [
-        'email' => 'hello@foundrio.example',
-        'projects_email' => 'projects@foundrio.example',
-        'careers_email' => 'careers@foundrio.example',
-        'phone' => '+880 2 0000 0000',
-        'phone_href' => '+880200000000',
-        'address' => ['Gulshan Avenue', 'Dhaka 1212', 'Bangladesh'],
-        'hours' => 'Sunday – Thursday, 9:00 – 18:00',
-    ],
-
-    // PLACEHOLDER: set a profile URL to activate each link; null renders a muted placeholder.
-    'social' => [
-        'linkedin' => ['label' => 'LinkedIn', 'url' => null],
-        'facebook' => ['label' => 'Facebook', 'url' => null],
-        'instagram' => ['label' => 'Instagram', 'url' => null],
-        'youtube' => ['label' => 'YouTube', 'url' => null],
+    /*
+    | Office details provided by the company that foundrio-bd.com does not
+    | publish. Leave a value null until it is confirmed; null hides it.
+    */
+    'office' => [
+        'plus_code' => 'QCV3+8Q Dhaka',
+        'hours' => null,
     ],
 
     /*
-    | Primary navigation. `anchor` targets a homepage section. When the
-    | dedicated pages are built, add a `route` key and it takes precedence.
+    | Primary navigation. `anchor` targets a homepage section; a `route`
+    | key links to a dedicated page instead and takes precedence. `active`
+    | is the route name pattern that marks the link as the current page.
     */
     'navigation' => [
         ['label' => 'Home', 'anchor' => 'top'],
         ['label' => 'About', 'anchor' => 'about'],
         ['label' => 'Services', 'anchor' => 'services'],
-        ['label' => 'Projects', 'anchor' => 'projects'],
+        ['label' => 'Projects', 'anchor' => 'projects', 'route' => 'projects.index', 'active' => 'projects.*'],
+        ['label' => 'Team', 'anchor' => 'team', 'route' => 'team'],
         ['label' => 'Expertise', 'anchor' => 'expertise'],
         ['label' => 'Process', 'anchor' => 'process'],
         ['label' => 'Careers', 'anchor' => 'careers'],
-        ['label' => 'Contact', 'anchor' => 'contact'],
+        ['label' => 'Contact', 'anchor' => 'contact', 'route' => 'contact'],
     ],
 
     // Pages that will exist later; rendered as inactive until a route is set.

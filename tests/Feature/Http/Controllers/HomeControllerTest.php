@@ -47,6 +47,8 @@ it('serves responsive webp images with a jpeg fallback and preloads the first he
 });
 
 it('discloses placeholder statistics and sample projects while they are flagged as placeholders', function () {
+    config(['homepage.stats.placeholder' => true, 'homepage.projects.placeholder' => true]);
+
     $this->get(route('home'))
         ->assertSeeText(config('homepage.stats.note'))
         ->assertSeeText(config('homepage.projects.note'));
@@ -56,6 +58,44 @@ it('discloses placeholder statistics and sample projects while they are flagged 
     $this->get(route('home'))
         ->assertDontSeeText(config('homepage.stats.note'))
         ->assertDontSeeText(config('homepage.projects.note'));
+});
+
+it('renders the statistics, services and first four projects published on foundrio-bd.com', function () {
+    useFoundrioFixture();
+
+    $response = $this->get(route('home'));
+
+    $response->assertOk();
+    $response->assertSee('data-counter="10"', escape: false);
+    $response->assertSeeTextInOrder(['Years of experience', 'Design projects completed']);
+    $response->assertSeeTextInOrder(['Design', 'Architecture & Structural Design', 'Designs that blend creativity and engineering precision.', 'Development', 'Land Development', 'Engineering', 'Traffic Impact Assessment (TIA)']);
+    $response->assertSeeText(['Fortress Winterfall', 'Football Field – Uttara', 'Masud Residence', 'Nijhum Polli Resort']);
+    $response->assertDontSeeText('Enamul Residence');
+    $response->assertSee('href="'.route('projects.index').'"', escape: false);
+});
+
+it('renders the company contact details from foundrio-bd.com and no placeholder contacts', function () {
+    useFoundrioFixture();
+
+    $response = $this->get(route('home'));
+
+    $response->assertSeeText(['House-21, Road-17, Banani C/A, Dhaka-1213', '01813366009', 'info@foundrio-bd.com', 'foundriodesign@foundrio-bd.com']);
+    $response->assertSeeText(now()->year.' Foundrio Design & Consultant. All rights reserved.');
+    $response->assertSee('href="mailto:info@foundrio-bd.com?subject=Career%20enquiry"', escape: false);
+    $response->assertSee('href="https://www.facebook.com/foundrio.bd"', escape: false);
+    $response->assertSee('"telephone":"+8801813366009"', escape: false);
+    $response->assertDontSee('foundrio.example', escape: false);
+    $response->assertDontSeeText('coming soon');
+});
+
+it('links the navigation to the projects, team and contact pages', function () {
+    useFoundrioFixture();
+
+    $response = $this->get(route('home'));
+
+    foreach (['projects' => route('projects.index'), 'team' => route('team'), 'contact' => route('contact')] as $anchor => $url) {
+        expect($response->getContent())->toMatch('/href="'.preg_quote($url, '/').'" class="nav-link" data-nav-link="'.$anchor.'"/');
+    }
 });
 
 it('escapes content so markup in editable copy cannot inject scripts', function () {
@@ -85,9 +125,4 @@ it('sends security headers with a nonce-based content security policy', function
     $response->assertHeader('X-Frame-Options', 'DENY');
     $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     $response->assertHeader('Permissions-Policy');
-});
-
-it('does not expose authentication endpoints before the authentication phase', function () {
-    $this->get('/login')->assertNotFound();
-    $this->post('/login', ['email' => 'someone@example.com', 'password' => 'secret'])->assertNotFound();
 });

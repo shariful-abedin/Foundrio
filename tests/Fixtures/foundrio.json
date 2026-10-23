@@ -1,0 +1,240 @@
+{
+    "meta": {
+        "source": "https://foundrio-bd.com",
+        "scrapedAt": "2026-10-01T09:00:00.000Z",
+        "generator": "scripts/scrape-foundrio.ts"
+    },
+    "company": {
+        "name": "Foundrio Design & Consultant",
+        "address": "House-21, Road-17, Banani C/A, Dhaka-1213",
+        "phone": "01813366009",
+        "phoneInternational": "+8801813366009",
+        "emails": ["info@foundrio-bd.com", "foundriodesign@foundrio-bd.com"],
+        "facebookUrl": "https://www.facebook.com/foundrio.bd",
+        "mapUrl": "https://maps.app.goo.gl/4uxqcrkVVrSUff5f6",
+        "sourceUrl": "https://foundrio-bd.com/contact/",
+        "scrapedAt": "2026-10-01T09:00:00.000Z"
+    },
+    "teamMembers": [
+        {
+            "id": "engr-arafat-rahman",
+            "name": "Engr. Arafat Rahman",
+            "role": "Founder & Managing Director",
+            "photo": {
+                "src": "images/foundrio/2026/01/arafat.jpeg",
+                "width": 395,
+                "height": 342,
+                "srcset": [{ "src": "images/foundrio/2026/01/arafat.jpeg", "width": 395 }],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/01/arafat.jpeg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-01T09:00:00.000Z"
+        },
+        {
+            "id": "arch-md-ali-aslam",
+            "name": "Arch. Md. Ali Aslam",
+            "role": "Principal Architect",
+            "photo": null,
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-01T09:00:00.000Z"
+        }
+    ],
+    "projectCategories": [
+        { "slug": "commercial", "label": "Commercial" },
+        { "slug": "interior", "label": "Interior" },
+        { "slug": "mixeduse", "label": "Mixed use" },
+        { "slug": "religious", "label": "Religious" },
+        { "slug": "residential", "label": "Residential" }
+    ],
+    "completedProjects": [
+        {
+            "id": 9858,
+            "title": "Fortress Winterfall",
+            "slug": "fortress-winterfall",
+            "sourceSlug": "fortress-winterfall",
+            "category": "residential",
+            "categories": [{ "slug": "residential", "label": "Residential" }],
+            "image": {
+                "src": "images/foundrio/2026/02/fortress-1536x1024.png",
+                "width": 1536,
+                "height": 1024,
+                "srcset": [
+                    { "src": "images/foundrio/2026/02/fortress-1024x683.png", "width": 1024 },
+                    { "src": "images/foundrio/2026/02/fortress-1536x1024.png", "width": 1536 }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/fortress.png"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/04-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [{ "src": "images/foundrio/2026/02/04-1024x576.jpg", "width": 1024 }],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/04-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/03-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [{ "src": "images/foundrio/2026/02/03-1024x576.jpg", "width": 1024 }],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/03-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Bashundhara R/A.",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "5 Katha",
+            "storeys": "G+9 Story",
+            "projectType": "Residential",
+            "facts": [
+                { "label": "Project Location", "value": "Bashundhara R/A." },
+                { "label": "Project Story", "value": "G+9 Story" },
+                { "label": "Project Type", "value": "Residential" },
+                { "label": "Site Area", "value": "5 Katha" }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/fortress-winterfall/",
+            "scrapedAt": "2026-10-01T09:00:00.000Z"
+        },
+        {
+            "id": 9850,
+            "title": "Football Field – Uttara",
+            "slug": "football-field-uttara",
+            "sourceSlug": "football-field-uttara",
+            "category": "commercial",
+            "categories": [{ "slug": "commercial", "label": "Commercial" }],
+            "image": null,
+            "gallery": [],
+            "description": null,
+            "location": "Uttra",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "23 Katha",
+            "storeys": null,
+            "projectType": "Commercial",
+            "facts": [
+                { "label": "Project Location", "value": "Uttra" },
+                { "label": "Project Category", "value": "Sport Field" }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/football-field-uttara/",
+            "scrapedAt": "2026-10-01T09:00:00.000Z"
+        },
+        {
+            "id": 9773,
+            "title": "Masud Residence",
+            "slug": "masud-residence",
+            "sourceSlug": "masud-residence",
+            "category": "commercial",
+            "categories": [
+                { "slug": "commercial", "label": "Commercial" },
+                { "slug": "residential", "label": "Residential" }
+            ],
+            "image": null,
+            "gallery": [],
+            "description": "A nine-storey building with shops below and apartments above.",
+            "location": "Agargaon",
+            "year": "2025",
+            "client": null,
+            "area": null,
+            "siteArea": null,
+            "storeys": null,
+            "projectType": null,
+            "facts": [{ "label": "Project Location", "value": "Agargaon" }],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/masud-residence/",
+            "scrapedAt": "2026-10-01T09:00:00.000Z"
+        },
+        {
+            "id": 9650,
+            "title": "Nijhum Polli Resort",
+            "slug": "nijhum-polli-resort",
+            "sourceSlug": "nijhum-polli-resort",
+            "category": "commercial",
+            "categories": [
+                { "slug": "commercial", "label": "Commercial" },
+                { "slug": "interior", "label": "Interior" }
+            ],
+            "image": null,
+            "gallery": [],
+            "description": null,
+            "location": "Purbachal",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": null,
+            "storeys": "Duplex",
+            "projectType": "Commercial",
+            "facts": [{ "label": "Project Location", "value": "Purbachal" }],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/nijhum-polli-resort/",
+            "scrapedAt": "2026-10-01T09:00:00.000Z"
+        },
+        {
+            "id": 9828,
+            "title": "Enamul Residence",
+            "slug": "enamul-residence",
+            "sourceSlug": "enamul-residence",
+            "category": "residential",
+            "categories": [{ "slug": "residential", "label": "Residential" }],
+            "image": null,
+            "gallery": [],
+            "description": null,
+            "location": null,
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": null,
+            "storeys": null,
+            "projectType": null,
+            "facts": [],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/enamul-residence/",
+            "scrapedAt": "2026-10-01T09:00:00.000Z"
+        }
+    ],
+    "serviceGroups": [
+        { "group": "Design", "title": "Connecting Ideas, People, and Spaces", "summary": null, "sourceUrl": "https://foundrio-bd.com/services/" },
+        { "group": "Development", "title": "Transforming Land into Lasting Value", "summary": null, "sourceUrl": "https://foundrio-bd.com/Service-Developments/" },
+        { "group": "Engineering", "title": null, "summary": null, "sourceUrl": "https://foundrio-bd.com/geotech-environment-transportation/" }
+    ],
+    "services": [
+        {
+            "id": "architecture-and-structural-design",
+            "title": "Architecture & Structural Design",
+            "description": "Designs that blend creativity and engineering precision.",
+            "group": "Design",
+            "sourceUrl": "https://foundrio-bd.com/services/",
+            "scrapedAt": "2026-10-01T09:00:00.000Z"
+        },
+        {
+            "id": "land-development",
+            "title": "Land Development",
+            "description": null,
+            "group": "Development",
+            "sourceUrl": "https://foundrio-bd.com/Service-Developments/",
+            "scrapedAt": "2026-10-01T09:00:00.000Z"
+        },
+        {
+            "id": "traffic-impact-assessment-tia",
+            "title": "Traffic Impact Assessment (TIA)",
+            "description": "Evaluating the effects of proposed developments on transport networks.",
+            "group": "Engineering",
+            "sourceUrl": "https://foundrio-bd.com/geotech-environment-transportation/",
+            "scrapedAt": "2026-10-01T09:00:00.000Z"
+        }
+    ],
+    "stats": [
+        { "value": 10, "suffix": "+", "label": "Years of experience", "sourceUrl": "https://foundrio-bd.com/services/", "scrapedAt": "2026-10-01T09:00:00.000Z" },
+        { "value": 250, "suffix": "+", "label": "Design projects completed", "sourceUrl": "https://foundrio-bd.com/services/", "scrapedAt": "2026-10-01T09:00:00.000Z" }
+    ]
+}

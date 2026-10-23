@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\FoundrioData;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -47,4 +48,41 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+/**
+ * Serves the public pages from the fixture dataset in tests/Fixtures/foundrio.json
+ * and the given hand-entered upcoming projects, instead of the real data files.
+ *
+ * @param  list<mixed>|string  $futureProjects  entries for the "projects" key, or the raw file contents
+ * @param  (Closure(array<string, mixed>): array<string, mixed>)|null  $modifyDataset
+ */
+function useFoundrioFixture(array|string $futureProjects = [], ?Closure $modifyDataset = null): FoundrioData
+{
+    $datasetPath = __DIR__.'/Fixtures/foundrio.json';
+
+    if ($modifyDataset !== null) {
+        $datasetPath = temporaryFixtureFile(json_encode(
+            $modifyDataset(json_decode((string) file_get_contents($datasetPath), true, flags: JSON_THROW_ON_ERROR)),
+            JSON_THROW_ON_ERROR,
+        ));
+    }
+
+    $futureProjectsPath = temporaryFixtureFile(
+        is_string($futureProjects) ? $futureProjects : json_encode(['projects' => $futureProjects], JSON_THROW_ON_ERROR),
+    );
+
+    $data = new FoundrioData($datasetPath, $futureProjectsPath);
+    app()->instance(FoundrioData::class, $data);
+
+    return $data;
+}
+
+function temporaryFixtureFile(string $contents): string
+{
+    $path = (string) tempnam(sys_get_temp_dir(), 'foundrio');
+    file_put_contents($path, $contents);
+    register_shutdown_function(fn () => is_file($path) && unlink($path));
+
+    return $path;
 }

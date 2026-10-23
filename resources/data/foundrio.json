@@ -1,0 +1,4375 @@
+{
+    "meta": {
+        "source": "https://foundrio-bd.com",
+        "scrapedAt": "2026-10-14T18:11:58.535Z",
+        "generator": "scripts/scrape-foundrio.ts"
+    },
+    "company": {
+        "name": "Foundrio Design & Consultant",
+        "address": "House-21, Road-17, Banani C/A, Dhaka-1213",
+        "phone": "01813366009",
+        "phoneInternational": "+8801813366009",
+        "emails": [
+            "info@foundrio-bd.com",
+            "foundriodesign@foundrio-bd.com"
+        ],
+        "facebookUrl": "https://www.facebook.com/foundrio.bd",
+        "mapUrl": "https://maps.app.goo.gl/4uxqcrkVVrSUff5f6",
+        "sourceUrl": "https://foundrio-bd.com/contact/",
+        "scrapedAt": "2026-10-14T18:11:58.535Z"
+    },
+    "teamMembers": [
+        {
+            "id": "dr-md-zakaria-ahmed",
+            "name": "Dr. Md. Zakaria Ahmed",
+            "role": "Advisor (Head of Civil, BUET)",
+            "photo": {
+                "src": "images/foundrio/2026/01/Dr.-Md.-Zakaria-Ahmed-1.jpg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/01/Dr.-Md.-Zakaria-Ahmed-1.jpg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/01/Dr.-Md.-Zakaria-Ahmed-1.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "engr-arafat-rahman",
+            "name": "Engr. Arafat Rahman",
+            "role": "Founder & Managing Director",
+            "photo": {
+                "src": "images/foundrio/2026/01/WhatsApp-Image-2026-01-13-at-12.56.14-PM-1-1.jpeg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/01/WhatsApp-Image-2026-01-13-at-12.56.14-PM-1-1.jpeg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-13-at-12.56.14-PM-1-1.jpeg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "arif-mohammad-aziz",
+            "name": "Arif Mohammad Aziz",
+            "role": "Co-Founder & Director of Geotechnical Engineering",
+            "photo": {
+                "src": "images/foundrio/2026/06/New-Faculty28.jpg-1.jpeg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/06/New-Faculty28.jpg-1.jpeg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/06/New-Faculty28.jpg-1.jpeg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "md-arif-istiaque-khan-anik",
+            "name": "Md. Arif Istiaque Khan (Anik)",
+            "role": "Co-Founder & Director of Environmental Engineering",
+            "photo": {
+                "src": "images/foundrio/2026/07/Md.-Arif-Istiaque-Khan-Anik-1.jpeg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/07/Md.-Arif-Istiaque-Khan-Anik-1.jpeg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/07/Md.-Arif-Istiaque-Khan-Anik-1.jpeg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "engr-s-m-habibul-ahsan",
+            "name": "Engr. S.M. Habibul Ahsan",
+            "role": "chief structural Consultant",
+            "photo": {
+                "src": "images/foundrio/2026/09/226c8b27-346c-46b8-b39b-b688ccd1e7a1-1.jpg",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/09/226c8b27-346c-46b8-b39b-b688ccd1e7a1-1.jpg",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/09/226c8b27-346c-46b8-b39b-b688ccd1e7a1-1.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "arch-munim-hossain-sazid",
+            "name": "Arch. Munim Hossain Sazid",
+            "role": "Architectural Consultant",
+            "photo": {
+                "src": "images/foundrio/2026/01/Munim-Hossain-Sazid.jpg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/01/Munim-Hossain-Sazid.jpg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/01/Munim-Hossain-Sazid.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "arch-md-ali-aslam",
+            "name": "Arch. Md. Ali Aslam",
+            "role": "Principal Architect",
+            "photo": {
+                "src": "images/foundrio/2026/07/ChatGPT-Image-Feb-1-2026-10_33_05-AM-1-removebg-preview.png",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/07/ChatGPT-Image-Feb-1-2026-10_33_05-AM-1-removebg-preview.png",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/07/ChatGPT-Image-Feb-1-2026-10_33_05-AM-1-removebg-preview.png"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "engr-al-mahmud-javed",
+            "name": "Engr. Al Mahmud Javed",
+            "role": "Senior Manager (Civil)",
+            "photo": {
+                "src": "images/foundrio/2026/01/AL-MAHMUD-JAVED-1.jpeg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/01/AL-MAHMUD-JAVED-1.jpeg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/01/AL-MAHMUD-JAVED-1.jpeg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "md-atm-jainal-abedin",
+            "name": "Md. ATM Jainal Abedin",
+            "role": "Chief Draftsman",
+            "photo": {
+                "src": "images/foundrio/2026/01/JAINAL-ABEDIN-1.jpg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/01/JAINAL-ABEDIN-1.jpg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/01/JAINAL-ABEDIN-1.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "anup-kumar-biswas",
+            "name": "ANUP KUMAR BISWAS",
+            "role": "Manager (Business Development)",
+            "photo": {
+                "src": "images/foundrio/2026/01/4c0ff5e8-c46b-46d3-b4e6-889195c28b5d-1-1.jpg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/01/4c0ff5e8-c46b-46d3-b4e6-889195c28b5d-1-1.jpg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/01/4c0ff5e8-c46b-46d3-b4e6-889195c28b5d-1-1.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "arch-tanzina-sultana-prima",
+            "name": "Arch. TANZINA SULTANA PRIMA",
+            "role": "Architect",
+            "photo": {
+                "src": "images/foundrio/2026/09/Prima-1.jpg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/09/Prima-1.jpg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/09/Prima-1.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "md-atiqur-rahaman-chowdhury",
+            "name": "MD ATIQUR RAHAMAN CHOWDHURY",
+            "role": "Jr. Architect",
+            "photo": {
+                "src": "images/foundrio/2026/09/d3e6e1e8-c8c4-4de9-ac69-a7aad7a8ac00-1.jpg",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/09/d3e6e1e8-c8c4-4de9-ac69-a7aad7a8ac00-1.jpg",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/09/d3e6e1e8-c8c4-4de9-ac69-a7aad7a8ac00-1.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "nerepon-roy",
+            "name": "Nerepon Roy",
+            "role": "Senior Draftsman",
+            "photo": {
+                "src": "images/foundrio/2026/09/ChatGPT-Image-Sep-9-2026-06_37_51-PM-removebg-preview-2.jpg",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/09/ChatGPT-Image-Sep-9-2026-06_37_51-PM-removebg-preview-2.jpg",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-9-2026-06_37_51-PM-removebg-preview-2.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "niranjan-chandra-barman",
+            "name": "Niranjan Chandra Barman",
+            "role": "Draftsman",
+            "photo": {
+                "src": "images/foundrio/2026/09/Nijranjan-1.png",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/09/Nijranjan-1.png",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/09/Nijranjan-1.png"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "md-rabbi-hossain",
+            "name": "Md. Rabbi Hossain",
+            "role": "Executive & IT Support",
+            "photo": {
+                "src": "images/foundrio/2026/09/ChatGPT-Image-Sep-29-2026-12_58_31-PM.png",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/09/ChatGPT-Image-Sep-29-2026-12_58_31-PM.png",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-29-2026-12_58_31-PM.png"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "abu-tayeb-mohammad-ayon",
+            "name": "ABU TAYEB MOHAMMAD AYON",
+            "role": "Junior Software Engineer",
+            "photo": {
+                "src": "images/foundrio/2026/08/Final-Site.jpg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/08/Final-Site.jpg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/08/Final-Site.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "engr-sudip-saha",
+            "name": "Engr. Sudip Saha",
+            "role": "Architectural Consultant",
+            "photo": {
+                "src": "images/foundrio/2026/01/istockphoto-517998264-612x612-1-2.jpg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/01/istockphoto-517998264-612x612-1-2.jpg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/01/istockphoto-517998264-612x612-1-2.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "engr-shahrin-sultana",
+            "name": "Engr. Shahrin Sultana",
+            "role": "Electrical Consultant",
+            "photo": {
+                "src": "images/foundrio/2026/01/women-1.jpg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/01/women-1.jpg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/01/women-1.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "md-fazlul-haque",
+            "name": "Md. Fazlul Haque",
+            "role": "Electrical Consultant",
+            "photo": {
+                "src": "images/foundrio/2026/01/istockphoto-517998264-612x612-1-2.jpg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/01/istockphoto-517998264-612x612-1-2.jpg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/01/istockphoto-517998264-612x612-1-2.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "engr-kazi-ariful-islam",
+            "name": "Engr. Kazi Ariful Islam",
+            "role": "Project Coordinator",
+            "photo": {
+                "src": "images/foundrio/2026/01/istockphoto-517998264-612x612-1-2.jpg",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/01/istockphoto-517998264-612x612-1-2.jpg",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/01/istockphoto-517998264-612x612-1-2.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "humayun-kabir",
+            "name": "Humayun Kabir",
+            "role": "Project Engineer",
+            "photo": {
+                "src": "images/foundrio/2026/09/ChatGPT-Image-Sep-9-2026-06_57_07-PM-1.png",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/09/ChatGPT-Image-Sep-9-2026-06_57_07-PM-1.png",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-9-2026-06_57_07-PM-1.png"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "zahid-hasan",
+            "name": "Zahid Hasan",
+            "role": "Project Engineer",
+            "photo": {
+                "src": "images/foundrio/2026/10/Zahid-Hasan.jpg",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/10/Zahid-Hasan.jpg",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/10/Zahid-Hasan.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "hafizur-rahman",
+            "name": "Hafizur Rahman",
+            "role": "Project Engineer",
+            "photo": {
+                "src": "images/foundrio/2026/09/dda63de6-eff5-43fe-85ac-db772c661715-1.jpg",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/09/dda63de6-eff5-43fe-85ac-db772c661715-1.jpg",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/09/dda63de6-eff5-43fe-85ac-db772c661715-1.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "md-nazmul-hossain",
+            "name": "Md. Nazmul Hossain",
+            "role": "Site Engineer",
+            "photo": {
+                "src": "images/foundrio/2026/09/78412845-2b83-45ee-8cb6-c8431a939be2-1.jpg",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/09/78412845-2b83-45ee-8cb6-c8431a939be2-1.jpg",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/09/78412845-2b83-45ee-8cb6-c8431a939be2-1.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "ajmine-tahmid-siam",
+            "name": "Ajmine Tahmid Siam",
+            "role": "Junior Engineer (Site)",
+            "photo": {
+                "src": "images/foundrio/2026/10/Siam.png",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/10/Siam.png",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/10/Siam.png"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "ahsan-habib-furad",
+            "name": "Ahsan habib furad",
+            "role": "Junior Engineer (Site)",
+            "photo": {
+                "src": "images/foundrio/2026/09/ed725c34-ea20-42e5-9700-3503a84d7430-1.png",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/09/ed725c34-ea20-42e5-9700-3503a84d7430-1.png",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/09/ed725c34-ea20-42e5-9700-3503a84d7430-1.png"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "md-azizur-rahman",
+            "name": "Md. Azizur Rahman",
+            "role": "Site Engineer",
+            "photo": {
+                "src": "images/foundrio/2026/09/5e1bc120-5e8c-499f-bd01-95e4bf716d2f-1.jpg",
+                "width": 392,
+                "height": 345,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/09/5e1bc120-5e8c-499f-bd01-95e4bf716d2f-1.jpg",
+                        "width": 392
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/09/5e1bc120-5e8c-499f-bd01-95e4bf716d2f-1.jpg"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "md-saddam-hossain",
+            "name": "MD. Saddam Hossain",
+            "role": "Support Stuff",
+            "photo": {
+                "src": "images/foundrio/2026/08/Saddam-2.png",
+                "width": 395,
+                "height": 342,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/08/Saddam-2.png",
+                        "width": 395
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/08/Saddam-2.png"
+            },
+            "email": null,
+            "phone": null,
+            "location": null,
+            "sourceUrl": "https://foundrio-bd.com/team-member/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        }
+    ],
+    "projectCategories": [
+        {
+            "slug": "commercial",
+            "label": "Commercial"
+        },
+        {
+            "slug": "interior",
+            "label": "Interior"
+        },
+        {
+            "slug": "mixeduse",
+            "label": "Mixed use"
+        },
+        {
+            "slug": "religious",
+            "label": "Religious"
+        },
+        {
+            "slug": "residential",
+            "label": "Residential"
+        }
+    ],
+    "completedProjects": [
+        {
+            "id": 9858,
+            "title": "Fortress Winterfall",
+            "slug": "fortress-winterfall",
+            "sourceSlug": "fortress-winterfall",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/89af1e23-27ab-4c24-93cb-316896ce6740.png",
+                "width": 1536,
+                "height": 1024,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/89af1e23-27ab-4c24-93cb-316896ce6740-1024x683.png",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/89af1e23-27ab-4c24-93cb-316896ce6740.png",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/89af1e23-27ab-4c24-93cb-316896ce6740.png"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/04-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/04-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/04-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/03-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/03-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/03-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/02-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/02-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/02-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/01-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/01-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/01-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/8-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/8-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/8-2-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Bashundhara R/A.",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "5 Katha",
+            "storeys": "G+9 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Bashundhara R/A."
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+9 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/fortress-winterfall/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9850,
+            "title": "Football Field – Uttara",
+            "slug": "football-field-uttara",
+            "sourceSlug": "football-field-uttara",
+            "category": "commercial",
+            "categories": [
+                {
+                    "slug": "commercial",
+                    "label": "Commercial"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/9-2.jpg",
+                "width": 1489,
+                "height": 1052,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/9-2-1024x723.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/9-2.jpg",
+                        "width": 1489
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/9-2.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/1-11-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/1-11-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-11-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/2-11-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-11-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-11-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/3-12-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-12-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-12-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/7-3-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/7-3-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/7-3-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/9-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/9-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/9-1-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Uttra",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "23 Katha",
+            "storeys": null,
+            "projectType": "Commercial",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Uttra"
+                },
+                {
+                    "label": "Project Category",
+                    "value": "Sport Field"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Commercial"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "23 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/football-field-uttara/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9848,
+            "title": "Ant’s Lodge",
+            "slug": "ants-lodge",
+            "sourceSlug": "ants-lodge",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/Updated-3D-1024x576.png",
+                "width": 1024,
+                "height": 576,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/Updated-3D-1024x576.png",
+                        "width": 1024
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/Updated-3D-1024x576.png"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/1-10-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/1-10-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-10-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/2-10-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-10-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-10-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/3-11-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-11-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-11-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "6 Katha",
+            "storeys": "G+7 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+7 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "6 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/ants-lodge/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9828,
+            "title": "Enamul Residence",
+            "slug": "enamul-residence",
+            "sourceSlug": "enamul-residence",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/1.jpg.jpeg",
+                "width": 1600,
+                "height": 1359,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/1.jpg-1024x870.jpeg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/1.jpg.jpeg",
+                        "width": 1600
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1.jpg.jpeg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/1-9-731x1024.jpg",
+                    "width": 731,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/1-9-731x1024.jpg",
+                            "width": 731
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-9-731x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/2-9-731x1024.jpg",
+                    "width": 731,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-9-731x1024.jpg",
+                            "width": 731
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-9-731x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/3-10-731x1024.jpg",
+                    "width": 731,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-10-731x1024.jpg",
+                            "width": 731
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-10-731x1024.jpg"
+                }
+            ],
+            "description": null,
+            "location": null,
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": null,
+            "storeys": "G+8 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Story",
+                    "value": "G+8 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/enamul-residence/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9822,
+            "title": "Dr. Mostafa Kamal",
+            "slug": "dr-mostafa-kamal",
+            "sourceSlug": "dr-mostafa-kamal",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/night-copy-1536x1305.jpg",
+                "width": 1536,
+                "height": 1305,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/night-copy-1024x870.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/night-copy-1536x1305.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/night-copy-1536x1305.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/night-copy-1024x870.jpg",
+                    "width": 1024,
+                    "height": 870,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/night-copy-1024x870.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/night-copy-1024x870.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/4-7-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/4-7-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/4-7-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/2-8-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-8-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-8-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/1-8-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/1-8-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-8-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Mohammadpur",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "3 Katha",
+            "storeys": "G+8 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Mohammadpur"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+8 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "3 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/dr-mostafa-kamal/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9815,
+            "title": "ABC Residence",
+            "slug": "abc-residence",
+            "sourceSlug": "abc-residence",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/2-7-1536x864.jpg",
+                "width": 1536,
+                "height": 864,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/2-7-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/2-7-1536x864.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-7-1536x864.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/2-2-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-2-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-2-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/5-5-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/5-5-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/5-5-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/3-9-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-9-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-9-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/2-7-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-7-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-7-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/1-7-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/1-7-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-7-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "3.5 Katha",
+            "storeys": "G+8 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+8 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "3.5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/abc-residence/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9810,
+            "title": "Delowara Residence",
+            "slug": "delowara-residence",
+            "sourceSlug": "delowara-residence",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/ChatGPT-Image-Feb-18-2026-11_53_42-AM.png",
+                "width": 1536,
+                "height": 1024,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/ChatGPT-Image-Feb-18-2026-11_53_42-AM-720x480.png",
+                        "width": 720
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/ChatGPT-Image-Feb-18-2026-11_53_42-AM-1024x683.png",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/ChatGPT-Image-Feb-18-2026-11_53_42-AM.png",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/ChatGPT-Image-Feb-18-2026-11_53_42-AM.png"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/ChatGPT-Image-Feb-18-2026-11_56_22-AM-1024x683.png",
+                    "width": 1024,
+                    "height": 683,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/ChatGPT-Image-Feb-18-2026-11_56_22-AM-1024x683.png",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/ChatGPT-Image-Feb-18-2026-11_56_22-AM-1024x683.png"
+                },
+                {
+                    "src": "images/foundrio/2026/02/ChatGPT-Image-Feb-18-2026-11_54_47-AM-1024x683.png",
+                    "width": 1024,
+                    "height": 683,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/ChatGPT-Image-Feb-18-2026-11_54_47-AM-1024x683.png",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/ChatGPT-Image-Feb-18-2026-11_54_47-AM-1024x683.png"
+                },
+                {
+                    "src": "images/foundrio/2026/02/ChatGPT-Image-Feb-18-2026-11_53_42-AM-1024x683.png",
+                    "width": 1024,
+                    "height": 683,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/ChatGPT-Image-Feb-18-2026-11_53_42-AM-1024x683.png",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/ChatGPT-Image-Feb-18-2026-11_53_42-AM-1024x683.png"
+                }
+            ],
+            "description": null,
+            "location": "Cumilla",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "3 Katha",
+            "storeys": "G+5 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Cumilla"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+5 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "3 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/delowara-residence/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9806,
+            "title": "Aambia Palace",
+            "slug": "aambia-palace",
+            "sourceSlug": "aambia-palace",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/IMG-20230731-WA0002.jpg",
+                "width": 1142,
+                "height": 1600,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/IMG-20230731-WA0002-731x1024.jpg",
+                        "width": 731
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/IMG-20230731-WA0002-1096x1536.jpg",
+                        "width": 1096
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/IMG-20230731-WA0002.jpg",
+                        "width": 1142
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/IMG-20230731-WA0002.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/IMG-20230731-WA0002-731x1024.jpg",
+                    "width": 731,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/IMG-20230731-WA0002-731x1024.jpg",
+                            "width": 731
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/IMG-20230731-WA0002-731x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/IMG-20230731-WA0003-732x1024.jpg",
+                    "width": 732,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/IMG-20230731-WA0003-732x1024.jpg",
+                            "width": 732
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/IMG-20230731-WA0003-732x1024.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "5 Katha",
+            "storeys": "G+8 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+8 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/aambia-palace/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9799,
+            "title": "Cumilla Eliotganj",
+            "slug": "cumilla-eliotganj",
+            "sourceSlug": "cumilla-eliotganj",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/n4-updated-1024x549.jpg",
+                "width": 1024,
+                "height": 549,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/n4-updated-1024x549.jpg",
+                        "width": 1024
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/n4-updated-1024x549.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/n4-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/n4-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/n4-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/n2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/n2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/n2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/n1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/n1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/n1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/3-8-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-8-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-8-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Cumilla",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "3.5 Katha",
+            "storeys": "02 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Cumilla"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "02 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "3.5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/cumilla-eliotganj/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9794,
+            "title": "Attica",
+            "slug": "attica",
+            "sourceSlug": "attica",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/01-rotated.jpg",
+                "width": 720,
+                "height": 1280,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/01-rotated.jpg",
+                        "width": 720
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/01-rotated.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/01-576x1024.jpg",
+                    "width": 576,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/01-576x1024.jpg",
+                            "width": 576
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/01-576x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/3-7-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-7-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-7-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/02-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/02-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/02-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "5 Katha",
+            "storeys": "G+9 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+9 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/attica/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9779,
+            "title": "WASA Director Quarter – Exterior",
+            "slug": "wasa-director-quarter-exterior",
+            "sourceSlug": "wasa-director-quarter-exterior",
+            "category": "interior",
+            "categories": [
+                {
+                    "slug": "interior",
+                    "label": "Interior"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/3-6-1536x864.jpg",
+                "width": 1536,
+                "height": 864,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/3-6-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/3-6-1536x864.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-6-1536x864.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/8-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/8-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/8-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/7-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/7-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/7-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/5-4-1024x943.jpg",
+                    "width": 1024,
+                    "height": 943,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/5-4-1024x943.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/5-4-1024x943.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/6-4-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/6-4-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/6-4-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/4-6-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/4-6-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/4-6-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/3-6-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-6-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-6-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/2-6-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-6-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-6-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/1-6-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/1-6-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-6-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/18-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/18-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/18-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/16-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/16-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/16-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/11-12-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/11-12-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/11-12-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/05-12-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/05-12-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/05-12-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/04-12-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/04-12-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/04-12-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Gulshan",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "60 Katha",
+            "storeys": null,
+            "projectType": "Exterior/Interior",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Gulshan"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Exterior/Interior"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "60 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/wasa-director-quarter-exterior/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9773,
+            "title": "Masud Residence",
+            "slug": "masud-residence",
+            "sourceSlug": "masud-residence",
+            "category": "commercial",
+            "categories": [
+                {
+                    "slug": "commercial",
+                    "label": "Commercial"
+                },
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/01.jpg-1-1536x1044.jpg",
+                "width": 1536,
+                "height": 1044,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/01.jpg-1-1024x696.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/01.jpg-1-1536x1044.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/01.jpg-1-1536x1044.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/07.jpg-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/07.jpg-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/07.jpg-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/12-1-2-1024x650.jpg",
+                    "width": 1024,
+                    "height": 650,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/12-1-2-1024x650.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/12-1-2-1024x650.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/01.jpg-1-1024x696.jpg",
+                    "width": 1024,
+                    "height": 696,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/01.jpg-1-1024x696.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/01.jpg-1-1024x696.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Agargaon",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "5 Katha",
+            "storeys": "G+9 Story",
+            "projectType": "Residential/Commercial",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Agargaon"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+9 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential/Commercial"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/masud-residence/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9767,
+            "title": "Agargaon Taltola",
+            "slug": "agargaon-taltola",
+            "sourceSlug": "agargaon-taltola",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/2-5-1536x864.jpg",
+                "width": 1536,
+                "height": 864,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/2-5-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/2-5-1536x864.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-5-1536x864.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/1-5-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/1-5-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-5-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/3-5-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-5-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-5-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/2-5-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-5-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-5-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Agargaon",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "5 Katha",
+            "storeys": "G+9 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Agargaon"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+9 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/agargaon-taltola/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9703,
+            "title": "Akhlima House",
+            "slug": "akhlima-house",
+            "sourceSlug": "akhlima-house",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/1-4-1536x864.jpg",
+                "width": 1536,
+                "height": 864,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/1-4-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/1-4-1536x864.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-4-1536x864.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/3-4-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-4-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-4-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/1-4-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/1-4-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-4-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/2-4-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-4-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-4-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/4-5-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/4-5-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/4-5-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "5.5 Katha",
+            "storeys": "G+6 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+6 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "5.5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/akhlima-house/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9694,
+            "title": "Admin Residence",
+            "slug": "admin-residence",
+            "sourceSlug": "admin-residence",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/C-1536x1536.jpg",
+                "width": 1536,
+                "height": 1536,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/C-600x600.jpg",
+                        "width": 600
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/C-760x760.jpg",
+                        "width": 760
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/C-1024x1024.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/C-1536x1536.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/C-1536x1536.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/D-1024x1024.jpg",
+                    "width": 1024,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/D-1024x1024.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/D-1024x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/B-731x1024.jpg",
+                    "width": 731,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/B-731x1024.jpg",
+                            "width": 731
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/B-731x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/A-1024x1024.jpg",
+                    "width": 1024,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/A-1024x1024.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/A-1024x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/C-1024x1024.jpg",
+                    "width": 1024,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/C-1024x1024.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/C-1024x1024.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "9.5 Katha",
+            "storeys": "G+9 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+9 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "9.5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/admin-residence/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9650,
+            "title": "Nijhum Polli Resort",
+            "slug": "nijhum-polli-resort",
+            "sourceSlug": "nijhum-polli-resort",
+            "category": "commercial",
+            "categories": [
+                {
+                    "slug": "commercial",
+                    "label": "Commercial"
+                },
+                {
+                    "slug": "interior",
+                    "label": "Interior"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/1-2-1536x864.jpg",
+                "width": 1536,
+                "height": 864,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/1-2-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/1-2-1536x864.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-2-1536x864.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/2-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/6-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/6-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/6-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/5-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/5-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/5-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/1-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/1-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/3-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/4-3-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/4-3-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/4-3-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/9-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/9-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/9-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/8-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/8-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/8-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/4-4-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/4-4-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/4-4-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/5-3-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/5-3-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/5-3-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/6-3-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/6-3-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/6-3-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/7-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/7-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/7-1-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Purbachal",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": null,
+            "storeys": "Duplex",
+            "projectType": "Commercial",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Purbachal"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "Duplex"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Commercial"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/nijhum-polli-resort/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9643,
+            "title": "Softland Chayabithi",
+            "slug": "softland-chayabithi",
+            "sourceSlug": "softland-chayabithi",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/F1-2.jpg",
+                "width": 1512,
+                "height": 2117,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/F1-2-731x1024.jpg",
+                        "width": 731
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/F1-2-1097x1536.jpg",
+                        "width": 1097
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/F1-2-1463x2048.jpg",
+                        "width": 1463
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/F1-2.jpg",
+                        "width": 1512
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F1-2.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/F3-1-731x1024.jpg",
+                    "width": 731,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/F3-1-731x1024.jpg",
+                            "width": 731
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F3-1-731x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/2-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/4-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/4-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/4-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/F1-2-731x1024.jpg",
+                    "width": 731,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/F1-2-731x1024.jpg",
+                            "width": 731
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F1-2-731x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/F2-2-731x1024.jpg",
+                    "width": 731,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/F2-2-731x1024.jpg",
+                            "width": 731
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F2-2-731x1024.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "3.5 Katha",
+            "storeys": "G+8 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+8 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "3.5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/softland-chayabithi/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9635,
+            "title": "Anik Palace",
+            "slug": "anik-palace",
+            "sourceSlug": "anik-palace",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/12-1-1.jpg",
+                "width": 1306,
+                "height": 1080,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/12-1-1-1024x847.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/12-1-1.jpg",
+                        "width": 1306
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/12-1-1.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/F1-1-731x1024.jpg",
+                    "width": 731,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/F1-1-731x1024.jpg",
+                            "width": 731
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F1-1-731x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/F2-1-731x1024.jpg",
+                    "width": 731,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/F2-1-731x1024.jpg",
+                            "width": 731
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F2-1-731x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/11-960x1024.jpg",
+                    "width": 960,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/11-960x1024.jpg",
+                            "width": 960
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/11-960x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/12-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/12-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/12-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "3 Katha",
+            "storeys": "G+8 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+8 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "3 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/anik-palace/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9628,
+            "title": "Akber Saleha’s Villa",
+            "slug": "akber-salehas-villa",
+            "sourceSlug": "akber-salehas-villa",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/F4.jpg",
+                "width": 1342,
+                "height": 959,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/F4-1024x732.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/F4.jpg",
+                        "width": 1342
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F4.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/F2-731x1024.jpg",
+                    "width": 731,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/F2-731x1024.jpg",
+                            "width": 731
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F2-731x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/F3-732x1024.jpg",
+                    "width": 732,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/F3-732x1024.jpg",
+                            "width": 732
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F3-732x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/F4-1024x732.jpg",
+                    "width": 1024,
+                    "height": 732,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/F4-1024x732.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F4-1024x732.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/F5-1024x731.jpg",
+                    "width": 1024,
+                    "height": 731,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/F5-1024x731.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F5-1024x731.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/F1.jpg",
+                    "width": 634,
+                    "height": 888,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/F1.jpg",
+                            "width": 634
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/F1.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "3 Katha",
+            "storeys": "G+7 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+7 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "3 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/akber-salehas-villa/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9618,
+            "title": "Matuail Residence",
+            "slug": "matuail-residence",
+            "sourceSlug": "matuail-residence",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/1-1-1536x864.jpg",
+                "width": 1536,
+                "height": 864,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/1-1-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/1-1-1536x864.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-1-1536x864.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/7-576x1024.jpg",
+                    "width": 576,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/7-576x1024.jpg",
+                            "width": 576
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/7-576x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/1-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/1-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/3-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/4-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/4-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/4-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/5-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/5-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/5-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/6-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/6-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/6-1-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Matuail",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "13 Katha",
+            "storeys": "G+10 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Matuail"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+10 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "13 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/matuail-residence/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9609,
+            "title": "Surjodoy Sopno Kutir",
+            "slug": "surjodoy-sopno-kutir",
+            "sourceSlug": "9609",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/4-1536x864.jpg",
+                "width": 1536,
+                "height": 864,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/4-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/4-1536x864.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/4-1536x864.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/3-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/3-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/3-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/4-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/4-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/4-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/5-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/5-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/5-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/6-774x1024.jpg",
+                    "width": 774,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/6-774x1024.jpg",
+                            "width": 774
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/6-774x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/1-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "10 Katha",
+            "storeys": "B+G+09 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "B+G+09 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "10 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/9609/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9597,
+            "title": "Green House",
+            "slug": "green-house",
+            "sourceSlug": "green-house",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/18-1536x864.jpg",
+                "width": 1536,
+                "height": 864,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/18-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/18-1536x864.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/18-1536x864.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/15-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/15-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/15-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/20-624x1024.jpg",
+                    "width": 624,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/20-624x1024.jpg",
+                            "width": 624
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/20-624x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/18-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/18-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/18-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/16-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/16-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/16-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/13-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/13-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/13-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/17-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/17-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/17-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "5.5 Katha",
+            "storeys": "G+9 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+9 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "5.5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/green-house/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9588,
+            "title": "Dream Residence",
+            "slug": "dream-residence",
+            "sourceSlug": "dream-residence",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/nakib_22-Photo-3-1536x864.jpg",
+                "width": 1536,
+                "height": 864,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/nakib_22-Photo-3-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/nakib_22-Photo-3-1536x864.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/nakib_22-Photo-3-1536x864.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/nakib_29-Photo-576x1024.jpg",
+                    "width": 576,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/nakib_29-Photo-576x1024.jpg",
+                            "width": 576
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/nakib_29-Photo-576x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/nakib_28-Photo-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/nakib_28-Photo-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/nakib_28-Photo-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/nakib_23-Photo-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/nakib_23-Photo-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/nakib_23-Photo-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/nakib_22-Photo-3-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/nakib_22-Photo-3-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/nakib_22-Photo-3-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/nakib_21-Photo-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/nakib_21-Photo-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/nakib_21-Photo-2-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Aftabnagar",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "9 Katha",
+            "storeys": "G+9 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Aftabnagar"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+9 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "9 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/dream-residence/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9586,
+            "title": "Mamun-ur-Rashid Residence",
+            "slug": "mamun-ur-rashid-residence",
+            "sourceSlug": "mamun-ur-rashid-residence",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/NEW_10-Photo-1536x864.jpg",
+                "width": 1536,
+                "height": 864,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/NEW_10-Photo-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/NEW_10-Photo-1536x864.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/NEW_10-Photo-1536x864.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/s2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/s2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/s2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/NEW_3-Photo-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/NEW_3-Photo-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/NEW_3-Photo-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/NEW_4-Photo-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/NEW_4-Photo-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/NEW_4-Photo-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/NEW_7-Photo-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/NEW_7-Photo-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/NEW_7-Photo-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/NEW_10-Photo-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/NEW_10-Photo-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/NEW_10-Photo-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "South Banasree",
+            "year": null,
+            "client": null,
+            "area": null,
+            "siteArea": "5 Katha",
+            "storeys": "G+6 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "South Banasree"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+6 Story"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/mamun-ur-rashid-residence/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9494,
+            "title": "Thakurgaon Residence",
+            "slug": "thakurgaon-residence",
+            "sourceSlug": "thakurgaon-residence",
+            "category": "commercial",
+            "categories": [
+                {
+                    "slug": "commercial",
+                    "label": "Commercial"
+                },
+                {
+                    "slug": "mixeduse",
+                    "label": "Mixed use"
+                },
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.14-PM.jpeg",
+                "width": 1599,
+                "height": 1599,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.14-PM-600x600.jpeg",
+                        "width": 600
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.14-PM-760x760.jpeg",
+                        "width": 760
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.14-PM-1024x1024.jpeg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.14-PM-1536x1536.jpeg",
+                        "width": 1536
+                    },
+                    {
+                        "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.14-PM.jpeg",
+                        "width": 1599
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-01-at-3.13.14-PM.jpeg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.14-PM-1024x1024.jpeg",
+                    "width": 1024,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.14-PM-1024x1024.jpeg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-01-at-3.13.14-PM-1024x1024.jpeg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.15-PM-1024x1024.jpeg",
+                    "width": 1024,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.15-PM-1024x1024.jpeg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-01-at-3.13.15-PM-1024x1024.jpeg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.16-PM-1024x1024.jpeg",
+                    "width": 1024,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.16-PM-1024x1024.jpeg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-01-at-3.13.16-PM-1024x1024.jpeg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.15-PM-2-1024x1024.jpeg",
+                    "width": 1024,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.15-PM-2-1024x1024.jpeg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-01-at-3.13.15-PM-2-1024x1024.jpeg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.15-PM-1-1024x1024.jpeg",
+                    "width": 1024,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.15-PM-1-1024x1024.jpeg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-01-at-3.13.15-PM-1-1024x1024.jpeg"
+                },
+                {
+                    "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.16-PM-1-1024x1024.jpeg",
+                    "width": 1024,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2026/02/WhatsApp-Image-2026-02-01-at-3.13.16-PM-1-1024x1024.jpeg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-01-at-3.13.16-PM-1-1024x1024.jpeg"
+                }
+            ],
+            "description": null,
+            "location": "Thakurgaon Residence",
+            "year": "2026",
+            "client": null,
+            "area": null,
+            "siteArea": "5 Katha",
+            "storeys": "B+G+7 Story",
+            "projectType": "Commercial / Residential",
+            "facts": [
+                {
+                    "label": "Project Location",
+                    "value": "Thakurgaon Residence"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "B+G+7 Story"
+                },
+                {
+                    "label": "Project Year",
+                    "value": "2026"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Commercial / Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "5 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/thakurgaon-residence/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9252,
+            "title": "SULTANA’S DREAM",
+            "slug": "sultanas-dream",
+            "sourceSlug": "sultanas-dream",
+            "category": "interior",
+            "categories": [
+                {
+                    "slug": "interior",
+                    "label": "Interior"
+                },
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2025/12/4-3-1.jpg",
+                "width": 1100,
+                "height": 1080,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2025/12/4-3-1-1024x1005.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2025/12/4-3-1.jpg",
+                        "width": 1100
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/4-3-1.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2025/12/4-3-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/4-3-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/4-3-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/5-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/5-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/5-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/7-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/7-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/7-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/1-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/1-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/1-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/2-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/2-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/2-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/3-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/3-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/3-2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/12-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/12-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/12-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/12-2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/12-2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/12-2-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Niketan, Dhaka",
+            "year": "2025",
+            "client": null,
+            "area": "2200 sqft.",
+            "siteArea": "6 Katha",
+            "storeys": "B+G+9 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Area",
+                    "value": "2200 sqft."
+                },
+                {
+                    "label": "Project Location",
+                    "value": "Niketan, Dhaka"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "B+G+9 Story"
+                },
+                {
+                    "label": "Project Year",
+                    "value": "2025"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "6 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/sultanas-dream/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9236,
+            "title": "Barakah Heights – Softland Holdings Ltd",
+            "slug": "barakah-heights-softland-holdings-ltd",
+            "sourceSlug": "barakah-heights-softland-holdings-ltd",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2025/12/1-1.jpg",
+                "width": 1280,
+                "height": 720,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2025/12/1-1-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2025/12/1-1.jpg",
+                        "width": 1280
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/1-1.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2025/12/1-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/1-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/1-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/3-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/3-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/3-1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/4-1-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/4-1-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/4-1-1-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Bashundhara",
+            "year": "2025",
+            "client": null,
+            "area": "1400 sqft.",
+            "siteArea": "4 Katha",
+            "storeys": "B+8 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Area",
+                    "value": "1400 sqft."
+                },
+                {
+                    "label": "Project Location",
+                    "value": "Bashundhara"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "B+8 Story"
+                },
+                {
+                    "label": "Project Year",
+                    "value": "2025"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "4 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/barakah-heights-softland-holdings-ltd/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9223,
+            "title": "Green Trade Center",
+            "slug": "green-trade-center",
+            "sourceSlug": "green-trade-center",
+            "category": "commercial",
+            "categories": [
+                {
+                    "slug": "commercial",
+                    "label": "Commercial"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2025/12/4-1536x985.jpg",
+                "width": 1536,
+                "height": 985,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2025/12/4-700x450.jpg",
+                        "width": 700
+                    },
+                    {
+                        "src": "images/foundrio/2025/12/4-1024x657.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2025/12/4-1536x985.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/4-1536x985.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2025/12/4-1024x657.jpg",
+                    "width": 1024,
+                    "height": 657,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/4-1024x657.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/4-1024x657.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/3-1024x638.jpg",
+                    "width": 1024,
+                    "height": 638,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/3-1024x638.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/3-1024x638.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/1-1024x674.jpg",
+                    "width": 1024,
+                    "height": 674,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/1-1024x674.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/1-1024x674.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/5-1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/5-1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/5-1-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Fakirapool Motijheel",
+            "year": "2025",
+            "client": null,
+            "area": "4700 sqft.",
+            "siteArea": "8 Katha",
+            "storeys": "B+G+9 Story",
+            "projectType": "Commercial",
+            "facts": [
+                {
+                    "label": "Project Area",
+                    "value": "4700 sqft."
+                },
+                {
+                    "label": "Project Location",
+                    "value": "Fakirapool Motijheel"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "B+G+9 Story"
+                },
+                {
+                    "label": "Project Year",
+                    "value": "2025"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Commercial"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "8 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/green-trade-center/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": 9125,
+            "title": "Khanika – ক্ষনিকা",
+            "slug": "khanika",
+            "sourceSlug": "khanika-ক্ষনিকা",
+            "category": "residential",
+            "categories": [
+                {
+                    "slug": "residential",
+                    "label": "Residential"
+                }
+            ],
+            "image": {
+                "src": "images/foundrio/2025/12/1.1-1536x864.jpg",
+                "width": 1536,
+                "height": 864,
+                "srcset": [
+                    {
+                        "src": "images/foundrio/2025/12/1.1-1024x576.jpg",
+                        "width": 1024
+                    },
+                    {
+                        "src": "images/foundrio/2025/12/1.1-1536x864.jpg",
+                        "width": 1536
+                    }
+                ],
+                "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/1.1-1536x864.jpg"
+            },
+            "gallery": [
+                {
+                    "src": "images/foundrio/2025/12/1.1-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/1.1-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/1.1-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/2.2-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/2.2-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/2.2-1024x576.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/5.5-1024x649.jpg",
+                    "width": 1024,
+                    "height": 649,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/5.5-1024x649.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/5.5-1024x649.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/3.3-576x1024.jpg",
+                    "width": 576,
+                    "height": 1024,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/3.3-576x1024.jpg",
+                            "width": 576
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/3.3-576x1024.jpg"
+                },
+                {
+                    "src": "images/foundrio/2025/12/5-1024x576.jpg",
+                    "width": 1024,
+                    "height": 576,
+                    "srcset": [
+                        {
+                            "src": "images/foundrio/2025/12/5-1024x576.jpg",
+                            "width": 1024
+                        }
+                    ],
+                    "remoteUrl": "https://foundrio-bd.com/wp-content/uploads/2025/12/5-1024x576.jpg"
+                }
+            ],
+            "description": null,
+            "location": "Brahmanbaria",
+            "year": "2025",
+            "client": null,
+            "area": "1350 sqft.",
+            "siteArea": "3.9 Katha",
+            "storeys": "G+1 Story",
+            "projectType": "Residential",
+            "facts": [
+                {
+                    "label": "Project Area",
+                    "value": "1350 sqft."
+                },
+                {
+                    "label": "Project Location",
+                    "value": "Brahmanbaria"
+                },
+                {
+                    "label": "Project Story",
+                    "value": "G+1 Story"
+                },
+                {
+                    "label": "Project Year",
+                    "value": "2025"
+                },
+                {
+                    "label": "Project Type",
+                    "value": "Residential"
+                },
+                {
+                    "label": "Site Area",
+                    "value": "3.9 Katha"
+                }
+            ],
+            "status": "completed",
+            "sourceUrl": "https://foundrio-bd.com/portfolio/khanika-%e0%a6%95%e0%a7%8d%e0%a6%b7%e0%a6%a8%e0%a6%bf%e0%a6%95%e0%a6%be/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        }
+    ],
+    "serviceGroups": [
+        {
+            "group": "Design",
+            "title": "Connecting Ideas, People, and Spaces",
+            "summary": "Foundrio Design & Consultant brings together architecture, engineering, and construction expertise to design and build environments that inspire. Our team is committed to delivering innovative, functional, and sustainable solutions that meet the unique needs of every client.",
+            "sourceUrl": "https://foundrio-bd.com/services/"
+        },
+        {
+            "group": "Development",
+            "title": "Transforming Land into Lasting Value",
+            "summary": "Foundrio Development combines market insight, strategic planning, engineering, and construction expertise to deliver high-quality developments that drive growth and create lasting impact. We are committed to developing spaces that are sustainable, functional, and designed for long-term success.",
+            "sourceUrl": "https://foundrio-bd.com/Service-Developments/"
+        },
+        {
+            "group": "Engineering",
+            "title": "Engineering Resilient Infrastructure for a Better Future",
+            "summary": "Through integrated geotechnical, environmental, and transportation expertise, Foundrio delivers reliable infrastructure solutions that balance engineering performance, environmental responsibility, and community needs. Our multidisciplinary approach ensures every project is designed for long-term success.",
+            "sourceUrl": "https://foundrio-bd.com/geotech-environment-transportation/"
+        }
+    ],
+    "services": [
+        {
+            "id": "architecture-and-structural-design",
+            "title": "Architecture & Structural Design",
+            "description": "We Innovative designs that blend creativity and engineering precision, ensuring buildings are both beautiful and structurally strong.",
+            "group": "Design",
+            "sourceUrl": "https://foundrio-bd.com/services/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "interior-design-and-space-planning",
+            "title": "Interior Design & Space Planning",
+            "description": "We Transforming spaces with functional layouts and elegant aesthetics to create environments that inspire and elevate everyday living.",
+            "group": "Design",
+            "sourceUrl": "https://foundrio-bd.com/services/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "3d-visualization-and-animation",
+            "title": "3D Visualization & Animation",
+            "description": "Immersive 3D models, walkthroughs, and animations that bring concepts to life—helping clients see the future before construction begins.",
+            "group": "Design",
+            "sourceUrl": "https://foundrio-bd.com/services/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "electrical-plumbing-and-hvac-solutions",
+            "title": "Electrical, Plumbing & HVAC Solutions",
+            "description": "We deliver complete electrical, plumbing, and HVAC services for modern buildings. Our solutions ensure safety, comfort, and efficient performance. Ideal for residential and commercial projects of any scale.",
+            "group": "Design",
+            "sourceUrl": "https://foundrio-bd.com/services/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "fire-detection-and-protection-system-design",
+            "title": "fire detection & protection system design",
+            "description": "A coordinated system that detects fire early and controls it through alarms, sprinklers, and firefighting networks, ensuring life safety and property protection.",
+            "group": "Design",
+            "sourceUrl": "https://foundrio-bd.com/services/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "project-development-management",
+            "title": "Project Development Management",
+            "description": "We oversee the entire development lifecycle, from feasibility studies and planning to execution and delivery, ensuring projects are completed efficiently, on time, and within budget.",
+            "group": "Development",
+            "sourceUrl": "https://foundrio-bd.com/Service-Developments/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "land-development",
+            "title": "Land Development",
+            "description": "Our land development services transform raw land into valuable assets through strategic planning, infrastructure development, regulatory compliance, and sustainable growth initiatives.",
+            "group": "Development",
+            "sourceUrl": "https://foundrio-bd.com/Service-Developments/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "construction-project-management",
+            "title": "Construction Project Management",
+            "description": "We manage construction activities from inception to completion, controlling costs, monitoring quality, and ensuring successful project outcomes.",
+            "group": "Development",
+            "sourceUrl": "https://foundrio-bd.com/Service-Developments/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "property-management",
+            "title": "Property Management",
+            "description": "Our property management solutions help owners maintain and enhance the value of their assets through efficient operations, tenant management, maintenance coordination, and financial oversight.",
+            "group": "Development",
+            "sourceUrl": "https://foundrio-bd.com/Service-Developments/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "real-estate-development-consulting",
+            "title": "Real Estate Development Consulting",
+            "description": "We provide expert advice on market analysis, investment planning, project feasibility, risk assessment, and development strategies to support informed decision-making.",
+            "group": "Development",
+            "sourceUrl": "https://foundrio-bd.com/Service-Developments/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "feasibility-studies-and-environmental-impact",
+            "title": "feasibility studies & environmental impact",
+            "description": "We evaluate project viability and environmental impacts to support informed, sustainable, and regulatory-compliant development.",
+            "group": "Engineering",
+            "sourceUrl": "https://foundrio-bd.com/geotech-environment-transportation/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "soil-testing-and-geotechnical-investigation",
+            "title": "Soil Testing & Geotechnical Investigation",
+            "description": "We provide comprehensive soil testing, site investigations, borehole drilling, and geotechnical analysis to evaluate ground conditions and support safe, efficient foundation and infrastructure design.",
+            "group": "Engineering",
+            "sourceUrl": "https://foundrio-bd.com/geotech-environment-transportation/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "detailed-engineering-assessment",
+            "title": "Detailed Engineering Assessment",
+            "description": "A comprehensive technical evaluation of design, systems, and site conditions to ensure safety, efficiency, and compliance before execution.",
+            "group": "Engineering",
+            "sourceUrl": "https://foundrio-bd.com/geotech-environment-transportation/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "id": "traffic-impact-assessment-tia",
+            "title": "Traffic Impact Assessment (TIA)",
+            "description": "Our Traffic Impact Assessment services evaluate the effects of proposed developments on surrounding transportation networks. We analyze traffic flow, capacity, access, and safety to support sustainable development and regulatory compliance.",
+            "group": "Engineering",
+            "sourceUrl": "https://foundrio-bd.com/geotech-environment-transportation/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        }
+    ],
+    "stats": [
+        {
+            "value": 10,
+            "suffix": "+",
+            "label": "Years of experience",
+            "sourceUrl": "https://foundrio-bd.com/services/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "value": 250,
+            "suffix": "+",
+            "label": "Design projects completed",
+            "sourceUrl": "https://foundrio-bd.com/services/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "value": 50,
+            "suffix": "+",
+            "label": "Development projects completed",
+            "sourceUrl": "https://foundrio-bd.com/Service-Developments/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        },
+        {
+            "value": 15,
+            "suffix": "+",
+            "label": "Engineering projects completed",
+            "sourceUrl": "https://foundrio-bd.com/geotech-environment-transportation/",
+            "scrapedAt": "2026-10-14T18:11:58.535Z"
+        }
+    ]
+}

@@ -16,6 +16,10 @@
                 @if ($projects['placeholder'])
                     <x-placeholder-note class="mt-5">{{ $projects['note'] }}</x-placeholder-note>
                 @endif
+                <a href="{{ route('projects.index') }}" class="link-arrow mt-8 text-ink">
+                    <span>{{ $projects['cta_label'] }}</span>
+                    <x-icon name="arrow-right" class="size-4 text-brass-deep" />
+                </a>
             </div>
         </div>
 

@@ -14,6 +14,7 @@ use App\Models\TaskComment;
 use App\Models\TaskSubmission;
 use App\Models\User;
 use App\Models\WebsiteContent;
+use App\Support\FoundrioData;
 use App\Support\ImageManifest;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -35,6 +36,11 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(ImageManifest::class);
+
+        $this->app->singleton(FoundrioData::class, fn (): FoundrioData => new FoundrioData(
+            resource_path('data/foundrio.json'),
+            resource_path('data/future-projects.json'),
+        ));
     }
 
     /**
@@ -52,6 +58,10 @@ class AppServiceProvider extends ServiceProvider
 
         if ($isProduction) {
             URL::forceHttps();
+
+            // Never send the session cookie over plain HTTP in production,
+            // whatever SESSION_SECURE_COOKIE says.
+            config(['session.secure' => true]);
         }
 
         // Store short aliases instead of class names in polymorphic columns.

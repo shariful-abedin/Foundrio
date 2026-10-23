@@ -1,0 +1,7 @@
+import { initPasswordToggles } from './portal/password-toggle';
+import { initSubmitStates } from './portal/submit-state';
+
+// Sign-in screens and the signed-in areas. Each module is a no-op on pages
+// that do not contain its markup.
+initPasswordToggles();
+initSubmitStates();

@@ -15,7 +15,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // The demo account has a publicly known password, so it is only
+        // created for local development. Create real accounts with
+        // `php artisan user:create`.
+        if (! app()->isLocal()) {
+            $this->command?->warn('Skipped the demo account: it is only seeded in the local environment.');
+
+            return;
+        }
 
         User::factory()->create([
             'name' => 'Test User',

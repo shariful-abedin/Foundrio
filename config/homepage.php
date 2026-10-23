@@ -13,6 +13,10 @@
 | Entries flagged `placeholder` are preview content, not company facts. The
 | page shows a small disclosure note while the flag is true.
 |
+| Company facts (statistics, services, projects) are not kept here: they are
+| scraped from https://foundrio-bd.com/ into resources/data/foundrio.json and
+| merged in by App\Http\Controllers\HomeController.
+|
 */
 
 return [
@@ -63,44 +67,55 @@ return [
         'floating_caption' => ['label' => 'Design studio', 'text' => 'Every detail drawn before it is built'],
     ],
 
+    // Items come from foundrio-bd.com (see the file header).
     'stats' => [
-        'placeholder' => true,
+        'placeholder' => false,
         'note' => 'Indicative figures shown for preview purposes — to be confirmed by the company.',
-        'items' => [
-            ['value' => 15, 'suffix' => '+', 'label' => 'Years of experience'],
-            ['value' => 120, 'suffix' => '+', 'label' => 'Projects delivered'],
-            ['value' => 50, 'suffix' => '+', 'label' => 'Architects, engineers & specialists'],
-            ['value' => 25, 'suffix' => '+', 'label' => 'Major developments'],
-        ],
     ],
 
+    // Items come from foundrio-bd.com (see the file header).
     'services' => [
         'eyebrow' => 'What we do',
-        'title' => ['Six disciplines.', 'One accountable team.'],
+        'title' => ['Design. Development.', 'Engineering.'],
         'intro' => 'From feasibility to handover, our services can be engaged individually or as a fully integrated design-and-build delivery.',
         'cta_label' => 'Discuss your project',
-        'items' => [
-            ['title' => 'Architecture', 'icon' => 'compass', 'image' => 'service-architecture', 'text' => 'Concept design, planning approvals and detailed design for buildings that are functional, efficient and distinctive.'],
-            ['title' => 'Engineering', 'icon' => 'beam', 'image' => 'service-engineering', 'text' => 'Structural, civil and building-services engineering that turns ambitious design into safe, buildable reality.'],
-            ['title' => 'Construction', 'icon' => 'crane', 'image' => 'service-construction', 'text' => 'Disciplined site delivery with rigorous quality control, safety management and programme certainty.'],
-            ['title' => 'Interior Design', 'icon' => 'interior', 'image' => 'service-interior', 'text' => 'Interiors that balance identity, comfort and durability — from corporate workplaces to private residences.'],
-            ['title' => 'Project Management', 'icon' => 'timeline', 'image' => 'service-project-management', 'text' => 'Planning, cost control and coordination that keep complex projects on time, on budget and on specification.'],
-            ['title' => 'Consultancy', 'icon' => 'consult', 'image' => 'service-consultancy', 'text' => 'Feasibility studies, technical due diligence and advisory services for owners, developers and investors.'],
+
+        // Presentation only: the icon and hover image for each service, by
+        // service group, with optional overrides by service id.
+        'media' => [
+            'default' => ['icon' => 'consult', 'image' => 'service-consultancy'],
+            'groups' => [
+                'Design' => ['icon' => 'compass', 'image' => 'service-architecture'],
+                'Development' => ['icon' => 'crane', 'image' => 'service-construction'],
+                'Engineering' => ['icon' => 'beam', 'image' => 'service-engineering'],
+            ],
+            'services' => [
+                'interior-design-and-space-planning' => ['icon' => 'interior', 'image' => 'service-interior'],
+                '3d-visualization-and-animation' => ['icon' => 'innovation'],
+                'electrical-plumbing-and-hvac-solutions' => ['icon' => 'integrated'],
+                'fire-detection-and-protection-system-design' => ['icon' => 'safety'],
+                'project-development-management' => ['icon' => 'timeline', 'image' => 'service-project-management'],
+                'land-development' => ['icon' => 'experience'],
+                'construction-project-management' => ['icon' => 'crane', 'image' => 'service-project-management'],
+                'property-management' => ['icon' => 'quality', 'image' => 'service-consultancy'],
+                'real-estate-development-consulting' => ['icon' => 'consult', 'image' => 'service-consultancy'],
+                'feasibility-studies-and-environmental-impact' => ['icon' => 'consult'],
+                'soil-testing-and-geotechnical-investigation' => ['icon' => 'experience'],
+                'detailed-engineering-assessment' => ['icon' => 'precision'],
+                'traffic-impact-assessment-tia' => ['icon' => 'timeline'],
+            ],
         ],
     ],
 
+    // Items come from foundrio-bd.com (see the file header): the first four
+    // projects in the order the website lists them.
     'projects' => [
         'eyebrow' => 'Selected projects',
         'title' => ['Work that defines', 'skylines and streets.'],
-        'intro' => 'A cross-section of commercial, residential, infrastructure and hospitality work.',
-        'placeholder' => true,
+        'intro' => 'A selection of residential, commercial, interior and mixed-use work from our portfolio.',
+        'cta_label' => 'View all projects',
+        'placeholder' => false,
         'note' => 'Sample portfolio entries shown for preview — to be replaced with the company’s completed projects.',
-        'items' => [
-            ['name' => 'Meridian Corporate Tower', 'location' => 'Gulshan, Dhaka', 'category' => 'Commercial', 'year' => '2024', 'image' => 'project-commercial', 'alt' => 'Cluster of contemporary glass office towers against a blue sky', 'url' => null],
-            ['name' => 'Riverside Residences', 'location' => 'Purbachal, Dhaka', 'category' => 'Residential', 'year' => '2023', 'image' => 'project-residential', 'alt' => 'Mid-rise apartment building with dark facade and balconies', 'url' => null],
-            ['name' => 'Karnaphuli Link Road', 'location' => 'Chattogram', 'category' => 'Infrastructure', 'year' => '2022', 'image' => 'project-infrastructure', 'alt' => 'Urban expressway with light trails beneath a city skyline at night', 'url' => null],
-            ['name' => 'Sreemangal Hill Retreat', 'location' => 'Sylhet', 'category' => 'Hospitality', 'year' => '2025', 'image' => 'project-hospitality', 'alt' => 'Timber-clad contemporary retreat building framed by trees', 'url' => null],
-        ],
     ],
 
     'expertise' => [

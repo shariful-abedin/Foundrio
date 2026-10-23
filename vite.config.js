@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/portal.js'],
             refresh: true,
             // Fonts are downloaded at build time and served from /build, so
             // visitors never make requests to a third-party font CDN.

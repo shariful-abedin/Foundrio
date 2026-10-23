@@ -234,12 +234,14 @@
     }
 
     .nav-link:hover,
-    .nav-link[aria-current='true'] {
+    .nav-link[aria-current='true'],
+    .nav-link[aria-current='page'] {
         color: var(--color-paper);
     }
 
     .nav-link:hover::after,
-    .nav-link[aria-current='true']::after {
+    .nav-link[aria-current='true']::after,
+    .nav-link[aria-current='page']::after {
         transform: scaleX(1);
     }
 

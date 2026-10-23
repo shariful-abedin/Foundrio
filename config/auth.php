@@ -41,6 +41,10 @@ return [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+            // Lifetime of the "remember me" cookie in minutes. Laravel's
+            // default is 400 days; two weeks limits the window a stolen
+            // cookie stays useful.
+            'remember' => (int) env('AUTH_REMEMBER_MINUTES', 20160),
         ],
     ],
 

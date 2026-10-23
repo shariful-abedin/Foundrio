@@ -20,6 +20,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // Global, so 404s for unknown URLs carry the headers too.
         $middleware->prepend(SecurityHeaders::class);
 
+        // Ends every other session of a user once their password changes or
+        // is reset, so a stolen session does not outlive the new password.
+        $middleware->authenticateSessions();
+
         $middleware->web(append: [
             EnsureAccountIsActive::class,
             ThrottleSensitiveAuthRequests::class,
