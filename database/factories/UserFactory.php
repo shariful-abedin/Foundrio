@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\UserRole;
+use App\Models\EmployeeProfile;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -47,6 +48,13 @@ class UserFactory extends Factory
         ]);
     }
 
+    public function superAdmin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => UserRole::SuperAdmin,
+        ]);
+    }
+
     public function admin(): static
     {
         return $this->state(fn (array $attributes) => [
@@ -59,6 +67,17 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'role' => UserRole::Employee,
         ]);
+    }
+
+    /**
+     * An employee with a staff profile, managed by the given administrator
+     * (or by nobody).
+     */
+    public function managedBy(?User $administrator): static
+    {
+        return $this->employee()->afterCreating(function (User $user) use ($administrator): void {
+            EmployeeProfile::factory()->for($user)->managedBy($administrator)->create();
+        });
     }
 
     /**

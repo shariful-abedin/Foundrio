@@ -2,8 +2,12 @@
 
 namespace App\Enums;
 
+use App\Enums\Concerns\HasOptions;
+
 enum ProjectCategory: string
 {
+    use HasOptions;
+
     case Commercial = 'commercial';
     case Residential = 'residential';
     case Industrial = 'industrial';

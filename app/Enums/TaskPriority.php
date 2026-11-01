@@ -2,12 +2,17 @@
 
 namespace App\Enums;
 
+use App\Enums\Concerns\HasOptions;
+
 enum TaskPriority: string
 {
+    use HasOptions;
+
     case Low = 'low';
     case Medium = 'medium';
     case High = 'high';
-    case Critical = 'critical';
+    // Stored as "critical" by earlier versions; the value is kept so existing rows stay readable.
+    case Urgent = 'critical';
 
     public function label(): string
     {
@@ -15,7 +20,7 @@ enum TaskPriority: string
             self::Low => 'Low',
             self::Medium => 'Medium',
             self::High => 'High',
-            self::Critical => 'Critical',
+            self::Urgent => 'Urgent',
         };
     }
 
@@ -25,7 +30,7 @@ enum TaskPriority: string
             self::Low => 'neutral',
             self::Medium => 'info',
             self::High => 'warning',
-            self::Critical => 'danger',
+            self::Urgent => 'danger',
         };
     }
 
@@ -38,7 +43,7 @@ enum TaskPriority: string
             self::Low => 1,
             self::Medium => 2,
             self::High => 3,
-            self::Critical => 4,
+            self::Urgent => 4,
         };
     }
 }

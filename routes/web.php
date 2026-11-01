@@ -1,16 +1,37 @@
 <?php
 
 use App\Http\Controllers\Account\DashboardController as AccountDashboardController;
+use App\Http\Controllers\Admin\ActivityLogController;
+use App\Http\Controllers\Admin\AdministratorController;
+use App\Http\Controllers\Admin\AdministratorStatusController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\EmployeeController;
+use App\Http\Controllers\Admin\EmployeeStatusController;
+use App\Http\Controllers\Admin\FinancialTransactionController;
+use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\ProjectInquiryController as AdminProjectInquiryController;
+use App\Http\Controllers\Admin\ProjectInquiryStatusController;
+use App\Http\Controllers\Admin\ProjectUpdateController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\TaskController as AdminTaskController;
 use App\Http\Controllers\Auth\ChangePasswordController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
+use App\Http\Controllers\Employee\TaskController as EmployeeTaskController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectInquiryController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\Workspace\MarkNotificationsReadController;
+use App\Http\Controllers\Workspace\NotificationController;
+use App\Http\Controllers\Workspace\ProfileController;
+use App\Http\Controllers\Workspace\TaskAttachmentController;
+use App\Http\Controllers\Workspace\TaskCommentController;
+use App\Http\Controllers\Workspace\TaskStatusController;
+use App\Http\Controllers\Workspace\TaskUpdateController;
 use Illuminate\Support\Facades\Route;
+use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 
 Route::get('/', HomeController::class)->name('home');
 
@@ -27,17 +48,85 @@ Route::post('/start-a-project', [ProjectInquiryController::class, 'store'])->mid
 | Sign-in, sign-out, password reset and two-factor endpoints are registered
 | by Fortify (config/fortify.php, App\Providers\FortifyServiceProvider).
 | Each role's area prefix must match UserRole::areaPath().
+|
+| All staff (super administrators, administrators and employees) sign in at
+| /admin/login. It posts to Fortify's session controller, so it shares the
+| credential checks, throttling, two-factor step and session handling of
+| /login; LoginResponse then sends each role to its own dashboard.
 */
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::view('/login', 'admin.login')->name('login');
+        Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:login')->name('login.store');
+    });
+
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->middleware('auth')->name('logout');
+});
+
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/user/password', ChangePasswordController::class)->name('password.change');
 
-    Route::prefix('admin')->name('admin.')->middleware(['role:admin', 'password.changed'])->group(function () {
-        Route::get('/', AdminDashboardController::class)->name('dashboard');
+    /*
+    | Admin panel: super administrators and administrators. Controllers and
+    | policies narrow what an administrator sees to their own employees,
+    | projects and tasks.
+    */
+    Route::prefix('admin')->name('admin.')->middleware(['role:super_admin,admin', 'password.changed'])->group(function () {
+        Route::redirect('/', '/admin/dashboard')->name('home');
+        Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
+
+        Route::resource('employees', EmployeeController::class)->only(['index', 'create', 'store', 'show']);
+        Route::resource('projects', AdminProjectController::class)->except('destroy');
+        Route::post('/projects/{project}/updates', ProjectUpdateController::class)->name('projects.updates.store');
+        Route::resource('tasks', AdminTaskController::class);
+        Route::get('/reports', ReportController::class)->name('reports.index');
+
+        // Project inquiries from the "Start a project" form.
+        Route::get('/inquiries', [AdminProjectInquiryController::class, 'index'])->name('inquiries.index');
+        Route::get('/inquiries/{projectInquiry}', [AdminProjectInquiryController::class, 'show'])->whereNumber('projectInquiry')->name('inquiries.show');
+        Route::patch('/inquiries/{projectInquiry}/status', ProjectInquiryStatusController::class)->whereNumber('projectInquiry')->name('inquiries.status');
+        Route::delete('/inquiries/{projectInquiry}', [AdminProjectInquiryController::class, 'destroy'])->whereNumber('projectInquiry')->name('inquiries.destroy');
+
+        // Super administrator only: account management, finances and the audit log.
+        Route::middleware('role:super_admin')->group(function () {
+            Route::resource('employees', EmployeeController::class)->only(['edit', 'update', 'destroy']);
+            Route::patch('/employees/{employee}/status', EmployeeStatusController::class)->name('employees.status');
+
+            Route::resource('admins', AdministratorController::class)->except('destroy')->parameters(['admins' => 'administrator']);
+            Route::patch('/admins/{administrator}/status', AdministratorStatusController::class)->name('admins.status');
+
+            Route::resource('projects', AdminProjectController::class)->only('destroy');
+
+            Route::resource('finance', FinancialTransactionController::class)->only(['index', 'create', 'store', 'destroy'])->parameters(['finance' => 'transaction']);
+            Route::get('/activity', ActivityLogController::class)->name('activity.index');
+        });
     });
 
     Route::prefix('employee')->name('employee.')->middleware(['role:employee', 'password.changed'])->group(function () {
-        Route::get('/', EmployeeDashboardController::class)->name('dashboard');
+        Route::redirect('/', '/employee/dashboard')->name('home');
+        Route::get('/dashboard', EmployeeDashboardController::class)->name('dashboard');
+        Route::get('/tasks', [EmployeeTaskController::class, 'index'])->name('tasks.index');
+        Route::get('/tasks/{task}', [EmployeeTaskController::class, 'show'])->name('tasks.show');
+    });
+
+    /*
+    | Pages every staff role shares. The prefix must match
+    | UserRole::SHARED_WORKSPACE_PATH. Task actions are authorized per task
+    | by App\Policies\TaskPolicy.
+    */
+    Route::prefix('workspace')->name('workspace.')->middleware(['role:super_admin,admin,employee', 'password.changed'])->group(function () {
+        Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+        Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+        Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::post('/notifications/read', MarkNotificationsReadController::class)->name('notifications.read');
+        Route::get('/notifications/{notification}', [NotificationController::class, 'show'])->whereUuid('notification')->name('notifications.show');
+
+        Route::patch('/tasks/{task}/status', TaskStatusController::class)->name('tasks.status');
+        Route::post('/tasks/{task}/comments', TaskCommentController::class)->middleware('throttle:comments')->name('tasks.comments.store');
+        Route::post('/tasks/{task}/updates', TaskUpdateController::class)->middleware('throttle:uploads')->name('tasks.updates.store');
+        Route::get('/files/{attachment}', TaskAttachmentController::class)->name('files.show');
     });
 
     Route::prefix('account')->name('account.')->middleware(['role:user', 'password.changed'])->group(function () {

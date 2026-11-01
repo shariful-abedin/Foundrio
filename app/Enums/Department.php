@@ -2,8 +2,12 @@
 
 namespace App\Enums;
 
+use App\Enums\Concerns\HasOptions;
+
 enum Department: string
 {
+    use HasOptions;
+
     case Architecture = 'architecture';
     case StructuralEngineering = 'structural_engineering';
     case CivilEngineering = 'civil_engineering';

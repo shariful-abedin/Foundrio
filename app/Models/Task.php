@@ -18,10 +18,11 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * `status`, `created_by` and the workflow timestamps are not mass assignable;
- * they change only through App\Services\TaskWorkflow.
+ * `status`, `created_by`, `project_id` and the workflow timestamps are not
+ * mass assignable; they change only through App\Services\TaskWorkflow.
+ * `created_by` is the administrator responsible for the task.
  */
-#[Fillable(['title', 'description', 'priority', 'deadline'])]
+#[Fillable(['title', 'description', 'priority', 'start_date', 'deadline'])]
 class Task extends Model
 {
     /** @use HasFactory<TaskFactory> */
@@ -35,9 +36,11 @@ class Task extends Model
         return [
             'priority' => TaskPriority::class,
             'status' => TaskStatus::class,
+            'start_date' => 'date',
             'deadline' => 'datetime',
             'started_at' => 'datetime',
             'submitted_at' => 'datetime',
+            'completed_at' => 'datetime',
             'approved_at' => 'datetime',
             'deadline_reminder_sent_at' => 'datetime',
             'overdue_notified_at' => 'datetime',
@@ -45,6 +48,16 @@ class Task extends Model
     }
 
     /**
+     * Short identifier shown to staff, e.g. "T-0042".
+     */
+    public function reference(): string
+    {
+        return 'T-'.str_pad((string) $this->getKey(), 4, '0', STR_PAD_LEFT);
+    }
+
+    /**
+     * The administrator who assigned the task.
+     *
      * @return BelongsTo<User, $this>
      */
     public function creator(): BelongsTo
@@ -61,6 +74,14 @@ class Task extends Model
     }
 
     /**
+     * @return BelongsTo<Project, $this>
+     */
+    public function project(): BelongsTo
+    {
+        return $this->belongsTo(Project::class)->withTrashed();
+    }
+
+    /**
      * @return BelongsToMany<User, $this>
      */
     public function assignees(): BelongsToMany
@@ -71,6 +92,8 @@ class Task extends Model
     }
 
     /**
+     * Work updates posted on the task, newest last.
+     *
      * @return HasMany<TaskSubmission, $this>
      */
     public function submissions(): HasMany
@@ -137,6 +160,14 @@ class Task extends Model
     }
 
     /**
+     * Whether the administrator is responsible for this task; see managedBy().
+     */
+    public function isManagedBy(User $administrator): bool
+    {
+        return static::query()->whereKey($this->getKey())->managedBy($administrator)->exists();
+    }
+
+    /**
      * @param  Builder<Task>  $query
      */
     #[Scope]
@@ -146,12 +177,54 @@ class Task extends Model
     }
 
     /**
+     * Tasks an administrator is responsible for: ones they assigned, ones in
+     * a project they manage, and ones given to an employee they manage.
+     *
+     * @param  Builder<Task>  $query
+     */
+    #[Scope]
+    protected function managedBy(Builder $query, User $administrator): void
+    {
+        $query->where(fn (Builder $query) => $query
+            ->where('created_by', $administrator->id)
+            ->orWhereHas('project', fn (Builder $project) => $project->where('manager_id', $administrator->id))
+            ->orWhereHas('assignees.employeeProfile', fn (Builder $profile) => $profile->where('managed_by', $administrator->id)));
+    }
+
+    /**
+     * Tasks the given user may see: all of them for a super administrator,
+     * the ones they manage for an administrator, and only their own
+     * assignments for an employee.
+     *
+     * @param  Builder<Task>  $query
+     */
+    #[Scope]
+    protected function visibleTo(Builder $query, User $user): void
+    {
+        match (true) {
+            $user->isSuperAdmin() => null,
+            $user->isAdmin() => $query->managedBy($user),
+            $user->isEmployee() => $query->assignedTo($user),
+            default => $query->whereRaw('1 = 0'),
+        };
+    }
+
+    /**
      * @param  Builder<Task>  $query
      */
     #[Scope]
     protected function open(Builder $query): void
     {
         $query->whereIn('status', TaskStatus::openStatuses());
+    }
+
+    /**
+     * @param  Builder<Task>  $query
+     */
+    #[Scope]
+    protected function done(Builder $query): void
+    {
+        $query->whereIn('status', TaskStatus::doneStatuses());
     }
 
     /**

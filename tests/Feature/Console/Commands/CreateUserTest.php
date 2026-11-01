@@ -62,3 +62,13 @@ it('refuses an unknown role', function () {
 
     $this->assertDatabaseCount('users', 0);
 });
+
+it('creates the first super administrator from the command line', function () {
+    $this->artisan('user:create', ['--name' => 'Farhana Kabir', '--email' => 'owner@example.com', '--role' => 'super_admin'])
+        ->expectsQuestion('Password', 'Str0ng!Passw0rd#')
+        ->expectsQuestion('Confirm password', 'Str0ng!Passw0rd#')
+        ->expectsOutputToContain('Created Super Admin account for [owner@example.com].')
+        ->assertSuccessful();
+
+    expect(User::query()->where('email', 'owner@example.com')->sole()->role)->toBe(UserRole::SuperAdmin);
+});

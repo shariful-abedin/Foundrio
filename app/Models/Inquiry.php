@@ -55,11 +55,31 @@ class Inquiry extends Model
     }
 
     /**
+     * Short identifier shown to staff, e.g. "#0042".
+     */
+    public function reference(): string
+    {
+        return '#'.str_pad((string) $this->getKey(), 4, '0', STR_PAD_LEFT);
+    }
+
+    /**
      * @param  Builder<Inquiry>  $query
      */
     #[Scope]
     protected function unread(Builder $query): void
     {
         $query->where('status', InquiryStatus::New);
+    }
+
+    /**
+     * Project inquiries from the "Start a project" form, as opposed to
+     * general contact messages.
+     *
+     * @param  Builder<Inquiry>  $query
+     */
+    #[Scope]
+    protected function quoteRequests(Builder $query): void
+    {
+        $query->where('type', InquiryType::Quote);
     }
 }

@@ -23,6 +23,11 @@ enum AuditEvent: string
     case EmployeeActivated = 'employee.activated';
     case EmployeeDeleted = 'employee.deleted';
 
+    case AdminCreated = 'admin.created';
+    case AdminUpdated = 'admin.updated';
+    case AdminDeactivated = 'admin.deactivated';
+    case AdminActivated = 'admin.activated';
+
     case TaskCreated = 'task.created';
     case TaskUpdated = 'task.updated';
     case TaskDeleted = 'task.deleted';
@@ -35,10 +40,16 @@ enum AuditEvent: string
     case TaskAttachmentUploaded = 'task.attachment_uploaded';
     case TaskAttachmentDeleted = 'task.attachment_deleted';
     case TaskCommented = 'task.commented';
+    case TaskUpdatePosted = 'task.update_posted';
 
     case ProjectCreated = 'project.created';
     case ProjectUpdated = 'project.updated';
     case ProjectDeleted = 'project.deleted';
+    case ProjectTeamChanged = 'project.team_changed';
+    case ProjectUpdatePosted = 'project.update_posted';
+
+    case TransactionRecorded = 'finance.transaction_recorded';
+    case TransactionVoided = 'finance.transaction_voided';
 
     case ServiceCreated = 'service.created';
     case ServiceUpdated = 'service.updated';
@@ -52,6 +63,32 @@ enum AuditEvent: string
     public function label(): string
     {
         return ucfirst(str_replace(['.', '_'], [' — ', ' '], $this->value));
+    }
+
+    /**
+     * The area of the application the event belongs to, e.g. "task".
+     */
+    public function group(): string
+    {
+        return strtok($this->value, '.');
+    }
+
+    /**
+     * Event groups for filtering the audit log.
+     *
+     * @return array<string, string> group => label
+     */
+    public static function groupOptions(): array
+    {
+        return [
+            'auth' => 'Sign-in & security',
+            'admin' => 'Administrator accounts',
+            'employee' => 'Employee accounts',
+            'project' => 'Projects',
+            'task' => 'Tasks',
+            'finance' => 'Finance',
+            'inquiry' => 'Inquiries',
+        ];
     }
 
     public function isSecurityEvent(): bool

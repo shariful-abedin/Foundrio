@@ -16,16 +16,17 @@ use function Laravel\Prompts\password;
 use function Laravel\Prompts\text;
 
 /**
- * Creates an account from the command line, e.g. the first administrator.
- * The password is always prompted for, never passed as an option, so it
- * does not end up in shell history.
+ * Creates an account from the command line. This is the only way to create a
+ * super administrator; the web panel can only create administrators and
+ * employees. The password is always prompted for, never passed as an option,
+ * so it does not end up in shell history.
  *
- * Example: php artisan user:create --role=admin --name="Jane Doe" --email=jane@example.com
+ * Example: php artisan user:create --role=super_admin --name="Jane Doe" --email=jane@example.com
  */
 #[Signature('user:create
     {--name= : Full name}
     {--email= : Email address used to sign in}
-    {--role=user : One of admin, employee or user}
+    {--role=user : One of super_admin, admin, employee or user}
     {--temporary-password : Make the user choose a new password at first sign-in}')]
 #[Description('Create a user account with a given role')]
 class CreateUser extends Command

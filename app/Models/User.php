@@ -46,9 +46,32 @@ class User extends Authenticatable
         ];
     }
 
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === UserRole::SuperAdmin;
+    }
+
+    /**
+     * Strictly the Administrator role; see hasAdministrativeRole() for
+     * administrators and super administrators together.
+     */
     public function isAdmin(): bool
     {
         return $this->role === UserRole::Admin;
+    }
+
+    /**
+     * Super administrators and administrators, who manage employees,
+     * projects and tasks.
+     */
+    public function hasAdministrativeRole(): bool
+    {
+        return $this->role->isAdministrative();
+    }
+
+    public function isStaff(): bool
+    {
+        return $this->role->isStaff();
     }
 
     public function isEmployee(): bool
@@ -75,6 +98,28 @@ class User extends Authenticatable
         return $this->two_factor_secret !== null && $this->two_factor_confirmed_at !== null;
     }
 
+    /**
+     * Share of assigned tasks that are done, as a whole percentage, or null
+     * when nothing is assigned. Needs withTaskStatistics().
+     */
+    public function completionRate(): ?int
+    {
+        $assigned = (int) $this->assigned_tasks_count;
+
+        return $assigned === 0 ? null : (int) round(((int) $this->done_tasks_count / $assigned) * 100);
+    }
+
+    /**
+     * Share of done tasks finished by their deadline, as a whole percentage,
+     * or null when nothing is done yet. Needs withTaskStatistics().
+     */
+    public function onTimeRate(): ?int
+    {
+        $done = (int) $this->done_tasks_count;
+
+        return $done === 0 ? null : (int) round(((int) $this->on_time_tasks_count / $done) * 100);
+    }
+
     public function initials(): string
     {
         return collect(preg_split('/\s+/', trim($this->name)) ?: [])
@@ -90,6 +135,38 @@ class User extends Authenticatable
     public function employeeProfile(): HasOne
     {
         return $this->hasOne(EmployeeProfile::class);
+    }
+
+    /**
+     * Profiles of the employees this administrator manages.
+     *
+     * @return HasMany<EmployeeProfile, $this>
+     */
+    public function managedProfiles(): HasMany
+    {
+        return $this->hasMany(EmployeeProfile::class, 'managed_by');
+    }
+
+    /**
+     * Projects this administrator is responsible for.
+     *
+     * @return HasMany<Project, $this>
+     */
+    public function managedProjects(): HasMany
+    {
+        return $this->hasMany(Project::class, 'manager_id');
+    }
+
+    /**
+     * Projects whose team this employee belongs to.
+     *
+     * @return BelongsToMany<Project, $this>
+     */
+    public function projects(): BelongsToMany
+    {
+        return $this->belongsToMany(Project::class)
+            ->withPivot('assigned_by')
+            ->withTimestamps();
     }
 
     /**
@@ -142,6 +219,15 @@ class User extends Authenticatable
      * @param  Builder<User>  $query
      */
     #[Scope]
+    protected function superAdmins(Builder $query): void
+    {
+        $query->where('role', UserRole::SuperAdmin);
+    }
+
+    /**
+     * @param  Builder<User>  $query
+     */
+    #[Scope]
     protected function admins(Builder $query): void
     {
         $query->where('role', UserRole::Admin);
@@ -163,5 +249,58 @@ class User extends Authenticatable
     protected function active(Builder $query): void
     {
         $query->where('is_active', true);
+    }
+
+    /**
+     * Adds the task counts that completionRate() and onTimeRate() read, and
+     * the open and overdue counts shown beside them.
+     *
+     * @param  Builder<User>  $query
+     */
+    #[Scope]
+    protected function withTaskStatistics(Builder $query): void
+    {
+        $query->withCount([
+            'assignedTasks as assigned_tasks_count',
+            'assignedTasks as done_tasks_count' => fn (Builder $tasks) => $tasks->done(),
+            'assignedTasks as open_tasks_count' => fn (Builder $tasks) => $tasks->open(),
+            'assignedTasks as overdue_tasks_count' => fn (Builder $tasks) => $tasks->overdue(),
+            'assignedTasks as on_time_tasks_count' => fn (Builder $tasks) => $tasks->done()->whereColumn('completed_at', '<=', 'deadline'),
+        ]);
+    }
+
+    /**
+     * Employees whose profile names the given administrator as their manager.
+     *
+     * @param  Builder<User>  $query
+     */
+    #[Scope]
+    protected function managedBy(Builder $query, User $administrator): void
+    {
+        $query->whereHas('employeeProfile', fn (Builder $profile) => $profile->where('managed_by', $administrator->id));
+    }
+
+    /**
+     * Employees the given user may manage: all of them for a super
+     * administrator, only their own for an administrator, none otherwise.
+     *
+     * @param  Builder<User>  $query
+     */
+    #[Scope]
+    protected function manageableBy(Builder $query, User $user): void
+    {
+        $query->employees();
+
+        if ($user->isSuperAdmin()) {
+            return;
+        }
+
+        if ($user->isAdmin()) {
+            $query->managedBy($user);
+
+            return;
+        }
+
+        $query->whereRaw('1 = 0');
     }
 }

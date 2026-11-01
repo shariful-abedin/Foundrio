@@ -2,14 +2,19 @@
 
 namespace App\Enums;
 
+use App\Enums\Concerns\HasOptions;
+
 /**
  * Task workflow states and the transitions each role may perform.
  *
- * PENDING → IN_PROGRESS → COMPLETED → (admin review) → APPROVED
- *                                   ↘ REVISION_REQUIRED → IN_PROGRESS
+ * Employees move their own tasks between Pending, In Progress and Completed.
+ * Administrators may set any status, including approving completed work or
+ * sending it back for revision. Approved tasks are locked for employees.
  */
 enum TaskStatus: string
 {
+    use HasOptions;
+
     case Pending = 'pending';
     case InProgress = 'in_progress';
     case Completed = 'completed';
@@ -21,7 +26,7 @@ enum TaskStatus: string
         return match ($this) {
             self::Pending => 'Pending',
             self::InProgress => 'In Progress',
-            self::Completed => 'Submitted for Review',
+            self::Completed => 'Completed',
             self::RevisionRequired => 'Revision Required',
             self::Approved => 'Approved',
         };
@@ -34,10 +39,10 @@ enum TaskStatus: string
     {
         return match ($this) {
             self::Pending => 'neutral',
-            self::InProgress => 'info',
-            self::Completed => 'warning',
+            self::InProgress => 'progress',
+            self::Completed => 'success',
             self::RevisionRequired => 'danger',
-            self::Approved => 'success',
+            self::Approved => 'accent',
         };
     }
 
@@ -48,18 +53,13 @@ enum TaskStatus: string
      */
     public function allowedTransitionsFor(UserRole $role): array
     {
-        return match ($role) {
-            UserRole::Employee => match ($this) {
-                self::Pending => [self::InProgress],
-                self::InProgress => [self::Completed],
-                self::RevisionRequired => [self::InProgress],
-                default => [],
-            },
-            UserRole::Admin => match ($this) {
-                self::Completed => [self::Approved, self::RevisionRequired],
-                default => [],
-            },
+        $targets = match ($role) {
+            UserRole::SuperAdmin, UserRole::Admin => self::cases(),
+            UserRole::Employee => $this === self::Approved ? [] : [self::Pending, self::InProgress, self::Completed],
+            UserRole::User => [],
         };
+
+        return array_values(array_filter($targets, fn (self $target): bool => $target !== $this));
     }
 
     public function canTransitionTo(self $target, UserRole $role): bool
@@ -76,10 +76,26 @@ enum TaskStatus: string
     }
 
     /**
+     * Whether the task's work is finished.
+     */
+    public function isDone(): bool
+    {
+        return in_array($this, self::doneStatuses(), true);
+    }
+
+    /**
      * @return list<self>
      */
     public static function openStatuses(): array
     {
         return [self::Pending, self::InProgress, self::RevisionRequired];
+    }
+
+    /**
+     * @return list<self>
+     */
+    public static function doneStatuses(): array
+    {
+        return [self::Completed, self::Approved];
     }
 }

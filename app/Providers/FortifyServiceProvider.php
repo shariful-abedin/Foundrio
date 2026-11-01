@@ -6,6 +6,7 @@ use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Responses\LoginResponse;
+use App\Http\Responses\LogoutResponse;
 use App\Http\Responses\PasswordResetLinkResponse;
 use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
@@ -19,6 +20,7 @@ use Illuminate\Support\Str;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Contracts\FailedPasswordResetLinkRequestResponse;
 use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
+use Laravel\Fortify\Contracts\LogoutResponse as LogoutResponseContract;
 use Laravel\Fortify\Contracts\SuccessfulPasswordResetLinkRequestResponse;
 use Laravel\Fortify\Contracts\TwoFactorLoginResponse as TwoFactorLoginResponseContract;
 use Laravel\Fortify\Fortify;
@@ -36,6 +38,7 @@ class FortifyServiceProvider extends ServiceProvider
 
         $this->app->singleton(LoginResponseContract::class, LoginResponse::class);
         $this->app->singleton(TwoFactorLoginResponseContract::class, LoginResponse::class);
+        $this->app->singleton(LogoutResponseContract::class, LogoutResponse::class);
         $this->app->bind(FailedPasswordResetLinkRequestResponse::class, PasswordResetLinkResponse::class);
         $this->app->bind(SuccessfulPasswordResetLinkRequestResponse::class, PasswordResetLinkResponse::class);
     }
@@ -63,6 +66,14 @@ class FortifyServiceProvider extends ServiceProvider
             }
 
             if (! $user->is_active || ! Hash::check($request->string('password')->toString(), $user->password)) {
+                return null;
+            }
+
+            // The staff sign-in form (/admin/login) accepts super administrators,
+            // administrators and employees; LoginResponse then sends each to
+            // their own dashboard. Other accounts get the generic failure, so
+            // the form reveals nothing.
+            if ($request->routeIs('admin.login.store') && ! $user->isStaff()) {
                 return null;
             }
 
@@ -113,7 +124,7 @@ class FortifyServiceProvider extends ServiceProvider
             ], Response::HTTP_TOO_MANY_REQUESTS, $headers);
         }
 
-        return redirect()->route('login')
+        return redirect()->route($request->routeIs('admin.*') ? 'admin.login' : 'login')
             ->withInput($request->only(Fortify::username(), 'remember'))
             ->withErrors([Fortify::username() => $message]);
     }

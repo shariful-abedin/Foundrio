@@ -1,7 +1,8 @@
 @props([
     // Label shown while the request is in flight (see resources/js/portal/submit-state.js).
     'busyLabel' => null,
-    // Matches the x-button variants: "dark" on paper surfaces, "primary" (brass) on ink surfaces.
+    // Matches the x-button variants: "dark" on paper surfaces, "primary" (brass) on ink surfaces;
+    // "danger" is for destructive actions.
     'variant' => 'dark',
 ])
 
@@ -9,6 +10,7 @@
     $variants = [
         'dark' => 'bg-ink text-paper hover:bg-graphite disabled:bg-graphite',
         'primary' => 'bg-brass text-ink hover:bg-paper disabled:bg-brass/70',
+        'danger' => 'bg-red-700 text-paper hover:bg-red-600 disabled:bg-red-700/70',
     ];
 @endphp
 

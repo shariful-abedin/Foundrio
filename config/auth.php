@@ -118,4 +118,17 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Development Seed Password
+    |--------------------------------------------------------------------------
+    |
+    | Password given to the demo accounts created by
+    | Database\Seeders\DevelopmentSeeder. The seeder refuses to run outside
+    | the local and testing environments, or when this is not set.
+    |
+    */
+
+    'dev_seed_password' => env('DEV_SEED_PASSWORD'),
+
 ];

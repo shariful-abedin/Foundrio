@@ -2,12 +2,16 @@
 
 namespace App\Enums;
 
+use App\Enums\Concerns\HasOptions;
+
 /**
  * Estimated budget ranges offered on the project inquiry form, in
  * Bangladeshi taka (1 crore = 100 lakh = 10,000,000).
  */
 enum InquiryBudget: string
 {
+    use HasOptions;
+
     case UnderTenLakh = 'under_10_lakh';
     case TenToFiftyLakh = '10_to_50_lakh';
     case FiftyLakhToOneCrore = '50_lakh_to_1_crore';

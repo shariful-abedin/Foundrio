@@ -24,8 +24,8 @@ class ProjectInquiryController extends Controller
         return view('project-inquiry.create', [
             'page' => config('pages.project_inquiry'),
             'company' => $data->company(),
-            'projectTypes' => $this->optionLabels(InquiryProjectType::cases()),
-            'budgets' => $this->optionLabels(InquiryBudget::cases()),
+            'projectTypes' => InquiryProjectType::options(),
+            'budgets' => InquiryBudget::options(),
             'contactMethods' => ContactMethod::cases(),
         ]);
     }
@@ -45,16 +45,5 @@ class ProjectInquiryController extends Controller
         return to_route('project-inquiry.create')
             ->withFragment('inquiry-form')
             ->with('status', 'project-inquiry-submitted');
-    }
-
-    /**
-     * @param  list<InquiryProjectType|InquiryBudget>  $cases
-     * @return array<string, string>
-     */
-    private function optionLabels(array $cases): array
-    {
-        return collect($cases)
-            ->mapWithKeys(fn (InquiryProjectType|InquiryBudget $case): array => [$case->value => $case->label()])
-            ->all();
     }
 }

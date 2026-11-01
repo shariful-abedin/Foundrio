@@ -1,3 +1,4 @@
+import { initChartTooltips } from './portal/chart-tooltips';
 import { initPasswordToggles } from './portal/password-toggle';
 import { initSubmitStates } from './portal/submit-state';
 
@@ -5,3 +6,4 @@ import { initSubmitStates } from './portal/submit-state';
 // that do not contain its markup.
 initPasswordToggles();
 initSubmitStates();
+initChartTooltips();

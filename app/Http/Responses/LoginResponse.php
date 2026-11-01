@@ -10,9 +10,11 @@ use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 use Laravel\Fortify\Contracts\TwoFactorLoginResponse as TwoFactorLoginResponseContract;
 
 /**
- * Sends each role to its own area. A previously intended URL is honoured
- * only when it belongs to the signed-in user's area, so a link to an admin
- * page never bounces an employee into a 403.
+ * Sends each role to its own area: super administrators and administrators
+ * to /admin/dashboard, employees to /employee/dashboard. A previously
+ * intended URL is honoured only when it belongs to the signed-in user's
+ * area (or the pages all staff share), so a link to an admin page never
+ * bounces an employee into a 403.
  */
 class LoginResponse implements LoginResponseContract, TwoFactorLoginResponseContract
 {
@@ -29,10 +31,13 @@ class LoginResponse implements LoginResponseContract, TwoFactorLoginResponseCont
         $user = $request->user();
 
         $intended = (string) $request->session()->pull('url.intended', '');
-        $area = url($user->role->areaPath());
 
-        if ($intended === $area || str_starts_with($intended, $area.'/')) {
-            return redirect()->to($intended);
+        foreach ($user->role->workspacePaths() as $path) {
+            $area = url($path);
+
+            if ($intended === $area || str_starts_with($intended, $area.'/')) {
+                return redirect()->to($intended);
+            }
         }
 
         return redirect()->route($user->role->homeRoute());

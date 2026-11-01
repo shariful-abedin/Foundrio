@@ -2,8 +2,12 @@
 
 namespace App\Enums;
 
+use App\Enums\Concerns\HasOptions;
+
 enum InquiryProjectType: string
 {
+    use HasOptions;
+
     case Architecture = 'architecture';
     case InteriorDesign = 'interior_design';
     case Construction = 'construction';

@@ -2,18 +2,28 @@
 
 namespace App\Enums;
 
+use App\Enums\Concerns\HasOptions;
+
+/**
+ * Where an inquiry stands in the office's follow-up. New submissions start
+ * as `New`; administrators move them on from the admin panel.
+ */
 enum InquiryStatus: string
 {
+    use HasOptions;
+
     case New = 'new';
-    case Read = 'read';
-    case Contacted = 'contacted';
+    case Reviewed = 'reviewed';
+    case InProgress = 'in_progress';
+    case Completed = 'completed';
 
     public function label(): string
     {
         return match ($this) {
             self::New => 'New',
-            self::Read => 'Read',
-            self::Contacted => 'Contacted',
+            self::Reviewed => 'Reviewed',
+            self::InProgress => 'In progress',
+            self::Completed => 'Completed',
         };
     }
 
@@ -21,8 +31,9 @@ enum InquiryStatus: string
     {
         return match ($this) {
             self::New => 'info',
-            self::Read => 'neutral',
-            self::Contacted => 'success',
+            self::Reviewed => 'neutral',
+            self::InProgress => 'progress',
+            self::Completed => 'success',
         };
     }
 }
