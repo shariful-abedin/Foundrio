@@ -1,6 +1,6 @@
 # Foundrio — Product Backlog
 
-Last updated: 4 November 2026 (Sprint 3, Part 1)
+Last updated: 4 November 2026 (Sprint 3, Part 2)
 
 ## Status key
 
@@ -17,9 +17,9 @@ Every Sprint 2 and Sprint 3 requirement below is a **proposed** requirement. The
 
 ## Sprint 3 — Proposed scope, prepared for client confirmation
 
-Sprint 3 covers online project inquiries, the admin inquiry management panel, the Projects pages, the Team page, the Start a Project inquiry form and the continuation of the employee dashboard. It is delivered in two parts: **Part 1** is tasks 1–4, and **Part 2** is tasks 5–11.
+Sprint 3 covers online project inquiries, the admin inquiry management panel, the Projects pages, the Team page, the Start a Project inquiry form and the continuation of the employee dashboard. It is delivered in three parts: **Part 1** is tasks 1–4, **Part 2** is tasks 5–8, and **Part 3** is tasks 9–11.
 
-Several Part 2 tasks were already built in earlier work. Where the automated test suite confirms that work, the task is marked Done below. Part 2 will check it again against the criteria the client confirms.
+Some later tasks were already built in earlier work. A task is marked Done only when it belongs to a delivered part and the automated test suite confirms it. Part 3 tasks stay open until Part 3 reviews them, even where some of the work already exists.
 
 ### Task board
 
@@ -28,21 +28,21 @@ Several Part 2 tasks were already built in earlier work. Where the automated tes
 | 1 | Confirm Sprint 3 scope and update the backlog | 1 | — | In Progress: scope, criteria and dependencies recorded; client confirmation outstanding | Pending Client Confirmation |
 | 2 | Projects pages | 1 | 1 | Done | Pending Client Confirmation |
 | 3 | Team page and company details | 1 | 1 | Done | Pending Client Confirmation |
-| 4 | Start a Project inquiry page | 1 | 1 | In Progress: page built and working with 10 fields; the specification for 11 fields is missing (Q6) | Pending Client Confirmation |
-| 5 | Inquiry database and saving API | 2 | 4, Q6 | In Progress: database table and saving through the form exist; the JSON inquiry API is not built | Pending Client Confirmation |
-| 6 | Start a Project buttons across the website | 2 | 4 | Done (built earlier) | Pending Client Confirmation |
-| 7 | Admin login | 2 | — | Done (built in Sprint 2) | Pending Client Confirmation |
-| 8 | Admin dashboard | 2 | 5, 7 | Done (built earlier) | Pending Client Confirmation |
-| 9 | Inquiry management panel | 2 | 5, 7 | Done (built earlier) | Pending Client Confirmation |
-| 10 | Automated tests for Sprint 3 | 2 | 2–9, 11 | Pending | Pending Client Confirmation |
-| 11 | Employee dashboard continuation | 2 | Sprint 2 tasks 4 and 6, Q10 | Pending: scope not yet defined (Q10) | Pending Client Confirmation |
+| 4 | Start a Project inquiry page | 1 | 1 | Done: 11 fields since Part 2; the 11th field (project location) was chosen by the project team (Q6) | Pending Client Confirmation |
+| 5 | Inquiry database and saving API | 2 | 4, Q6 | Done | Pending Client Confirmation |
+| 6 | Start a Project buttons across the website | 2 | 4 | Done | Pending Client Confirmation |
+| 7 | Admin login | 2 | — | Done: staff sign-in kept by the project team's decision (Q12) | Pending Client Confirmation |
+| 8 | Admin dashboard | 2 | 5, 7 | Done | Pending Client Confirmation |
+| 9 | Inquiry management panel | 3 | 5, 7 | In Progress: built in earlier work and its tests pass; review is scheduled for Part 3 | Pending Client Confirmation |
+| 10 | Automated tests for Sprint 3 | 3 | 2–9, 11 | Pending | Pending Client Confirmation |
+| 11 | Employee dashboard continuation | 3 | Sprint 2 tasks 4 and 6, Q10 | Pending: scope not yet defined (Q10) | Pending Client Confirmation |
 
 ### S3-1 · Confirm Sprint 3 scope and update the backlog
 
 - [x] All 11 Sprint 3 tasks are recorded with acceptance criteria, dependencies and a status.
 - [x] A task is marked Done only when the automated test suite confirms it.
 - [ ] The client has confirmed the Sprint 3 scope and these acceptance criteria.
-- [ ] The client has answered questions Q6–Q11.
+- [ ] The client has answered questions Q6–Q12.
 
 ### S3-2 · Projects pages
 
@@ -81,46 +81,63 @@ All content comes from the company data file (`resources/data/foundrio.json`, co
 - [x] `/start-a-project` has a dark theme in the Foundrio design, with a clear heading and introduction, and works on desktop, tablet and phone.
 - [x] The fields are grouped into "About you", "Your project" and "Preferred contact method".
 - [x] Required fields are identified: the form says "All fields are required unless marked optional", and optional fields are labelled as such.
-- [x] Each field uses a suitable input: email, telephone, date, drop-down lists, a text area and a choice of contact method.
+- [x] Each field uses a suitable input: email, telephone, date, drop-down lists, text fields, a text area and a choice of contact method.
 - [x] Errors appear beside their fields, with a summary above the form, and the entered values are kept when a submission fails.
-- [x] A clear message confirms a successful submission, and another says when the confirmation email could not be sent.
-- [ ] The form has exactly the 11 fields of the confirmed specification. *Current state:* 10 fields, and no project document defines 11 (Q6).
+- [x] A clear message confirms a successful submission, another says when the confirmation email could not be sent, and a third says when the inquiry could not be saved.
+- [x] The form has 11 fields: full name, email address, phone number (optional), company or organization (optional), project type, project title, project location, project description, estimated budget, expected start date (optional) and preferred contact method. The project team chose project location as the 11th field on 4 November 2026 (Q6).
 
 ### S3-5 · Inquiry database and saving API
 
-- [x] The `inquiries` table stores every field of the form.
-- [x] A valid submission is saved as a new quote request. Only the form's fields are accepted, a visitor can submit at most three inquiries a minute, and an accidental repeat is saved only once.
-- [x] The visitor receives a confirmation email and the office receives a notification.
-- [ ] A JSON inquiry API that the form can submit to. *Not built yet.*
-- [ ] The table and the saving process include the 11th field once it is confirmed (Q6).
+- [x] The existing `inquiries` table stores all 11 fields. Part 2 added a `project_location` column; existing records were kept, and their location is empty.
+- [x] Each inquiry has a status (New, Reviewed, In progress or Completed; a new inquiry starts as New) and `created_at` and `updated_at` timestamps.
+- [x] The form posts to `POST /start-a-project`. The server validates all 11 fields, whatever the browser checks.
+- [x] A valid submission is saved to MySQL as a new quote request. Only the form's fields are accepted, so mass assignment is not possible.
+- [x] The form is protected against cross-site request forgery: a submission without a valid CSRF token is refused.
+- [x] Spam protection: each visitor can submit at most 3 inquiries a minute and 10 an hour, and an identical repeat within ten minutes is saved only once.
+- [x] If the inquiry cannot be saved, the visitor sees a general message and keeps what they typed. The cause is only written to the error log.
+- [x] The same address answers in JSON when asked: 201 when stored, 200 for a repeat, 422 for invalid fields, 429 when the rate limit is reached, and 500 with a general message when the inquiry could not be stored.
+- [x] The visitor receives a confirmation email and the office receives a notification that includes the project location.
 
 ### S3-6 · Start a Project buttons across the website
 
-- [x] The navigation bar on every public page has a "Start a project" button that opens `/start-a-project`.
-- [x] The homepage links to the form four times, and the Contact page has its own "Start a project" button.
+- [x] The navigation bar on every public page has a "Start a Project" button that opens `/start-a-project`: in the bar from tablet width upwards, and in the menu on phones. Since Part 2 it also appears on small laptops, 1024 to 1279 pixels wide.
+- [x] The homepage hero and the homepage call-to-action section link to the form. The homepage has four links to it in total.
+- [x] The Contact page has its own "Start a project" button.
 - [x] The admin dashboard links to the form when no inquiries have arrived yet.
+- [x] Every button opens the same page through the same Laravel route (`project-inquiry.create`).
 
 ### S3-7 · Admin login
 
-- [x] Super administrators, administrators and employees sign in at `/admin/login`, and each is taken to the dashboard for their role. `/admin` always opens the sign-in page.
+- [x] `/admin/login` opens for guests and matches the Foundrio design. `/admin` always opens the sign-in page.
+- [x] It uses the existing Laravel Fortify sign-in. Passwords are checked against their stored hashes, and the role always comes from the account, never from the form.
+- [x] Super administrators, administrators and employees sign in there, and each is taken to the dashboard for their role. Employees and other users cannot open any admin page: the server answers 403 Forbidden. Keeping employees on this sign-in page was the project team's decision (Q12).
 - [x] Wrong details get a generic message. After five wrong passwords, that email address is blocked for 15 minutes.
 - [x] Deactivated accounts and accounts that are not staff cannot sign in there.
+- [x] Signing out ends the session, renews the CSRF token and returns to `/admin/login`.
 - [x] Forgot password works with a 6-digit code sent by email.
 
 ### S3-8 · Admin dashboard
 
-- [x] `/admin/dashboard` shows the number of inquiries in each status, the number of unread inquiries and the six most recent inquiries, newest first.
-- [x] It links to the full inquiry list.
+- [x] `/admin/dashboard` uses the workspace layout: a sidebar on desktop and a top bar on phones, with the signed-in administrator's name and role and a sign-out button.
+- [x] Summary cards show the total number of inquiries and the number that are New, In progress and Completed. All four are counted from the database in one query, so they change as soon as a status changes.
+- [x] It lists the six most recent inquiries, newest first, with client name, email, project type, submission date and status, and a link to each inquiry's details.
+- [x] When there are no inquiries yet, it says so and links to the form.
 - [x] Only super administrators and administrators can open it.
 
 ### S3-9 · Inquiry management panel
 
-- [x] `/admin/inquiries` lists the inquiries newest first, 15 per page.
-- [x] The list can be searched by client name, project title or email, and filtered by status and project type.
-- [x] An inquiry opens in full and is marked as read the first time it is opened.
-- [x] The status can be changed to New, Reviewed, In progress or Completed. Each change records who made it and is written to the audit log.
-- [x] Deleting an inquiry requires an explicit confirmation and is written to the audit log.
-- [x] Employees and other users cannot open any inquiry page.
+Already in place from earlier work, and its tests pass:
+
+- `/admin/inquiries` lists the inquiries newest first, 15 per page.
+- The list can be searched by client name, project title or email, and filtered by status and project type.
+- An inquiry opens in full and is marked as read the first time it is opened.
+- The status can be changed to New, Reviewed, In progress or Completed. Each change records who made it and is written to the audit log.
+- Deleting an inquiry requires an explicit confirmation and is written to the audit log.
+- Employees and other users cannot open any inquiry page.
+
+Still to do:
+
+- [ ] Part 3 reviews the panel against the criteria the client confirms.
 
 ### S3-10 · Automated tests for Sprint 3
 
@@ -138,12 +155,13 @@ The employee dashboard built in Sprint 2 keeps working: employees see only their
 
 | # | Question | Current state |
 |---|---|---|
-| Q6 | Which 11 fields should the Start a Project form have? | No project document lists them. The form has 10: full name, email address, phone number (optional), company or organization (optional), project type, project title, project description, estimated budget, expected start date (optional) and preferred contact method. |
+| Q6 | Is project location the right 11th field for the Start a Project form? | No project document lists the 11 fields. The form had 10. On 4 November 2026 the project team added a required project location field as the 11th. |
 | Q7 | Which upcoming projects should be shown, and where is each one? | The upcoming projects file is empty, so the website shows "No upcoming projects announced yet". |
 | Q8 | Can you supply descriptions for the completed projects, and the location of Enamul Residence? | foundrio-bd.com publishes no project descriptions, so none of the 29 projects has one. Enamul Residence has no published location. |
 | Q9 | Should any team member's personal email or phone number be published? | None are published. Visitors are directed to the office instead. |
 | Q10 | What should the employee dashboard continuation add? | The Sprint 2 employee dashboard is in place. No further features have been specified. |
 | Q11 | Are the inquiry statuses (New, Reviewed, In progress, Completed) and the admin inquiry features above what you need? | They are built as listed under S3-8 and S3-9. |
+| Q12 | Should `/admin/login` sign in administrators only? | The Sprint 3 brief describes an administrators-only sign-in page. The project team decided to keep `/admin/login` as the sign-in page for all staff: employees who sign in there go to their own dashboard and cannot open any admin page. Normal users are refused. |
 
 ---
 
@@ -266,7 +284,7 @@ The employee dashboard built in Sprint 2 keeps working: employees see only their
 
 ## How this backlog was verified
 
-The status of every requirement above was checked against the automated test suite on 4 November 2026. All 630 tests pass. To run them:
+The status of every requirement above was checked against the automated test suite on 4 November 2026. All 638 tests pass. To run them:
 
 ```
 php artisan test --compact

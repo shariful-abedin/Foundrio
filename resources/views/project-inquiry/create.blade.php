@@ -34,7 +34,9 @@
                         </x-form.alert>
                     @endif
 
-                    @if ($errors->any())
+                    @if (session('status') === 'project-inquiry-failed')
+                        <x-form.alert type="error" tone="dark" class="mt-8">{{ $page['failed'] }}</x-form.alert>
+                    @elseif ($errors->any())
                         <x-form.alert type="error" tone="dark" class="mt-8">{{ $page['error_summary'] }}</x-form.alert>
                     @endif
 
@@ -123,6 +125,20 @@
                                     required
                                     maxlength="200"
                                 />
+
+                                <div class="sm:col-span-2">
+                                    <x-form.input
+                                        tone="dark"
+                                        name="project_location"
+                                        label="Project location"
+                                        :value="old('project_location')"
+                                        placeholder="e.g. Plot 12, Road 5, Bashundhara R/A, Dhaka"
+                                        hint="The site address, or the area or city if there is no address yet."
+                                        required
+                                        maxlength="255"
+                                        autocomplete="street-address"
+                                    />
+                                </div>
 
                                 <div class="sm:col-span-2">
                                     <x-form.textarea

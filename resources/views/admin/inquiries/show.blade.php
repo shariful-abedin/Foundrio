@@ -2,6 +2,7 @@
     /** @var \App\Models\Inquiry $inquiry */
     $details = [
         'Project type' => $inquiry->project_type?->label(),
+        'Project location' => $inquiry->project_location,
         'Estimated budget' => $inquiry->budget?->label(),
         'Expected start date' => $inquiry->expected_start_date?->format('j F Y'),
         'Preferred contact method' => $inquiry->preferred_contact_method?->label(),

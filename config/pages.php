@@ -81,6 +81,7 @@ return [
             'confirmation_failed' => 'Your inquiry has been saved, but we could not send your confirmation email just now. Our team will still review your requirements and contact you by your preferred method.',
         ],
         'error_summary' => 'Some details need your attention. Please correct the highlighted fields and submit again.',
+        'failed' => 'Sorry, we could not send your inquiry just now. Your details are still in the form below. Please try again in a few minutes, or call or email us.',
     ],
 
 ];

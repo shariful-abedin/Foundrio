@@ -22,7 +22,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * "Start a project" form stores quotes. `type`, `status` and the request
  * metadata are set by the application, never from the submitted payload.
  */
-#[Fillable(['name', 'email', 'phone', 'company', 'project_type', 'subject', 'message', 'budget', 'expected_start_date', 'preferred_contact_method'])]
+#[Fillable(['name', 'email', 'phone', 'company', 'project_type', 'subject', 'project_location', 'message', 'budget', 'expected_start_date', 'preferred_contact_method'])]
 #[Hidden(['ip_address', 'user_agent'])]
 class Inquiry extends Model
 {

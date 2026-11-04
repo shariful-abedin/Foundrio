@@ -33,6 +33,7 @@ class InquiryFactory extends Factory
             'company' => fake()->company(),
             'project_type' => fake()->randomElement(InquiryProjectType::cases()),
             'subject' => fake()->sentence(4),
+            'project_location' => fake()->streetAddress().', Dhaka',
             'message' => fake()->paragraphs(2, true),
             'budget' => fake()->randomElement(InquiryBudget::cases()),
             'expected_start_date' => fake()->dateTimeBetween('+1 month', '+1 year'),
@@ -67,6 +68,7 @@ class InquiryFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'type' => InquiryType::Contact,
             'project_type' => null,
+            'project_location' => null,
             'budget' => null,
             'expected_start_date' => null,
             'preferred_contact_method' => null,

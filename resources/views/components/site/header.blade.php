@@ -30,7 +30,7 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <x-button :href="$startProject" variant="light" class="min-h-11! px-5! max-sm:hidden lg:max-xl:hidden">Start a Project</x-button>
+                <x-button :href="$startProject" variant="light" class="min-h-11! px-5! max-sm:hidden">Start a Project</x-button>
 
                 <button
                     type="button"

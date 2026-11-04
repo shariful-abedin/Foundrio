@@ -238,6 +238,18 @@
         transition: transform 0.45s var(--ease-architect);
     }
 
+    /* Small laptops: tighter links leave room for the "Start a Project" button. */
+    @media (min-width: 64rem) and (max-width: 79.999rem) {
+        .nav-link {
+            padding-inline: 0.25rem;
+        }
+
+        .nav-link::after {
+            left: 0.25rem;
+            right: 0.25rem;
+        }
+    }
+
     .nav-link:hover,
     .nav-link[aria-current='true'],
     .nav-link[aria-current='page'] {

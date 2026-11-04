@@ -41,6 +41,7 @@ it('lists an inquiry as soon as it is submitted through the public start a proje
         'email' => 'karim@example.com',
         'project_type' => 'commercial',
         'subject' => 'Riverside office tower',
+        'project_location' => 'Motijheel, Dhaka',
         'message' => 'A twelve-storey office building beside the river.',
         'budget' => 'above_5_crore',
         'preferred_contact_method' => 'email',
@@ -137,6 +138,7 @@ it('shows the full inquiry, including the description, start date and preferred 
         'phone' => '+880 1712-345678',
         'company' => 'Rahman Holdings',
         'subject' => 'Six-storey family residence',
+        'project_location' => 'Plot 12, Road 5, Bashundhara R/A, Dhaka',
         'message' => "A six-storey residence.\nParking on the ground floor.",
         'project_type' => InquiryProjectType::Residential,
         'budget' => InquiryBudget::OneToFiveCrore,
@@ -150,7 +152,7 @@ it('shows the full inquiry, including the description, start date and preferred 
     $response->assertSeeTextInOrder([
         'Inquiry '.$inquiry->reference(), 'Six-storey family residence',
         'Project description', 'A six-storey residence.', 'Parking on the ground floor.',
-        'Project type', 'Residential Project', 'Estimated budget', 'BDT 1 crore – 5 crore',
+        'Project type', 'Residential Project', 'Project location', 'Plot 12, Road 5, Bashundhara R/A, Dhaka', 'Estimated budget', 'BDT 1 crore – 5 crore',
         'Expected start date', '15 January 2027', 'Preferred contact method', 'Phone',
         'Name', 'Ayesha Rahman', 'Company / organization', 'Rahman Holdings', 'Email', 'ayesha@example.com', 'Phone', '+880 1712-345678',
     ]);

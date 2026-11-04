@@ -66,6 +66,7 @@ class NewProjectInquiry extends Mailable
             'Company' => $inquiry->company ?? 'Not provided',
             'Project Name' => $inquiry->subject,
             'Project Category' => $inquiry->project_type->label(),
+            'Project Location' => $inquiry->project_location ?? 'Not provided',
             'Budget' => $inquiry->budget->label(),
             'Expected Start Date' => $inquiry->expected_start_date?->format('j F Y') ?? 'Not provided',
             'Preferred Contact' => $inquiry->preferred_contact_method->label(),

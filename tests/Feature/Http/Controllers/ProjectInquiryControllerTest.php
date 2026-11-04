@@ -4,7 +4,11 @@ use App\Mail\NewProjectInquiry;
 use App\Mail\ProjectInquiryConfirmation;
 use App\Models\Inquiry;
 use App\Models\User;
+use Illuminate\Contracts\Encryption\Encrypter;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Symfony\Component\Mailer\Exception\TransportException;
@@ -33,6 +37,7 @@ function projectInquiryPayload(array $overrides = []): array
         'company' => 'Rahman Holdings',
         'project_type' => 'residential',
         'subject' => 'Six-storey family residence',
+        'project_location' => 'Plot 12, Road 5, Bashundhara R/A, Dhaka',
         'message' => 'A six-storey residence on a five katha plot in Bashundhara.',
         'budget' => '1_to_5_crore',
         'expected_start_date' => '2026-12-01',
@@ -75,7 +80,7 @@ function failMailDeliveryTo(string ...$addresses): void
     config(['mail.default' => 'failing', 'mail.mailers.failing' => ['transport' => 'failing']]);
 }
 
-it('renders the project inquiry form with a CSRF token, every field and the project types', function () {
+it('renders the project inquiry form with a CSRF token, all 11 fields and the project types', function () {
     $response = $this->get(route('project-inquiry.create'));
 
     $response->assertOk();
@@ -83,7 +88,7 @@ it('renders the project inquiry form with a CSRF token, every field and the proj
     $response->assertSee('action="'.route('project-inquiry.store').'"', escape: false);
     $response->assertSee('name="_token"', escape: false);
 
-    foreach (['name', 'email', 'phone', 'company', 'project_type', 'subject', 'message', 'budget', 'expected_start_date', 'preferred_contact_method'] as $field) {
+    foreach (['name', 'email', 'phone', 'company', 'project_type', 'subject', 'project_location', 'message', 'budget', 'expected_start_date', 'preferred_contact_method'] as $field) {
         $response->assertSee('name="'.$field.'"', escape: false);
     }
 
@@ -117,6 +122,7 @@ it('stores a valid inquiry as a new quote request and confirms it on a cleared f
         'company' => 'Rahman Holdings',
         'project_type' => 'residential',
         'subject' => 'Six-storey family residence',
+        'project_location' => 'Plot 12, Road 5, Bashundhara R/A, Dhaka',
         'message' => 'A six-storey residence on a five katha plot in Bashundhara.',
         'budget' => '1_to_5_crore',
         'preferred_contact_method' => 'phone',
@@ -156,6 +162,7 @@ it('rejects an empty submission with a message for every required field', functi
         'email' => 'Enter your email address.',
         'project_type' => 'Choose the type of project.',
         'subject' => 'Give your project a title.',
+        'project_location' => 'Enter where the project is, such as the site address or area.',
         'message' => 'Describe your project.',
         'budget' => 'Choose an estimated budget, or “Not sure yet”.',
         'preferred_contact_method' => 'Choose how you would like us to contact you.',
@@ -174,6 +181,7 @@ it('rejects an invalid value with a message for that field', function (string $f
     'phone number with letters' => ['phone', 'call me', 'Enter a valid phone number using digits, spaces, dashes or brackets.'],
     'unknown project type' => ['project_type', 'castle', 'The selected project type is invalid.'],
     'project title over 200 characters' => ['subject', str_repeat('a', 201), 'The project title field must not be greater than 200 characters.'],
+    'project location over 255 characters' => ['project_location', str_repeat('a', 256), 'The project location field must not be greater than 255 characters.'],
     'description over 5,000 characters' => ['message', str_repeat('a', 5001), 'The project description field must not be greater than 5000 characters.'],
     'unknown budget' => ['budget', 'unlimited', 'The selected estimated budget is invalid.'],
     'start date in the past' => ['expected_start_date', '2026-11-01', 'The expected start date cannot be in the past.'],
@@ -360,12 +368,33 @@ it('still confirms to the visitor when only the office notification fails', func
     Log::shouldHaveReceived('error')->withArgs(fn (string $message, array $context): bool => $context['mailable'] === NewProjectInquiry::class)->once();
 });
 
+it('keeps the entered details, shows a general message and logs the cause when the inquiry cannot be saved', function () {
+    Mail::fake();
+    $exceptions = Exceptions::fake();
+    Inquiry::creating(fn () => throw new RuntimeException('SQLSTATE[HY000] [2002] Connection refused'));
+
+    $response = $this->post(route('project-inquiry.store'), projectInquiryPayload());
+
+    $response->assertRedirect(route('project-inquiry.create').'#inquiry-form');
+    $response->assertSessionHas('status', 'project-inquiry-failed');
+    $response->assertSessionHasInput('subject', 'Six-storey family residence');
+    $exceptions->assertReported(fn (RuntimeException $exception): bool => str_contains($exception->getMessage(), 'Connection refused'));
+    $this->assertDatabaseEmpty('inquiries');
+    Mail::assertNothingSent();
+
+    $this->get(route('project-inquiry.create'))
+        ->assertSeeText(config('pages.project_inquiry.failed'))
+        ->assertSee('value="Six-storey family residence"', escape: false)
+        ->assertDontSeeText('Connection refused');
+});
+
 it('lets the visitor send the form again when the inquiry could not be saved', function () {
     Mail::fake();
+    Exceptions::fake();
     Inquiry::creating(fn () => throw new RuntimeException('Database unavailable.'));
 
-    expect(fn () => $this->withoutExceptionHandling()->post(route('project-inquiry.store'), projectInquiryPayload()))
-        ->toThrow(RuntimeException::class, 'Database unavailable.');
+    $this->post(route('project-inquiry.store'), projectInquiryPayload())
+        ->assertSessionHas('status', 'project-inquiry-failed');
     Mail::assertNothingSent();
 
     Inquiry::flushEventListeners();
@@ -374,4 +403,75 @@ it('lets the visitor send the form again when the inquiry could not be saved', f
         ->assertSessionHas('status', 'project-inquiry-submitted');
     $this->assertDatabaseCount('inquiries', 1);
     Mail::assertSent(ProjectInquiryConfirmation::class, 1);
+});
+
+it('answers a JSON client with 201 and the confirmation message when the inquiry is stored', function () {
+    Mail::fake();
+
+    $response = $this->postJson(route('project-inquiry.store'), projectInquiryPayload());
+
+    $response->assertCreated();
+    $response->assertExactJson([
+        'message' => 'Thank you — your project inquiry has been received.',
+        'detail' => config('pages.project_inquiry.success.text'),
+        'confirmation_sent' => true,
+    ]);
+    $this->assertDatabaseHas('inquiries', ['email' => 'ayesha@example.com', 'project_location' => 'Plot 12, Road 5, Bashundhara R/A, Dhaka']);
+});
+
+it('answers a JSON client with 422 and a message for each invalid field', function () {
+    $response = $this->postJson(route('project-inquiry.store'), projectInquiryPayload(['email' => 'not-an-email', 'project_location' => '']));
+
+    $response->assertUnprocessable();
+    $response->assertJsonValidationErrors([
+        'email' => 'Enter a valid email address.',
+        'project_location' => 'Enter where the project is, such as the site address or area.',
+    ]);
+    $this->assertDatabaseEmpty('inquiries');
+});
+
+it('answers a repeated JSON submission with 200 without storing it again', function () {
+    Mail::fake();
+    $this->postJson(route('project-inquiry.store'), projectInquiryPayload())->assertCreated();
+
+    $response = $this->postJson(route('project-inquiry.store'), projectInquiryPayload());
+
+    $response->assertOk();
+    $response->assertJsonPath('message', 'Thank you — your project inquiry has been received.');
+    $this->assertDatabaseCount('inquiries', 1);
+});
+
+it('answers a JSON client with 500 and a general message, without error details, when the inquiry cannot be saved', function () {
+    Exceptions::fake();
+    Inquiry::creating(fn () => throw new RuntimeException('SQLSTATE[HY000] [2002] Connection refused'));
+
+    $response = $this->postJson(route('project-inquiry.store'), projectInquiryPayload());
+
+    $response->assertInternalServerError();
+    $response->assertExactJson(['message' => config('pages.project_inquiry.failed')]);
+});
+
+it('answers a JSON client with 429 once the rate limit is reached', function () {
+    foreach (range(1, 3) as $attempt) {
+        $this->postJson(route('project-inquiry.store'), projectInquiryPayload(['subject' => "Project {$attempt}"]));
+    }
+
+    $this->postJson(route('project-inquiry.store'), projectInquiryPayload(['subject' => 'Project 4']))->assertTooManyRequests();
+    $this->assertDatabaseCount('inquiries', 3);
+});
+
+it('rejects a submission without a valid CSRF token', function () {
+    // The suite normally skips CSRF checks; turn them back on for this test.
+    $this->app->bind(PreventRequestForgery::class, fn (Application $app): PreventRequestForgery => new class($app, $app->make(Encrypter::class)) extends PreventRequestForgery
+    {
+        protected function runningUnitTests(): bool
+        {
+            return false;
+        }
+    });
+
+    $response = $this->post(route('project-inquiry.store'), projectInquiryPayload(), ['Sec-Fetch-Site' => 'cross-site']);
+
+    $response->assertStatus(419);
+    $this->assertDatabaseEmpty('inquiries');
 });
