@@ -152,7 +152,7 @@ it('locks sign-in after five failed attempts, even with the right password, and 
     $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password']);
 
     $response->assertRedirect(route('login'));
-    $response->assertSessionHasErrors(['email' => 'Too many login attempts. Please try again in 60 seconds.']);
+    $response->assertSessionHasErrors(['email' => 'Too many failed login attempts. Please try again in 15 minutes.']);
     $this->assertGuest();
     $this->assertDatabaseHas('activity_logs', ['event' => AuditEvent::Lockout->value]);
 });

@@ -21,7 +21,7 @@ function apiTaskInput(User $assignee, array $overrides = []): array
         'title' => 'Draw the site plan',
         'description' => 'Survey the plot and draw the site plan at 1:200.',
         'priority' => 'high',
-        'assignee_id' => $assignee->id,
+        'assignee_ids' => [$assignee->id],
         'deadline' => '2026-11-20',
         ...$overrides,
     ];

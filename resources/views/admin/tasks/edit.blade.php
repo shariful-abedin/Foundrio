@@ -6,7 +6,7 @@
         Back to the task
     </a>
 
-    <x-workspace.page-header class="mt-6" :eyebrow="'Task '.$task->reference()" :title="'Edit '.$task->title" description="Change the status from the task page. A new assignee is notified." />
+    <x-workspace.page-header class="mt-6" :eyebrow="'Task '.$task->reference()" :title="'Edit '.$task->title" description="Change the status from the task page. Employees you add are notified." />
 
     <form method="POST" action="{{ route('admin.tasks.update', $task) }}" class="mt-10 grid max-w-4xl gap-8" data-submit-state>
         @csrf

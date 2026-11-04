@@ -3,23 +3,10 @@
 @section('content')
     <p class="eyebrow text-brass-deep">Account recovery</p>
     <h1 class="mt-6 font-display text-[clamp(2.25rem,5vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.03em]">Choose a new password</h1>
-    <p class="mt-4 leading-relaxed text-slate">Your new password replaces the old one immediately and signs out any device that was remembered.</p>
+    <p class="mt-4 leading-relaxed text-slate">Your email address is verified. Choose a new password for {{ $email }}. It replaces the old one immediately and signs out any device that was remembered.</p>
 
     <form method="POST" action="{{ route('password.update') }}" class="mt-10 grid gap-6" data-submit-state>
         @csrf
-        <input type="hidden" name="token" value="{{ $request->route('token') }}">
-
-        <x-form.input
-            name="email"
-            type="email"
-            label="Email address"
-            :value="old('email', $request->query('email'))"
-            required
-            maxlength="255"
-            autocomplete="username"
-            autocapitalize="none"
-            spellcheck="false"
-        />
 
         <x-form.input
             name="password"

@@ -2,6 +2,8 @@
 
 use App\Support\FoundrioData;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Mail\Mailable;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 /*
@@ -85,4 +87,25 @@ function temporaryFixtureFile(string $contents): string
     register_shutdown_function(fn () => is_file($path) && unlink($path));
 
     return $path;
+}
+
+/**
+ * The verification code in the latest email sent to the address, read the
+ * way a user would read it: from the email. Requires Mail::fake().
+ */
+function sentVerificationCode(string $email): string
+{
+    $mail = Mail::sent(Mailable::class, fn (Mailable $mail): bool => $mail->hasTo($email))->last();
+
+    expect($mail)->not->toBeNull("No email was sent to [{$email}].");
+
+    return $mail->viewData['code'];
+}
+
+/**
+ * A 6-digit code that is certainly not the given one.
+ */
+function differentCode(string $code): string
+{
+    return str_pad((string) (((int) $code + 1) % 1_000_000), 6, '0', STR_PAD_LEFT);
 }

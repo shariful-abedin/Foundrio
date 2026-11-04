@@ -6,6 +6,16 @@ use Illuminate\Support\Facades\Hash;
 
 uses(RefreshDatabase::class);
 
+it('returns 429 after ten verification code attempts from one IP', function () {
+    foreach (range(1, 10) as $attempt) {
+        $this->post(route('password.verify.store'), ['code' => '000000']);
+    }
+
+    $response = $this->post(route('password.verify.store'), ['code' => '000000']);
+
+    $response->assertTooManyRequests();
+});
+
 it('returns 429 after ten password confirmation attempts from one IP', function () {
     $user = User::factory()->create();
 

@@ -40,6 +40,33 @@ it('reports another employee\'s task as not found', function () {
     $this->actingAs(User::factory()->employee()->create())->get(route('employee.tasks.show', $task))->assertNotFound();
 });
 
+it('shows a task assigned to several employees to each of them, and to nobody else', function () {
+    $employeeA = User::factory()->employee()->create();
+    $employeeB = User::factory()->employee()->create();
+    $outsider = User::factory()->employee()->create();
+    $task = Task::factory()->assignedTo($employeeA)->assignedTo($employeeB)->create(['title' => 'Shared site visit']);
+
+    foreach ([$employeeA, $employeeB] as $assignee) {
+        $this->actingAs($assignee)->get(route('employee.tasks.index'))->assertSeeText('Shared site visit');
+        $this->actingAs($assignee)->get(route('employee.tasks.show', $task))->assertOk();
+    }
+
+    $this->actingAs($outsider)->get(route('employee.tasks.index'))->assertDontSeeText('Shared site visit');
+    $this->actingAs($outsider)->get(route('employee.tasks.show', $task))->assertNotFound();
+});
+
+it('lists the signed-in employee\'s tasks whatever employee id the address carries', function () {
+    $employeeA = User::factory()->employee()->create();
+    $employeeB = User::factory()->employee()->create();
+    Task::factory()->assignedTo($employeeA)->create(['title' => 'Task of employee A']);
+    Task::factory()->assignedTo($employeeB)->create(['title' => 'Task of employee B']);
+
+    $this->actingAs($employeeA)->get(route('employee.tasks.index', ['employee' => $employeeB->id, 'user_id' => $employeeB->id]))
+        ->assertOk()
+        ->assertSeeText('Task of employee A')
+        ->assertDontSeeText('Task of employee B');
+});
+
 it('flags an open task as overdue once its deadline has passed', function () {
     $employee = User::factory()->employee()->create();
     $task = Task::factory()->assignedTo($employee)->create(['deadline' => now()->addHour()]);

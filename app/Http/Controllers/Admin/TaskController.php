@@ -101,14 +101,18 @@ class TaskController extends Controller
     }
 
     /**
-     * Assign a new task. The employee sees it on their dashboard straight
-     * away and gets a notification.
+     * Assign a new task to one or more employees. Each of them sees it on
+     * their dashboard straight away and gets a notification.
      */
     public function store(StoreTaskRequest $request, TaskWorkflow $workflow): RedirectResponse
     {
-        $task = $workflow->create($request->user(), $request->taskDetails(), $request->assignee(), $request->project());
+        $assignees = $request->assignees();
+        $task = $workflow->create($request->user(), $request->taskDetails(), $assignees, $request->project());
 
-        return to_route('admin.tasks.show', $task)->with('status', __('Task :reference assigned to :name.', ['reference' => $task->reference(), 'name' => $request->assignee()->name]));
+        return to_route('admin.tasks.show', $task)->with('status', __('Task :reference assigned to :names.', [
+            'reference' => $task->reference(),
+            'names' => $assignees->pluck('name')->join(', ', ' and '),
+        ]));
     }
 
     public function show(Request $request, Task $task): View
@@ -132,7 +136,7 @@ class TaskController extends Controller
 
     public function update(UpdateTaskRequest $request, Task $task, TaskWorkflow $workflow): RedirectResponse
     {
-        $workflow->update($task, $request->taskDetails(), $request->assignee(), $request->project(), $request->user());
+        $workflow->update($task, $request->taskDetails(), $request->assignees(), $request->project(), $request->user());
 
         return to_route('admin.tasks.show', $task)->with('status', __('Task saved.'));
     }
@@ -168,9 +172,9 @@ class TaskController extends Controller
             'employees' => User::query()
                 ->where(fn (Builder $query) => $query->manageableBy($user)->active())
                 ->orWhereIn('id', $currentAssigneeIds)
+                ->with('employeeProfile')
                 ->orderBy('name')
-                ->pluck('name', 'id')
-                ->all(),
+                ->get(),
         ];
     }
 }

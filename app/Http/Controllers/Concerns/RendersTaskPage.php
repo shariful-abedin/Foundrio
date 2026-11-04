@@ -25,7 +25,7 @@ trait RendersTaskPage
             'submissions' => fn ($submissions) => $submissions->with(['submitter', 'attachments'])->latest()->latest('id'),
             'comments' => fn ($comments) => $comments->with('author')->oldest()->oldest('id'),
             'activities' => fn ($activities) => $activities->with('user')
-                ->whereIn('event', [AuditEvent::TaskCreated, AuditEvent::TaskAssigned, AuditEvent::TaskUpdated, AuditEvent::TaskStatusChanged])
+                ->whereIn('event', [AuditEvent::TaskCreated, AuditEvent::TaskAssigned, AuditEvent::TaskUnassigned, AuditEvent::TaskUpdated, AuditEvent::TaskStatusChanged])
                 ->latest('id')
                 ->limit(25),
         ]);

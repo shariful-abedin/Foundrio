@@ -8,6 +8,7 @@ use App\Models\Task;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
@@ -15,12 +16,17 @@ use Illuminate\Validation\ConditionalRules;
 use Illuminate\Validation\Rule;
 
 /**
- * Validates a task. The assignee must be an active employee the signed-in
- * user manages, and the project one they are allowed to see. A new task
- * cannot be due in the past.
+ * Validates a task. It is assigned to one or more employees, each an active
+ * employee the signed-in user manages and listed once, and the project must
+ * be one they are allowed to see. A new task cannot be due in the past.
  */
 class StoreTaskRequest extends FormRequest
 {
+    /**
+     * The most employees one task can be assigned to.
+     */
+    public const MAX_ASSIGNEES = 20;
+
     /**
      * Determine if the user is authorized to make this request. The policy's
      * response is returned as is, so a record the user may not see stays a
@@ -42,10 +48,21 @@ class StoreTaskRequest extends FormRequest
             'title' => ['required', 'string', 'max:200'],
             'description' => ['required', 'string', 'max:5000'],
             'project_id' => ['nullable', 'integer', Rule::in($this->visibleProjectIds())],
-            'assignee_id' => ['required', 'integer', Rule::in($this->assignableEmployeeIds())],
+            ...$this->assigneeRules(),
             'priority' => ['required', Rule::enum(TaskPriority::class)],
             'start_date' => ['nullable', 'date'],
             'deadline' => ['required', 'date', ...$this->deadlineRules()],
+        ];
+    }
+
+    /**
+     * @return array<string, array<mixed>>
+     */
+    protected function assigneeRules(): array
+    {
+        return [
+            'assignee_ids' => ['required', 'array', 'min:1', 'max:'.self::MAX_ASSIGNEES],
+            'assignee_ids.*' => ['integer', 'distinct', Rule::in($this->assignableEmployeeIds())],
         ];
     }
 
@@ -67,8 +84,11 @@ class StoreTaskRequest extends FormRequest
     {
         return [
             'project_id.in' => __('Choose one of your projects.'),
-            'assignee_id.required' => __('Choose the employee to assign the task to.'),
-            'assignee_id.in' => __('Choose one of your active employees.'),
+            'assignee_ids.required' => __('Choose at least one employee to assign the task to.'),
+            'assignee_ids.min' => __('Choose at least one employee to assign the task to.'),
+            'assignee_ids.max' => __('A task can be assigned to at most :max employees.'),
+            'assignee_ids.*.in' => __('Choose only your own active employees.'),
+            'assignee_ids.*.distinct' => __('Each employee can be assigned only once.'),
             'deadline.after_or_equal' => __('The deadline cannot be in the past or before the start date.'),
         ];
     }
@@ -85,13 +105,26 @@ class StoreTaskRequest extends FormRequest
             'description' => $this->validated('description'),
             'priority' => $this->validated('priority'),
             'start_date' => $this->validated('start_date'),
-            'deadline' => Carbon::parse($this->validated('deadline'))->endOfDay(),
+            'deadline' => $this->deadline(),
         ];
     }
 
-    public function assignee(): User
+    /**
+     * The deadline is the end of the chosen day.
+     */
+    public function deadline(): Carbon
     {
-        return User::query()->findOrFail($this->integer('assignee_id'));
+        return Carbon::parse($this->validated('deadline'))->endOfDay();
+    }
+
+    /**
+     * The employees to assign the task to, by name.
+     *
+     * @return Collection<int, User>
+     */
+    public function assignees(): Collection
+    {
+        return User::query()->whereKey(array_map('intval', $this->validated('assignee_ids')))->orderBy('name')->get();
     }
 
     public function project(): ?Project

@@ -13,16 +13,18 @@ use App\Models\User;
 use App\Notifications\TaskActivityPosted;
 use App\Notifications\TaskAssigned;
 use App\Notifications\TaskStatusChanged;
+use Carbon\CarbonInterface;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use Throwable;
 
 /**
- * The only place a task's status, responsible administrator, project and
- * workflow timestamps change. Every change is written to the audit log and
+ * The only place a task's status, assigned employees, deadline, responsible
+ * administrator, project and workflow timestamps change. Every change is written to the audit log and
  * the other people involved in the task are notified.
  *
  * Callers authorize the actor first; this class enforces the status
@@ -36,57 +38,103 @@ class TaskWorkflow
     ) {}
 
     /**
+     * Create a task assigned to one or more employees, each of whom is
+     * notified.
+     *
      * @param  array{title: string, description: string, priority: string, start_date: ?string, deadline: \DateTimeInterface}  $details
+     * @param  Collection<int, User>  $assignees
      */
-    public function create(User $creator, array $details, User $assignee, ?Project $project): Task
+    public function create(User $creator, array $details, Collection $assignees, ?Project $project): Task
     {
-        $task = DB::transaction(function () use ($creator, $details, $assignee, $project): Task {
+        [$task, $added] = DB::transaction(function () use ($creator, $details, $assignees, $project): array {
             $task = new Task($details);
             $task->status = TaskStatus::Pending;
             $task->created_by = $creator->id;
             $task->project_id = $project?->id;
             $task->save();
 
-            $task->assignees()->attach($assignee->id, ['assigned_by' => $creator->id]);
+            [$added] = $this->syncAssignees($task, $assignees, $creator);
 
-            return $task;
+            return [$task, $added];
         });
 
         $this->logger->log(AuditEvent::TaskCreated, "Created task {$task->reference()} “{$task->title}”", $task, actor: $creator);
-        $this->logger->log(AuditEvent::TaskAssigned, "Assigned task {$task->reference()} to {$assignee->name}", $task, ['assignee_id' => $assignee->id], $creator);
-
-        $assignee->notify(new TaskAssigned($task, $creator));
+        $this->recordAssignmentChanges($task, $added, collect(), $creator);
 
         return $task;
     }
 
     /**
      * @param  array{title: string, description: string, priority: string, start_date: ?string, deadline: \DateTimeInterface}  $details
+     * @param  Collection<int, User>  $assignees
      */
-    public function update(Task $task, array $details, User $assignee, ?Project $project, User $actor): Task
+    public function update(Task $task, array $details, Collection $assignees, ?Project $project, User $actor): Task
     {
-        $previousAssignees = $task->assignees()->get();
-
-        DB::transaction(function () use ($task, $details, $assignee, $project, $actor): void {
+        [$added, $removed] = DB::transaction(function () use ($task, $details, $assignees, $project, $actor): array {
             $task->fill($details);
             $task->project_id = $project?->id;
             $task->save();
 
-            $task->assignees()->sync([$assignee->id => ['assigned_by' => $actor->id]]);
+            return $this->syncAssignees($task, $assignees, $actor);
         });
 
         $this->logger->log(AuditEvent::TaskUpdated, "Updated task {$task->reference()} “{$task->title}”", $task, actor: $actor);
-
-        if (! $previousAssignees->contains('id', $assignee->id)) {
-            $this->logger->log(AuditEvent::TaskAssigned, "Reassigned task {$task->reference()} to {$assignee->name}", $task, [
-                'assignee_id' => $assignee->id,
-                'previous_assignee_ids' => $previousAssignees->pluck('id')->all(),
-            ], $actor);
-
-            $assignee->notify(new TaskAssigned($task, $actor));
-        }
+        $this->recordAssignmentChanges($task, $added, $removed, $actor);
 
         return $task;
+    }
+
+    /**
+     * Replace who the task is assigned to and when it is due, leaving the
+     * rest of the task as it is.
+     *
+     * @param  Collection<int, User>  $assignees
+     */
+    public function assign(Task $task, Collection $assignees, CarbonInterface $deadline, User $actor): Task
+    {
+        $previousDeadline = $task->deadline;
+
+        [$added, $removed] = DB::transaction(function () use ($task, $assignees, $deadline, $actor): array {
+            $task->deadline = $deadline;
+            $task->save();
+
+            return $this->syncAssignees($task, $assignees, $actor);
+        });
+
+        if (! $previousDeadline->equalTo($task->deadline)) {
+            $this->logger->log(AuditEvent::TaskUpdated, "Moved the deadline of task {$task->reference()} to {$task->deadline->format('j M Y')}", $task, [
+                'previous_deadline' => $previousDeadline->toIso8601String(),
+            ], $actor);
+        }
+
+        $this->recordAssignmentChanges($task, $added, $removed, $actor);
+
+        return $task;
+    }
+
+    /**
+     * Take one employee off the task. A task always keeps at least one
+     * assigned employee.
+     *
+     * @throws ValidationException when the employee is the only one assigned
+     */
+    public function unassign(Task $task, User $employee, User $actor): void
+    {
+        DB::transaction(function () use ($task, $employee): void {
+            // Lock the task so two removals at once cannot leave it with nobody.
+            Task::query()->whereKey($task->id)->lockForUpdate()->first();
+
+            if ($task->assignees()->count() <= 1) {
+                throw ValidationException::withMessages([
+                    'employee' => __('A task needs at least one assigned employee. Assign someone else first.'),
+                ]);
+            }
+
+            $task->assignees()->detach($employee->id);
+            $task->unsetRelation('assignees');
+        });
+
+        $this->recordAssignmentChanges($task, collect(), collect([$employee]), $actor);
     }
 
     /**
@@ -202,6 +250,61 @@ class TaskWorkflow
      *
      * @return Collection<int, User>
      */
+    /**
+     * Assign exactly the given employees: those already on the task keep
+     * their original assignment, the rest are added, anyone else is removed.
+     * Runs inside the caller's transaction; the unique (task, employee) key
+     * keeps an employee from being assigned twice.
+     *
+     * @param  Collection<int, User>  $assignees
+     * @return array{0: Collection<int, User>, 1: Collection<int, User>} the employees added and removed
+     */
+    private function syncAssignees(Task $task, Collection $assignees, User $actor): array
+    {
+        $current = $task->assignees()->get();
+        $added = $assignees->reject(fn (User $assignee): bool => $current->contains('id', $assignee->id))->values();
+        $removed = $current->reject(fn (User $assignee): bool => $assignees->contains('id', $assignee->id))->values();
+
+        if ($added->contains(fn (User $assignee): bool => ! $assignee->isEmployee() || ! $assignee->is_active)) {
+            throw new InvalidArgumentException('Only active employees can be assigned a task.');
+        }
+
+        if ($removed->isNotEmpty()) {
+            $task->assignees()->detach($removed->pluck('id')->all());
+        }
+
+        if ($added->isNotEmpty()) {
+            $task->assignees()->attach($added->mapWithKeys(fn (User $assignee): array => [$assignee->id => ['assigned_by' => $actor->id]])->all());
+        }
+
+        $task->unsetRelation('assignees');
+
+        return [$added, $removed];
+    }
+
+    /**
+     * Audit who was added and removed, and notify the employees just added.
+     *
+     * @param  Collection<int, User>  $added
+     * @param  Collection<int, User>  $removed
+     */
+    private function recordAssignmentChanges(Task $task, Collection $added, Collection $removed, User $actor): void
+    {
+        if ($added->isNotEmpty()) {
+            $this->logger->log(AuditEvent::TaskAssigned, "Assigned task {$task->reference()} to {$added->pluck('name')->join(', ', ' and ')}", $task, [
+                'assignee_ids' => $added->pluck('id')->all(),
+            ], $actor);
+
+            Notification::send($added, new TaskAssigned($task, $actor));
+        }
+
+        if ($removed->isNotEmpty()) {
+            $this->logger->log(AuditEvent::TaskUnassigned, "Removed {$removed->pluck('name')->join(', ', ' and ')} from task {$task->reference()}", $task, [
+                'assignee_ids' => $removed->pluck('id')->all(),
+            ], $actor);
+        }
+    }
+
     private function peopleInvolved(Task $task, User $except): Collection
     {
         return User::query()

@@ -70,7 +70,7 @@ class RecordAuthenticationActivity
             return;
         }
 
-        $this->logger->log(AuditEvent::PasswordReset, 'Password reset via email link', $event->user, actor: $event->user);
+        $this->logger->log(AuditEvent::PasswordReset, 'Password reset with an emailed verification code', $event->user, actor: $event->user);
     }
 
     public function handleTwoFactorConfirmed(TwoFactorAuthenticationConfirmed $event): void

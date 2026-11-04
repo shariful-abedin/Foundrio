@@ -25,7 +25,7 @@ class TaskController extends Controller
      */
     public function store(StoreTaskRequest $request, TaskWorkflow $workflow): TaskResource
     {
-        $task = $workflow->create($request->user(), $request->taskDetails(), $request->assignee(), $request->project());
+        $task = $workflow->create($request->user(), $request->taskDetails(), $request->assignees(), $request->project());
 
         return new TaskResource($task->load(['assignees', 'project', 'creator']));
     }
@@ -39,7 +39,7 @@ class TaskController extends Controller
 
     public function update(UpdateTaskRequest $request, Task $task, TaskWorkflow $workflow): TaskResource
     {
-        $workflow->update($task, $request->taskDetails(), $request->assignee(), $request->project(), $request->user());
+        $workflow->update($task, $request->taskDetails(), $request->assignees(), $request->project(), $request->user());
 
         return new TaskResource($task->load(['assignees', 'project', 'creator']));
     }

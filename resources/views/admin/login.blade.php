@@ -1,4 +1,4 @@
-@extends('layouts.auth', ['title' => 'Staff sign in'])
+@extends('layouts.auth', ['title' => 'Staff sign in', 'fullPagePhoto' => true])
 
 @section('content')
     <p class="eyebrow text-brass-deep">Staff portal</p>

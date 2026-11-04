@@ -46,7 +46,7 @@
         </x-workspace.empty>
     @else
         <p class="mt-8 text-sm text-paper/60" role="status">{{ trans_choice('{1} :count task|[2,*] :count tasks', $tasks->total()) }}</p>
-        <x-workspace.task-table :tasks="$tasks" route="admin.tasks.show" class="mt-4" />
+        <x-workspace.task-table :tasks="$tasks" route="admin.tasks.show" show-description manage class="mt-4" />
         <div class="mt-8 text-paper">{{ $tasks->links() }}</div>
     @endif
 @endsection

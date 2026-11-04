@@ -47,6 +47,8 @@ dataset('api endpoints', [
     'view a task' => ['GET', '/api/v1/tasks/{task}'],
     'update a task' => ['PUT', '/api/v1/tasks/{task}'],
     'delete a task' => ['DELETE', '/api/v1/tasks/{task}'],
+    'replace a task\'s assignment' => ['PUT', '/api/v1/tasks/{task}/assignment'],
+    'remove an employee from a task' => ['DELETE', '/api/v1/tasks/{task}/assignees/{employee}'],
 ]);
 
 it('asks guests to sign in, in JSON', function (string $method, string $path) {

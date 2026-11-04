@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\EmployeeController;
 use App\Http\Controllers\Api\V1\EmployeeStatusController;
+use App\Http\Controllers\Api\V1\TaskAssignmentController;
 use App\Http\Controllers\Api\V1\TaskController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,4 +19,6 @@ Route::prefix('v1')->name('api.v1.')->middleware(['web', 'auth', 'role:super_adm
     Route::patch('/employees/{employee}/status', EmployeeStatusController::class)->name('employees.status');
 
     Route::apiResource('tasks', TaskController::class)->except('index');
+    Route::put('/tasks/{task}/assignment', [TaskAssignmentController::class, 'update'])->name('tasks.assignment.update');
+    Route::delete('/tasks/{task}/assignees/{employee}', [TaskAssignmentController::class, 'destroy'])->name('tasks.assignees.destroy');
 });

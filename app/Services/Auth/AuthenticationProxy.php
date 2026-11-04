@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Services\Auth;
+
+use App\Models\User;
+use Illuminate\Auth\Events\Lockout;
+use Illuminate\Cache\RateLimiter;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use Laravel\Fortify\Fortify;
+use Symfony\Component\HttpFoundation\Response;
+
+/**
+ * Proxy pattern, Proxy: a protection proxy in front of
+ * RealAuthenticationService that stops password guessing.
+ *
+ * Each email address gets MAX_FAILED_ATTEMPTS attempts in a window of
+ * DECAY_SECONDS that starts with its first failed attempt. Once they are used
+ * up, further attempts are refused before any password is checked, until the
+ * window ends. A successful login clears the count.
+ *
+ * The count is kept server-side by Laravel's rate limiter (in the cache),
+ * under a hash of the submitted email address. It is kept whether or not an
+ * account uses that address, so a lockout looks the same for every address,
+ * and nothing the browser sends can raise, lower or reset it.
+ */
+class AuthenticationProxy implements AuthenticationService
+{
+    public const MAX_FAILED_ATTEMPTS = 5;
+
+    public const DECAY_SECONDS = 15 * 60;
+
+    public function __construct(
+        private RealAuthenticationService $realService,
+        private RateLimiter $limiter,
+    ) {}
+
+    public function authenticate(Request $request): ?User
+    {
+        $key = $this->throttleKey($request);
+
+        // The attempt is counted before the password is checked, so a burst of
+        // parallel requests cannot all get in under the limit.
+        if ($this->limiter->hit($key, self::DECAY_SECONDS) > self::MAX_FAILED_ATTEMPTS) {
+            $this->refuse($request, $key);
+        }
+
+        $user = $this->realService->authenticate($request);
+
+        if ($user !== null) {
+            $this->limiter->clear($key);
+        }
+
+        return $user;
+    }
+
+    /**
+     * One count per email address rather than per IP address, so switching
+     * networks gains an attacker no extra guesses, and one person's successful
+     * login never clears another person's count.
+     */
+    private function throttleKey(Request $request): string
+    {
+        $email = Str::transliterate(Str::lower($request->string(Fortify::username())->toString()));
+
+        return 'login-attempts:'.hash('sha256', $email);
+    }
+
+    /**
+     * Audits the lockout and answers with a generic message on the email
+     * field: 429 for JSON clients, otherwise a redirect back to the sign-in
+     * form the attempt came from.
+     *
+     * @throws ValidationException
+     */
+    private function refuse(Request $request, string $key): never
+    {
+        event(new Lockout($request));
+
+        $minutes = max(1, (int) ceil($this->limiter->availableIn($key) / 60));
+
+        throw ValidationException::withMessages([
+            Fortify::username() => [trans_choice(
+                'Too many failed login attempts. Please try again in :minutes minute.|Too many failed login attempts. Please try again in :minutes minutes.',
+                $minutes,
+                ['minutes' => $minutes],
+            )],
+        ])->status(Response::HTTP_TOO_MANY_REQUESTS)
+            ->redirectTo(route($request->routeIs('admin.*') ? 'admin.login' : 'login'));
+    }
+}

@@ -58,14 +58,23 @@
                     <x-icon name="info" class="mt-1 size-4 shrink-0 text-brass-deep" />
                     <span>{{ $page['contact_note'] }}</span>
                 </p>
-                <div class="flex flex-wrap gap-x-10 gap-y-3 font-display text-lg font-medium">
-                    @if ($company['phone'])
-                        <a href="tel:{{ $company['phoneInternational'] }}" class="transition-colors hover:text-brass-deep">{{ $company['phone'] }}</a>
+                {{-- Office details come from the company data file (resources/data/foundrio.json). --}}
+                <address class="grid gap-3 not-italic lg:justify-items-end">
+                    @if ($company['address'])
+                        <p class="flex items-start gap-3 text-base leading-relaxed text-slate">
+                            <x-icon name="pin" class="mt-1 size-4 shrink-0 text-brass-deep" />
+                            <span>{{ $company['address'] }}</span>
+                        </p>
                     @endif
-                    @if ($officeEmail)
-                        <a href="mailto:{{ $officeEmail }}" class="break-all transition-colors hover:text-brass-deep">{{ $officeEmail }}</a>
-                    @endif
-                </div>
+                    <div class="flex flex-wrap gap-x-10 gap-y-3 font-display text-lg font-medium lg:justify-end">
+                        @if ($company['phone'])
+                            <a href="tel:{{ $company['phoneInternational'] }}" class="transition-colors hover:text-brass-deep">{{ $company['phone'] }}</a>
+                        @endif
+                        @foreach ($company['emails'] as $email)
+                            <a href="mailto:{{ $email }}" class="break-all transition-colors hover:text-brass-deep">{{ $email }}</a>
+                        @endforeach
+                    </div>
+                </address>
             </div>
         </div>
     </section>

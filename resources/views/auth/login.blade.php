@@ -1,4 +1,4 @@
-@extends('layouts.auth', ['title' => 'Sign in'])
+@extends('layouts.auth', ['title' => 'Sign in', 'fullPagePhoto' => true])
 
 @section('content')
     <p class="eyebrow text-brass-deep">Secure sign-in</p>

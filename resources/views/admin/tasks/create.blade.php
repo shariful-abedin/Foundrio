@@ -6,9 +6,9 @@
         All tasks
     </a>
 
-    <x-workspace.page-header class="mt-6" eyebrow="Tasks" title="Assign a task" description="The employee sees the task on their dashboard straight away and is notified." />
+    <x-workspace.page-header class="mt-6" eyebrow="Tasks" title="Assign a task" description="Each employee you assign sees the task on their dashboard straight away and is notified." />
 
-    @if ($employees === [])
+    @if ($employees->isEmpty())
         <x-workspace.empty title="No employees to assign to" class="mt-10">
             You need at least one active employee first.
             <a href="{{ route('admin.employees.create') }}" class="text-brass underline-offset-4 hover:underline">Add an employee</a>

@@ -16,6 +16,8 @@ use App\Models\TaskComment;
 use App\Models\TaskSubmission;
 use App\Models\User;
 use App\Models\WebsiteContent;
+use App\Services\Email\EmailAdapter;
+use App\Services\Email\EmailSenderInterface;
 use App\Support\FoundrioData;
 use App\Support\ImageManifest;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -44,6 +46,10 @@ class AppServiceProvider extends ServiceProvider
             resource_path('data/foundrio.json'),
             resource_path('data/future-projects.json'),
         ));
+
+        // Adapter pattern: whoever asks for the application's email sender gets
+        // the adapter that sends through Laravel's mail system.
+        $this->app->bind(EmailSenderInterface::class, EmailAdapter::class);
     }
 
     /**

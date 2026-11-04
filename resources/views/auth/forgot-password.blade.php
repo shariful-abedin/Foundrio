@@ -3,7 +3,7 @@
 @section('content')
     <p class="eyebrow text-brass-deep">Account recovery</p>
     <h1 class="mt-6 font-display text-[clamp(2.25rem,5vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.03em]">Forgot your password?</h1>
-    <p class="mt-4 leading-relaxed text-slate">Enter the email address of your account and we will send you a link to choose a new password.</p>
+    <p class="mt-4 leading-relaxed text-slate">Enter the email address of your account and we will send you a 6-digit code to choose a new password.</p>
 
     @if (session('status'))
         <x-form.alert class="mt-8">{{ session('status') }}</x-form.alert>
@@ -25,7 +25,7 @@
             spellcheck="false"
         />
 
-        <x-form.submit busy-label="Sending…">Email reset link</x-form.submit>
+        <x-form.submit busy-label="Sending…">Send code</x-form.submit>
     </form>
 
     <p class="mt-10 border-t border-ink/10 pt-8 text-sm text-slate">

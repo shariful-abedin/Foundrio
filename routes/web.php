@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\ProjectUpdateController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\TaskController as AdminTaskController;
 use App\Http\Controllers\Auth\ChangePasswordController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
@@ -46,8 +47,23 @@ Route::get('/start-a-project', [ProjectInquiryController::class, 'create'])->nam
 Route::post('/start-a-project', [ProjectInquiryController::class, 'store'])->middleware('throttle:inquiries')->name('project-inquiry.store');
 
 /*
-| Sign-in, sign-out, password reset and two-factor endpoints are registered
+| Forgot-password confirms the email address with an emailed 6-digit code
+| (App\Services\Auth\VerificationService) before a new password can be chosen.
+*/
+Route::middleware('guest')->group(function () {
+    Route::get('/forgot-password', [PasswordResetController::class, 'create'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetController::class, 'store'])->name('password.email');
+    Route::get('/forgot-password/verify', [PasswordResetController::class, 'showVerificationForm'])->name('password.verify');
+    Route::post('/forgot-password/verify', [PasswordResetController::class, 'verify'])->name('password.verify.store');
+    Route::post('/forgot-password/verify/resend', [PasswordResetController::class, 'resend'])->name('password.verify.resend');
+    Route::get('/reset-password', [PasswordResetController::class, 'edit'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'update'])->name('password.update');
+});
+
+/*
+| Sign-in, sign-out, password change and two-factor endpoints are registered
 | by Fortify (config/fortify.php, App\Providers\FortifyServiceProvider).
+| Sign-in goes through App\Services\Auth\AuthenticationProxy.
 | Each role's area prefix must match UserRole::areaPath().
 |
 | All staff (super administrators, administrators and employees) sign in at

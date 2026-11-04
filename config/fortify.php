@@ -145,9 +145,11 @@ return [
 
     'features' => [
         // Self-registration is intentionally disabled: only administrators
-        // create accounts. Profile information is managed by the app's own
-        // controllers so employees cannot change their login identity.
-        Features::resetPasswords(),
+        // create accounts. Forgot-password is handled by the app's own
+        // controller (routes/web.php), which verifies the email address with
+        // an emailed 6-digit code instead of Fortify's reset link. Profile
+        // information is managed by the app's own controllers so employees
+        // cannot change their login identity.
         Features::updatePasswords(),
         Features::twoFactorAuthentication([
             'confirm' => true,

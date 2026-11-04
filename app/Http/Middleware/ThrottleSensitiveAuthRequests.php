@@ -9,9 +9,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Fortify throttles login and two-factor attempts itself, but not the
- * endpoints that send reset links or check a password. This limits those per
- * client IP so they cannot be used to flood mailboxes or brute-force reset
- * tokens and current passwords.
+ * endpoints that send or check verification codes or check a password. This
+ * limits those per client IP so they cannot be used to flood mailboxes or to
+ * brute-force verification codes and current passwords.
  */
 class ThrottleSensitiveAuthRequests
 {
@@ -22,6 +22,8 @@ class ThrottleSensitiveAuthRequests
      */
     private const LIMITS = [
         'password.email' => 5,
+        'password.verify.store' => 10,
+        'password.verify.resend' => 5,
         'password.update' => 10,
         'password.confirm.store' => 10,
         'user-password.update' => 10,
