@@ -89,6 +89,16 @@ class TaskWorkflow
         return $task;
     }
 
+    /**
+     * Soft delete the task; its history stays in the audit log.
+     */
+    public function delete(Task $task, User $actor): void
+    {
+        $task->delete();
+
+        $this->logger->log(AuditEvent::TaskDeleted, "Deleted task {$task->reference()} “{$task->title}”", $task, actor: $actor);
+    }
+
     public function changeStatus(Task $task, TaskStatus $status, User $actor): Task
     {
         $previous = $task->status;

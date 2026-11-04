@@ -4,21 +4,19 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\AuditEvent;
 use App\Enums\Department;
-use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\DestroyEmployeeRequest;
 use App\Http\Requests\Admin\StoreEmployeeRequest;
 use App\Http\Requests\Admin\UpdateEmployeeRequest;
 use App\Models\ActivityLog;
-use App\Models\EmployeeProfile;
 use App\Models\Task;
 use App\Models\User;
 use App\Services\ActivityLogger;
+use App\Services\EmployeeAccounts;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -91,27 +89,9 @@ class EmployeeController extends Controller
      * at first sign-in. An administrator becomes the employee's manager; a
      * super administrator chooses one.
      */
-    public function store(StoreEmployeeRequest $request, ActivityLogger $logger): RedirectResponse
+    public function store(StoreEmployeeRequest $request, EmployeeAccounts $accounts): RedirectResponse
     {
-        /** @var User $actor */
-        $actor = $request->user();
-
-        $employee = DB::transaction(function () use ($request, $actor): User {
-            $employee = new User($request->safe()->only(['name', 'email', 'password']));
-            $employee->role = UserRole::Employee;
-            $employee->is_active = true;
-            $employee->password_changed_at = null;
-            $employee->save();
-
-            $profile = new EmployeeProfile($request->profileDetails());
-            $profile->employee_code = EmployeeProfile::codeFor($employee);
-            $profile->managed_by = $actor->isSuperAdmin() ? $request->validated('manager_id') : $actor->id;
-            $employee->employeeProfile()->save($profile);
-
-            return $employee;
-        });
-
-        $logger->log(AuditEvent::EmployeeCreated, "Created employee account for {$employee->name}", $employee, ['email' => $employee->email]);
+        $employee = $accounts->create($request->user(), $request->accountDetails(), $request->profileDetails(), $request->validated('manager_id'));
 
         return to_route('admin.employees.show', $employee)->with('status', __(':name’s account was created. Share the temporary password with them privately; they must choose their own password when they first sign in.', ['name' => $employee->name]));
     }
@@ -147,19 +127,9 @@ class EmployeeController extends Controller
         ]);
     }
 
-    public function update(UpdateEmployeeRequest $request, User $employee, ActivityLogger $logger): RedirectResponse
+    public function update(UpdateEmployeeRequest $request, User $employee, EmployeeAccounts $accounts): RedirectResponse
     {
-        DB::transaction(function () use ($request, $employee): void {
-            $employee->fill($request->safe()->only(['name', 'email']))->save();
-
-            $profile = $employee->employeeProfile()->firstOrNew();
-            $profile->fill($request->profileDetails());
-            $profile->employee_code ??= EmployeeProfile::codeFor($employee);
-            $profile->managed_by = $request->validated('manager_id');
-            $profile->save();
-        });
-
-        $logger->log(AuditEvent::EmployeeUpdated, "Updated employee account of {$employee->name}", $employee);
+        $accounts->update($request->user(), $employee, $request->accountDetails(), $request->profileDetails(), $request->validated('manager_id'));
 
         return to_route('admin.employees.show', $employee)->with('status', __('Employee details saved.'));
     }

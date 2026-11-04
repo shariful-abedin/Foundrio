@@ -135,6 +135,8 @@ class AppServiceProvider extends ServiceProvider
             Limit::perHour(10)->by('inquiry-hour|'.$request->ip()),
         ]);
 
+        RateLimiter::for('api', fn (Request $request): Limit => Limit::perMinute(60)->by('api|'.($request->user()?->id ?: $request->ip())));
+
         RateLimiter::for('uploads', fn (Request $request): Limit => Limit::perMinute(20)->by('uploads|'.($request->user()?->id ?: $request->ip())));
 
         RateLimiter::for('comments', fn (Request $request): Limit => Limit::perMinute(15)->by('comments|'.($request->user()?->id ?: $request->ip())));

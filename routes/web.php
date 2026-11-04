@@ -30,6 +30,7 @@ use App\Http\Controllers\Workspace\TaskAttachmentController;
 use App\Http\Controllers\Workspace\TaskCommentController;
 use App\Http\Controllers\Workspace\TaskStatusController;
 use App\Http\Controllers\Workspace\TaskUpdateController;
+use App\Http\Middleware\EndCurrentSession;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 
@@ -53,12 +54,14 @@ Route::post('/start-a-project', [ProjectInquiryController::class, 'store'])->mid
 | /admin/login. It posts to Fortify's session controller, so it shares the
 | credential checks, throttling, two-factor step and session handling of
 | /login; LoginResponse then sends each role to its own dashboard.
+|
+| /admin always opens the sign-in page, even for someone already signed in.
+| Signing in there first signs out whoever was signed in (EndCurrentSession).
 */
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::middleware('guest')->group(function () {
-        Route::view('/login', 'admin.login')->name('login');
-        Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:login')->name('login.store');
-    });
+    Route::redirect('/', '/admin/login')->name('home');
+    Route::view('/login', 'admin.login')->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware(['throttle:login', EndCurrentSession::class])->name('login.store');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->middleware('auth')->name('logout');
 });
@@ -73,10 +76,10 @@ Route::middleware('auth')->group(function () {
     | projects and tasks.
     */
     Route::prefix('admin')->name('admin.')->middleware(['role:super_admin,admin', 'password.changed'])->group(function () {
-        Route::redirect('/', '/admin/dashboard')->name('home');
         Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
 
-        Route::resource('employees', EmployeeController::class)->only(['index', 'create', 'store', 'show']);
+        Route::resource('employees', EmployeeController::class)->except('destroy');
+        Route::patch('/employees/{employee}/status', EmployeeStatusController::class)->name('employees.status');
         Route::resource('projects', AdminProjectController::class)->except('destroy');
         Route::post('/projects/{project}/updates', ProjectUpdateController::class)->name('projects.updates.store');
         Route::resource('tasks', AdminTaskController::class);
@@ -88,10 +91,9 @@ Route::middleware('auth')->group(function () {
         Route::patch('/inquiries/{projectInquiry}/status', ProjectInquiryStatusController::class)->whereNumber('projectInquiry')->name('inquiries.status');
         Route::delete('/inquiries/{projectInquiry}', [AdminProjectInquiryController::class, 'destroy'])->whereNumber('projectInquiry')->name('inquiries.destroy');
 
-        // Super administrator only: account management, finances and the audit log.
+        // Super administrator only: deleting employees, administrator accounts, finances and the audit log.
         Route::middleware('role:super_admin')->group(function () {
-            Route::resource('employees', EmployeeController::class)->only(['edit', 'update', 'destroy']);
-            Route::patch('/employees/{employee}/status', EmployeeStatusController::class)->name('employees.status');
+            Route::resource('employees', EmployeeController::class)->only('destroy');
 
             Route::resource('admins', AdministratorController::class)->except('destroy')->parameters(['admins' => 'administrator']);
             Route::patch('/admins/{administrator}/status', AdministratorStatusController::class)->name('admins.status');

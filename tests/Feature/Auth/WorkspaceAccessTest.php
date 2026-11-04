@@ -57,6 +57,7 @@ function adminPanelPages(): array
         'employee list' => '/admin/employees',
         'new employee form' => '/admin/employees/create',
         'employee profile' => '/admin/employees/{employee}',
+        'employee edit form' => '/admin/employees/{employee}/edit',
         'project list' => '/admin/projects',
         'new project form' => '/admin/projects/create',
         'project details' => '/admin/projects/{project}',
@@ -78,7 +79,6 @@ function superAdministratorPages(): array
         'new administrator form' => '/admin/admins/create',
         'administrator profile' => '/admin/admins/{administrator}',
         'administrator edit form' => '/admin/admins/{administrator}/edit',
-        'employee edit form' => '/admin/employees/{employee}/edit',
         'finance' => '/admin/finance',
         'new transaction form' => '/admin/finance/create',
         'activity log' => '/admin/activity',
@@ -132,7 +132,6 @@ it('forbids administrators the super administrator actions', function (string $m
 })->with([
     'create an administrator' => ['POST', '/admin/admins', ['name' => 'New Admin', 'email' => 'new@example.com', 'password' => 'Str0ng!Passw0rd#', 'password_confirmation' => 'Str0ng!Passw0rd#']],
     'deactivate themselves' => ['PATCH', '/admin/admins/{administrator}/status', ['is_active' => '0']],
-    'deactivate an employee' => ['PATCH', '/admin/employees/{employee}/status', ['is_active' => '0']],
     'delete an employee' => ['DELETE', '/admin/employees/{employee}', ['confirm_deletion' => '1']],
     'record revenue' => ['POST', '/admin/finance', ['type' => 'revenue', 'category' => 'project_payment', 'amount' => '100', 'description' => 'x', 'transaction_date' => '2026-01-01']],
     'void a transaction' => ['DELETE', '/admin/finance/{transaction}', ['confirm_deletion' => '1']],

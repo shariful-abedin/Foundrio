@@ -1,8 +1,15 @@
 <?php
 
+use App\Mail\NewProjectInquiry;
+use App\Mail\ProjectInquiryConfirmation;
 use App\Models\Inquiry;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Symfony\Component\Mailer\Exception\TransportException;
+use Symfony\Component\Mailer\SentMessage;
+use Symfony\Component\Mailer\Transport\AbstractTransport;
 
 uses(RefreshDatabase::class);
 
@@ -32,6 +39,40 @@ function projectInquiryPayload(array $overrides = []): array
         'preferred_contact_method' => 'phone',
         ...$overrides,
     ];
+}
+
+/**
+ * Sends mail through a transport that rejects the given recipients, as an
+ * unreachable or misconfigured SMTP server would.
+ */
+function failMailDeliveryTo(string ...$addresses): void
+{
+    Mail::extend('failing', fn (): AbstractTransport => new class($addresses) extends AbstractTransport
+    {
+        /**
+         * @param  list<string>  $addresses
+         */
+        public function __construct(private array $addresses)
+        {
+            parent::__construct();
+        }
+
+        protected function doSend(SentMessage $message): void
+        {
+            foreach ($message->getEnvelope()->getRecipients() as $recipient) {
+                if (in_array($recipient->getAddress(), $this->addresses, true)) {
+                    throw new TransportException('Connection could not be established with host "smtp.gmail.com:587".');
+                }
+            }
+        }
+
+        public function __toString(): string
+        {
+            return 'failing://';
+        }
+    });
+
+    config(['mail.default' => 'failing', 'mail.mailers.failing' => ['transport' => 'failing']]);
 }
 
 it('renders the project inquiry form with a CSRF token, every field and the project types', function () {
@@ -208,10 +249,129 @@ it('ignores the type, status, handler and request details sent in the payload', 
 
 it('limits a visitor to three inquiries a minute', function () {
     foreach (range(1, 3) as $attempt) {
-        $this->post(route('project-inquiry.store'), projectInquiryPayload())->assertRedirect();
+        $this->post(route('project-inquiry.store'), projectInquiryPayload(['subject' => "Project {$attempt}"]))->assertRedirect();
     }
 
-    $this->post(route('project-inquiry.store'), projectInquiryPayload())->assertTooManyRequests();
+    $this->post(route('project-inquiry.store'), projectInquiryPayload(['subject' => 'Project 4']))->assertTooManyRequests();
 
     $this->assertDatabaseCount('inquiries', 3);
+});
+
+it('emails the visitor a confirmation and notifies the office as soon as the inquiry is stored', function () {
+    Mail::fake();
+    config(['mail.inquiry_recipient' => 'office@foundrio.test']);
+
+    $response = $this->post(route('project-inquiry.store'), projectInquiryPayload());
+
+    $response->assertSessionHas('status', 'project-inquiry-submitted');
+    $inquiry = Inquiry::sole();
+
+    Mail::assertSentCount(2);
+    Mail::assertNothingQueued();
+    Mail::assertSent(ProjectInquiryConfirmation::class, fn (ProjectInquiryConfirmation $mail): bool => $mail->hasTo('ayesha@example.com', 'Ayesha Rahman') && $mail->inquiry->is($inquiry));
+    Mail::assertSent(NewProjectInquiry::class, fn (NewProjectInquiry $mail): bool => $mail->hasTo('office@foundrio.test') && $mail->inquiry->is($inquiry));
+
+    $this->get(route('project-inquiry.create'))
+        ->assertSeeText('Thank you — your project inquiry has been received.')
+        ->assertSeeText('We have emailed you a confirmation.');
+});
+
+it('stores and emails an accidental repeat of the same submission only once', function () {
+    Mail::fake();
+
+    $this->post(route('project-inquiry.store'), projectInquiryPayload())->assertSessionHas('status', 'project-inquiry-submitted');
+
+    $response = $this->post(route('project-inquiry.store'), projectInquiryPayload());
+
+    $response->assertRedirect(route('project-inquiry.create').'#inquiry-form');
+    $response->assertSessionHas('status', 'project-inquiry-submitted');
+    $this->assertDatabaseCount('inquiries', 1);
+    Mail::assertSent(ProjectInquiryConfirmation::class, 1);
+    Mail::assertSent(NewProjectInquiry::class, 1);
+});
+
+it('accepts a different inquiry from the same visitor straight away', function () {
+    Mail::fake();
+
+    $this->post(route('project-inquiry.store'), projectInquiryPayload());
+    $this->post(route('project-inquiry.store'), projectInquiryPayload(['subject' => 'Rooftop extension']));
+
+    $this->assertDatabaseCount('inquiries', 2);
+    Mail::assertSent(ProjectInquiryConfirmation::class, 2);
+});
+
+it('accepts the same inquiry again after ten minutes', function () {
+    Mail::fake();
+
+    $this->post(route('project-inquiry.store'), projectInquiryPayload());
+    $this->travel(11)->minutes();
+    $this->post(route('project-inquiry.store'), projectInquiryPayload());
+
+    $this->assertDatabaseCount('inquiries', 2);
+});
+
+it('keeps the inquiry, logs the errors and tells the visitor when no email can be sent', function () {
+    config(['mail.inquiry_recipient' => 'office@foundrio.test']);
+    failMailDeliveryTo('ayesha@example.com', 'office@foundrio.test');
+    Log::spy();
+
+    $response = $this->post(route('project-inquiry.store'), projectInquiryPayload());
+
+    $response->assertRedirect(route('project-inquiry.create').'#inquiry-form');
+    $response->assertSessionHas('status', 'project-inquiry-confirmation-failed');
+    $inquiry = Inquiry::sole();
+    expect($inquiry->email)->toBe('ayesha@example.com');
+
+    foreach ([ProjectInquiryConfirmation::class, NewProjectInquiry::class] as $mailable) {
+        Log::shouldHaveReceived('error')->withArgs(fn (string $message, array $context): bool => $message === 'Project inquiry email could not be sent.'
+            && $context['inquiry_id'] === $inquiry->id
+            && $context['mailable'] === $mailable
+            && $context['exception'] instanceof TransportException)->once();
+    }
+
+    $this->get(route('project-inquiry.create'))
+        ->assertSeeText('Thank you — your project inquiry has been received.')
+        ->assertSeeText('Your inquiry has been saved, but we could not send your confirmation email just now.')
+        ->assertDontSeeText('We have emailed you a confirmation.');
+});
+
+it('repeats the first outcome without emailing again when a failed submission is resent', function () {
+    failMailDeliveryTo('ayesha@example.com');
+
+    $this->post(route('project-inquiry.store'), projectInquiryPayload());
+
+    Mail::fake();
+    $this->post(route('project-inquiry.store'), projectInquiryPayload())
+        ->assertSessionHas('status', 'project-inquiry-confirmation-failed');
+
+    $this->assertDatabaseCount('inquiries', 1);
+    Mail::assertNothingSent();
+});
+
+it('still confirms to the visitor when only the office notification fails', function () {
+    config(['mail.inquiry_recipient' => 'office@foundrio.test']);
+    failMailDeliveryTo('office@foundrio.test');
+    Log::spy();
+
+    $this->post(route('project-inquiry.store'), projectInquiryPayload())
+        ->assertSessionHas('status', 'project-inquiry-submitted');
+
+    $this->assertDatabaseCount('inquiries', 1);
+    Log::shouldHaveReceived('error')->withArgs(fn (string $message, array $context): bool => $context['mailable'] === NewProjectInquiry::class)->once();
+});
+
+it('lets the visitor send the form again when the inquiry could not be saved', function () {
+    Mail::fake();
+    Inquiry::creating(fn () => throw new RuntimeException('Database unavailable.'));
+
+    expect(fn () => $this->withoutExceptionHandling()->post(route('project-inquiry.store'), projectInquiryPayload()))
+        ->toThrow(RuntimeException::class, 'Database unavailable.');
+    Mail::assertNothingSent();
+
+    Inquiry::flushEventListeners();
+
+    $this->post(route('project-inquiry.store'), projectInquiryPayload())
+        ->assertSessionHas('status', 'project-inquiry-submitted');
+    $this->assertDatabaseCount('inquiries', 1);
+    Mail::assertSent(ProjectInquiryConfirmation::class, 1);
 });

@@ -26,6 +26,8 @@ class EnsureAccountIsActive
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
+            abort_if($request->expectsJson(), Response::HTTP_FORBIDDEN, __('Your account is not active. Please contact an administrator.'));
+
             return redirect()->route('login')->withErrors([
                 'email' => __('Your account is not active. Please contact an administrator.'),
             ]);

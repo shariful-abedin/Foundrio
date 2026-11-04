@@ -9,6 +9,13 @@
         <x-form.alert class="mt-8">{{ session('status') }}</x-form.alert>
     @endif
 
+    @auth
+        <x-form.alert class="mt-8">
+            You are signed in as {{ auth()->user()->name }}. Signing in here signs you out of that account first.
+            <a href="{{ route(auth()->user()->role->homeRoute()) }}" class="font-medium underline underline-offset-4">Go to your dashboard</a>
+        </x-form.alert>
+    @endauth
+
     {{-- No "remember me": staff sessions end with the browser session. --}}
     <form method="POST" action="{{ route('admin.login.store') }}" class="mt-10 grid gap-6" data-submit-state>
         @csrf

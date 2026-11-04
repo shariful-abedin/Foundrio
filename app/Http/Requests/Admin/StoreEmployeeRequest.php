@@ -6,8 +6,10 @@ use App\Actions\Fortify\PasswordValidationRules;
 use App\Enums\Department;
 use App\Enums\UserRole;
 use App\Models\User;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -24,9 +26,9 @@ class StoreEmployeeRequest extends FormRequest
     /**
      * Determine if the user is authorized to make this request.
      */
-    public function authorize(): bool
+    public function authorize(): Response
     {
-        return $this->user()?->can('createEmployee', User::class) ?? false;
+        return Gate::inspect('createEmployee', User::class);
     }
 
     /**
@@ -72,6 +74,17 @@ class StoreEmployeeRequest extends FormRequest
             'manager_id.exists' => __('Choose an active administrator.'),
             'manager_id.prohibited' => __('Employees you create are always managed by you.'),
         ];
+    }
+
+    /**
+     * The account fields to store, including the temporary password.
+     *
+     * @return array{name: string, email: string, password: string}
+     */
+    public function accountDetails(): array
+    {
+        /** @var array{name: string, email: string, password: string} */
+        return $this->safe()->only(['name', 'email', 'password']);
     }
 
     /**

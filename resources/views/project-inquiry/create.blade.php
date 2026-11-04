@@ -24,12 +24,12 @@
                         <p class="mt-3 text-sm leading-relaxed text-paper/60">{{ $page['form_intro'] }}</p>
                     </div>
 
-                    @if (session('status') === 'project-inquiry-submitted')
+                    @if (in_array(session('status'), ['project-inquiry-submitted', 'project-inquiry-confirmation-failed'], true))
                         <x-form.alert tone="dark" class="mt-8 flex gap-4">
                             <x-icon name="quality" class="mt-0.5 size-5 shrink-0 text-brass" />
                             <div>
                                 <p class="font-display text-lg leading-snug font-medium">{{ $page['success']['title'] }}</p>
-                                <p class="mt-1 text-paper/70">{{ $page['success']['text'] }}</p>
+                                <p class="mt-1 text-paper/70">{{ session('status') === 'project-inquiry-confirmation-failed' ? $page['success']['confirmation_failed'] : $page['success']['text'] }}</p>
                             </div>
                         </x-form.alert>
                     @endif

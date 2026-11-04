@@ -61,6 +61,7 @@
                             <td class="px-4 py-4">
                                 <a href="{{ route('admin.employees.show', $employee) }}" class="font-medium text-paper transition-colors hover:text-brass">{{ $employee->name }}</a>
                                 <span class="mt-1 block break-all text-paper/55">{{ $employee->email }}</span>
+                                <span class="mt-1 block whitespace-nowrap text-paper/55">{{ $employee->employeeProfile?->phone ?? 'No phone' }}</span>
                                 <span class="mt-1 block font-display text-xs text-paper/45">{{ $employee->employeeProfile?->employee_code }}</span>
                             </td>
                             <td class="px-4 py-4 text-paper/75">
@@ -80,6 +81,31 @@
                                 @else
                                     <span class="text-red-200">Deactivated</span>
                                 @endif
+
+                                @can('updateEmployee', $employee)
+                                    <div class="mt-1 flex flex-col items-start whitespace-nowrap">
+                                        <a href="{{ route('admin.employees.edit', $employee) }}" class="inline-flex min-h-11 items-center text-xs font-medium tracking-[0.14em] text-paper/60 uppercase transition-colors hover:text-brass">
+                                            Edit<span class="sr-only">&nbsp;{{ $employee->name }}</span>
+                                        </a>
+                                        <form method="POST" action="{{ route('admin.employees.status', $employee) }}" data-submit-state>
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="hidden" name="is_active" value="{{ $employee->is_active ? '0' : '1' }}">
+                                            <button
+                                                type="submit"
+                                                data-submit-button
+                                                data-busy-label="{{ $employee->is_active ? 'Deactivating…' : 'Activating…' }}"
+                                                @class([
+                                                    'inline-flex min-h-11 cursor-pointer items-center text-xs font-medium tracking-[0.14em] uppercase transition-colors disabled:cursor-wait',
+                                                    'text-paper/60 hover:text-red-200' => $employee->is_active,
+                                                    'text-emerald-200 hover:text-paper' => ! $employee->is_active,
+                                                ])
+                                            >
+                                                <span data-submit-label>{{ $employee->is_active ? 'Deactivate' : 'Activate' }}</span><span class="sr-only">&nbsp;{{ $employee->name }}</span>
+                                            </button>
+                                        </form>
+                                    </div>
+                                @endcan
                             </td>
                         </tr>
                     @endforeach

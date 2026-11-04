@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Enums\AuditEvent;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateEmployeeStatusRequest;
 use App\Models\User;
-use App\Services\ActivityLogger;
+use App\Services\EmployeeAccounts;
 use Illuminate\Http\RedirectResponse;
 
 class EmployeeStatusController extends Controller
@@ -15,23 +14,21 @@ class EmployeeStatusController extends Controller
      * Activate or deactivate an employee account. A deactivated employee is
      * signed out on their next request (EnsureAccountIsActive) and cannot
      * sign in again until reactivated.
+     *
+     * When the button was used on the employee list, the list is shown
+     * again with its search and filters; otherwise the employee's profile.
      */
-    public function __invoke(UpdateEmployeeStatusRequest $request, User $employee, ActivityLogger $logger): RedirectResponse
+    public function __invoke(UpdateEmployeeStatusRequest $request, User $employee, EmployeeAccounts $accounts): RedirectResponse
     {
         $isActive = $request->boolean('is_active');
 
-        if ($employee->is_active !== $isActive) {
-            $employee->is_active = $isActive;
-            $employee->save();
+        $accounts->setActive($request->user(), $employee, $isActive);
 
-            $logger->log(
-                $isActive ? AuditEvent::EmployeeActivated : AuditEvent::EmployeeDeactivated,
-                ($isActive ? 'Activated' : 'Deactivated')." employee account of {$employee->name}",
-                $employee,
-            );
-        }
+        $listUrl = route('admin.employees.index');
+        $previousUrl = url()->previous();
+        $cameFromList = $previousUrl === $listUrl || str_starts_with($previousUrl, $listUrl.'?');
 
-        return to_route('admin.employees.show', $employee)
-            ->with('status', $isActive ? __('The account is active.') : __('The account is deactivated. :name can no longer sign in.', ['name' => $employee->name]));
+        return redirect()->to($cameFromList ? $previousUrl : route('admin.employees.show', $employee))
+            ->with('status', $isActive ? __(':name’s account is active.', ['name' => $employee->name]) : __('The account is deactivated. :name can no longer sign in.', ['name' => $employee->name]));
     }
 }

@@ -42,9 +42,13 @@ class UserPolicy
         return $user->hasAdministrativeRole();
     }
 
-    public function updateEmployee(User $user, User $employee): bool
+    /**
+     * Edit, deactivate and reactivate: a super administrator for any
+     * employee, an administrator for the employees they manage.
+     */
+    public function updateEmployee(User $user, User $employee): Response
     {
-        return $user->isSuperAdmin() && $employee->isEmployee();
+        return $this->viewEmployee($user, $employee);
     }
 
     public function deleteEmployee(User $user, User $employee): bool

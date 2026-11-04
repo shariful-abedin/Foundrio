@@ -45,7 +45,12 @@ return [
             'port' => env('MAIL_PORT', 2525),
             'username' => env('MAIL_USERNAME'),
             'password' => env('MAIL_PASSWORD'),
-            'timeout' => null,
+            // Seconds to wait for the SMTP server, so an unreachable server
+            // fails quickly instead of holding the visitor's request open.
+            'timeout' => env('MAIL_TIMEOUT', 10),
+            // Refuse to send (and so to send the password) unless the
+            // connection is encrypted, e.g. with STARTTLS on port 587.
+            'require_tls' => env('MAIL_REQUIRE_TLS', false),
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
@@ -114,5 +119,17 @@ return [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Project Inquiry Recipient
+    |--------------------------------------------------------------------------
+    |
+    | The office inbox that is notified of every "Start a project" submission.
+    | Visitors' replies to their confirmation email are also sent here.
+    |
+    */
+
+    'inquiry_recipient' => env('MAIL_INQUIRY_RECIPIENT', env('MAIL_FROM_ADDRESS', 'hello@example.com')),
 
 ];

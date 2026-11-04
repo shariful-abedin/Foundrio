@@ -135,12 +135,45 @@ it('locks the admin sign-in after five failed attempts, even with the right pass
     $this->assertGuest();
 });
 
-it('sends a signed-in administrator from the admin sign-in page to the dashboard', function () {
+it('always opens the sign-in page at /admin, even for someone already signed in', function (User $user) {
+    $this->actingAs($user)->get('/admin')->assertRedirect(route('admin.login'));
+
+    $response = $this->actingAs($user)->get(route('admin.login'));
+
+    $response->assertOk();
+    $response->assertSee('action="'.route('admin.login.store').'"', escape: false);
+    $response->assertSeeText("You are signed in as {$user->name}. Signing in here signs you out of that account first.");
+    $this->assertAuthenticatedAs($user);
+})->with([
+    'super administrator' => fn () => User::factory()->superAdmin()->create(),
+    'administrator' => fn () => User::factory()->admin()->create(),
+    'employee' => fn () => User::factory()->managedBy(null)->create(),
+]);
+
+it('signs out whoever is signed in before signing the next person in', function () {
+    $admin = User::factory()->admin()->create();
+    $employee = User::factory()->managedBy(null)->create();
+
+    $response = $this->actingAs($admin)
+        ->withSession(['auth.password_confirmed_at' => time()])
+        ->post(route('admin.login.store'), ['email' => $employee->email, 'password' => 'password']);
+
+    $response->assertRedirect(route('employee.dashboard'));
+    $this->assertAuthenticatedAs($employee);
+    expect(session()->has('auth.password_confirmed_at'))->toBeFalse();
+    $this->assertDatabaseHas('activity_logs', ['event' => AuditEvent::Logout->value, 'user_id' => $admin->id]);
+});
+
+it('leaves nobody signed in when the next sign-in fails', function () {
     $admin = User::factory()->admin()->create();
 
-    $response = $this->actingAs($admin)->get(route('admin.login'));
+    $response = $this->actingAs($admin)
+        ->from(route('admin.login'))
+        ->post(route('admin.login.store'), ['email' => $admin->email, 'password' => 'wrong-password']);
 
-    $response->assertRedirect(route('admin.dashboard'));
+    $response->assertRedirect(route('admin.login'));
+    $response->assertSessionHasErrors('email');
+    $this->assertGuest();
 });
 
 it('signs the administrator out, clears the session and renews the CSRF token', function () {

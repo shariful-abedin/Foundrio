@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Enums\AuditEvent;
 use App\Enums\TaskPriority;
 use App\Enums\TaskStatus;
 use App\Http\Controllers\Concerns\RendersTaskPage;
@@ -13,7 +12,6 @@ use App\Http\Requests\Admin\UpdateTaskRequest;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
-use App\Services\ActivityLogger;
 use App\Services\CompanyMetrics;
 use App\Services\TaskWorkflow;
 use Illuminate\Contracts\View\View;
@@ -142,11 +140,9 @@ class TaskController extends Controller
     /**
      * Soft delete the task; its history stays in the audit log.
      */
-    public function destroy(DestroyTaskRequest $request, Task $task, ActivityLogger $logger): RedirectResponse
+    public function destroy(DestroyTaskRequest $request, Task $task, TaskWorkflow $workflow): RedirectResponse
     {
-        $task->delete();
-
-        $logger->log(AuditEvent::TaskDeleted, "Deleted task {$task->reference()} “{$task->title}”", $task);
+        $workflow->delete($task, $request->user());
 
         return to_route('admin.tasks.index')->with('status', __('Task :reference was deleted.', ['reference' => $task->reference()]));
     }

@@ -35,7 +35,11 @@ test('who can manage employee and administrator accounts', function (Closure $ac
         'create employees' => true, 'edit employees' => true, 'delete employees' => true,
         'list administrators' => true, 'create administrators' => true, 'edit administrators' => true,
     ]],
-    'administrator' => [fn (User $administrator) => $administrator, [
+    'managing administrator' => [fn (User $administrator) => $administrator, [
+        'create employees' => true, 'edit employees' => true, 'delete employees' => false,
+        'list administrators' => false, 'create administrators' => false, 'edit administrators' => false,
+    ]],
+    'another administrator' => [fn () => User::factory()->admin()->create(), [
         'create employees' => true, 'edit employees' => false, 'delete employees' => false,
         'list administrators' => false, 'create administrators' => false, 'edit administrators' => false,
     ]],

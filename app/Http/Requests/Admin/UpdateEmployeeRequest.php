@@ -3,7 +3,9 @@
 namespace App\Http\Requests\Admin;
 
 use App\Models\User;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 /**
@@ -13,11 +15,13 @@ use Illuminate\Validation\Rule;
 class UpdateEmployeeRequest extends StoreEmployeeRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Determine if the user is authorized to make this request. The policy's
+     * response is returned as is, so another administrator's employee stays
+     * a 404 rather than a 403.
      */
-    public function authorize(): bool
+    public function authorize(): Response
     {
-        return $this->user()?->can('updateEmployee', $this->route('employee')) ?? false;
+        return Gate::inspect('updateEmployee', $this->route('employee'));
     }
 
     /**
@@ -35,5 +39,16 @@ class UpdateEmployeeRequest extends StoreEmployeeRequest
             'email' => ['required', 'string', 'email:rfc', 'max:255', Rule::unique(User::class)->ignore($employee)],
             ...$this->profileRules(),
         ];
+    }
+
+    /**
+     * The account fields to store. The password is left as it is.
+     *
+     * @return array{name: string, email: string}
+     */
+    public function accountDetails(): array
+    {
+        /** @var array{name: string, email: string} */
+        return $this->safe()->only(['name', 'email']);
     }
 }

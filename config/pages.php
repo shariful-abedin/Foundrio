@@ -77,7 +77,8 @@ return [
 
         'success' => [
             'title' => 'Thank you — your project inquiry has been received.',
-            'text' => 'Our team will review your requirements and contact you by your preferred method.',
+            'text' => 'We have emailed you a confirmation. Our team will review your requirements and contact you by your preferred method.',
+            'confirmation_failed' => 'Your inquiry has been saved, but we could not send your confirmation email just now. Our team will still review your requirements and contact you by your preferred method.',
         ],
         'error_summary' => 'Some details need your attention. Please correct the highlighted fields and submit again.',
     ],
