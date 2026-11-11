@@ -11,6 +11,7 @@ use App\Models\Task;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
@@ -48,7 +49,8 @@ class TaskController extends Controller
 
         $tasks = Task::query()
             ->assignedTo($user)
-            ->with('project')
+            // Only the employee's own assignment row: when and by whom they were assigned.
+            ->with(['project', 'assignees' => fn (BelongsToMany $assignees) => $assignees->whereKey($user->id)])
             ->when($search !== '', fn (Builder $query) => $query->where('title', 'like', "%{$search}%"))
             ->when($status, fn (Builder $query, TaskStatus $status) => $query->where('status', $status))
             ->when($priority, fn (Builder $query, TaskPriority $priority) => $query->where('priority', $priority))
@@ -59,8 +61,14 @@ class TaskController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        $assignerIds = $tasks->getCollection()
+            ->map(fn (Task $task): ?int => $task->assignees->first()?->pivot->assigned_by)
+            ->filter()
+            ->unique();
+
         return view('employee.tasks.index', [
             'tasks' => $tasks,
+            'assignerNames' => User::withTrashed()->whereKey($assignerIds)->pluck('name', 'id')->all(),
             'search' => $search,
             'status' => $status,
             'priority' => $priority,

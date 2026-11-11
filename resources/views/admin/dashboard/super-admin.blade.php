@@ -17,9 +17,11 @@
         </x-slot:actions>
     </x-workspace.page-header>
 
+    @include('admin.dashboard.partials.attention')
+
     <section class="mt-10" aria-labelledby="company-figures-title">
-        <h2 id="company-figures-title" class="sr-only">Company figures</h2>
-        <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <h2 id="company-figures-title" class="text-base font-semibold text-paper">Company at a glance</h2>
+        <ul class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <li><x-workspace.stat label="Total employees" :value="$employeeCount" :note="$activeEmployeeCount.' active'" icon="users" :href="route('admin.employees.index')" /></li>
             <li><x-workspace.stat label="Total admins" :value="$adminCount" note="Administrator accounts" icon="shield" :href="route('admin.admins.index')" /></li>
             <li><x-workspace.stat label="Active projects" :value="$projectSummary['ongoing']" :note="$projectSummary['pending'].' pending start'" icon="folder" :href="route('admin.projects.index')" /></li>
@@ -32,8 +34,8 @@
         </ul>
     </section>
 
-    <div class="mt-8 grid gap-8 xl:grid-cols-12">
-        <x-workspace.panel title="Revenue and expenses, last six months" class="xl:col-span-8 xl:self-start">
+    <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
+        <x-workspace.panel title="Revenue and expenses, last six months" class="xl:col-span-8">
             <x-slot:actions>
                 <a href="{{ route('admin.reports.index') }}#finance" class="link-arrow text-paper/70 transition-colors hover:text-paper">
                     <span>Full report</span>
@@ -52,36 +54,35 @@
             />
         </x-workspace.panel>
 
-        <div class="grid content-start gap-8 xl:col-span-4">
-            <x-workspace.panel title="Tasks by status">
-                <x-chart.bars
-                    caption="Number of tasks in each status"
-                    :items="collect($tasksByStatus)->mapWithKeys(fn ($count, $status) => [TaskStatus::from($status)->label() => $count])->all()"
-                />
-            </x-workspace.panel>
-
-            <x-workspace.panel title="Recent activity">
-                <x-slot:actions>
-                    <a href="{{ route('admin.activity.index') }}" class="link-arrow text-paper/70 transition-colors hover:text-paper">
-                        <span>Activity log</span>
-                        <x-icon name="arrow-right" class="size-4 text-brass" />
-                    </a>
-                </x-slot:actions>
-                <x-workspace.activity-list :entries="$recentActivity" />
-            </x-workspace.panel>
-        </div>
+        <x-workspace.panel title="Tasks by status" class="xl:col-span-4">
+            <x-chart.bars
+                caption="Number of tasks in each status"
+                :items="collect($tasksByStatus)->mapWithKeys(fn ($count, $status) => [TaskStatus::from($status)->label() => $count])->all()"
+            />
+        </x-workspace.panel>
     </div>
+
+    {{-- Full width with entries in two columns, so it no longer leaves a gap beside the chart. --}}
+    <x-workspace.panel title="Recent activity" class="mt-8">
+        <x-slot:actions>
+            <a href="{{ route('admin.activity.index') }}" class="link-arrow text-paper/70 transition-colors hover:text-paper">
+                <span>Activity log</span>
+                <x-icon name="arrow-right" class="size-4 text-brass" />
+            </a>
+        </x-slot:actions>
+        <x-workspace.activity-list :entries="$recentActivity" class="gap-x-10 md:grid-cols-2" />
+    </x-workspace.panel>
 
     <section class="mt-14" aria-labelledby="deadlines-title">
         <div class="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="deadlines-title" class="font-display text-2xl font-medium tracking-tight">Upcoming deadlines</h2>
+            <h2 id="deadlines-title" class="font-display text-xl font-semibold tracking-tight">Upcoming deadlines</h2>
             <a href="{{ route('admin.tasks.index', ['overdue' => 1]) }}" class="link-arrow text-paper/75 transition-colors hover:text-paper">
                 <span>Overdue tasks</span>
                 <x-icon name="arrow-right" class="size-4 text-brass" />
             </a>
         </div>
         @if ($upcomingTasks->isEmpty())
-            <x-workspace.empty title="No open tasks" class="mt-6">Tasks assigned to employees will appear here, nearest deadline first.</x-workspace.empty>
+            <x-workspace.empty icon="tasks" title="No open tasks" class="mt-6">Tasks assigned to employees will appear here, nearest deadline first.</x-workspace.empty>
         @else
             <x-workspace.task-table :tasks="$upcomingTasks" route="admin.tasks.show" caption="Open tasks, nearest deadline first" class="mt-6" />
         @endif

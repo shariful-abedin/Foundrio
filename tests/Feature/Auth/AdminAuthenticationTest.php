@@ -85,6 +85,21 @@ it('starts a new session when the administrator signs in', function () {
     expect(session()->getId())->not->toBe($sessionIdBeforeSignIn);
 });
 
+it('keeps an employee who signs in on the staff page out of the admin panel', function () {
+    $employee = User::factory()->employee()->create();
+    $inquiry = Inquiry::factory()->create();
+
+    $this->post(route('admin.login.store'), ['email' => $employee->email, 'password' => 'password'])
+        ->assertRedirect(route('employee.dashboard'));
+
+    $this->get(route('admin.dashboard'))->assertForbidden();
+    $this->get(route('admin.inquiries.index'))->assertForbidden();
+    $this->get(route('admin.inquiries.show', $inquiry))->assertForbidden();
+    $this->patch(route('admin.inquiries.status', $inquiry), ['status' => 'completed'])->assertForbidden();
+    $this->delete(route('admin.inquiries.destroy', $inquiry), ['confirm_deletion' => '1'])->assertForbidden();
+    expect($inquiry->fresh())->status->value->toBe('new')->trashed()->toBeFalse();
+});
+
 it('rejects accounts that are not staff with the generic credentials message', function () {
     $user = User::factory()->create();
 

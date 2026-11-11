@@ -109,3 +109,13 @@ function differentCode(string $code): string
 {
     return str_pad((string) (((int) $code + 1) % 1_000_000), 6, '0', STR_PAD_LEFT);
 }
+
+/**
+ * Submit the sign-in form with a wrong password the given number of times.
+ */
+function failSignIn(string $email, int $times, string $route = 'login.store'): void
+{
+    foreach (range(1, $times) as $attempt) {
+        test()->post(route($route), ['email' => $email, 'password' => 'wrong-password']);
+    }
+}

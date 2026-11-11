@@ -16,7 +16,7 @@
     />
 
     <section class="mt-10" aria-labelledby="task-stats-title">
-        <h2 id="task-stats-title" class="font-display text-2xl font-medium tracking-tight">Task completion</h2>
+        <h2 id="task-stats-title" class="font-display text-xl font-semibold tracking-tight">Task completion</h2>
         <ul class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <li><x-workspace.stat label="Completion rate" :value="$completionRate.'%'" :note="$taskSummary['done'].' of '.$taskSummary['total'].' tasks done'" icon="check-square" /></li>
             <li><x-workspace.stat label="Pending" :value="$taskSummary['open']" :note="$taskSummary['in_progress'].' in progress'" icon="clock" /></li>
@@ -24,7 +24,7 @@
             <li><x-workspace.stat label="Projects completed" :value="$projectSummary['completed'].' / '.$projectSummary['total']" :note="$projectSummary['ongoing'].' ongoing · '.$projectSummary['pending'].' pending'" icon="folder" /></li>
         </ul>
 
-        <div class="mt-8 grid gap-8 xl:grid-cols-12">
+        <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
             <x-workspace.panel title="Tasks assigned and completed per month" class="xl:col-span-7 xl:self-start">
                 <x-chart.columns
                     caption="Tasks assigned and tasks completed per month for the last six months"
@@ -36,7 +36,7 @@
                 />
             </x-workspace.panel>
 
-            <div class="grid content-start gap-8 xl:col-span-5">
+            <div class="grid grid-cols-1 content-start gap-8 xl:col-span-5">
                 <x-workspace.panel title="Tasks by status">
                     <x-chart.bars caption="Number of tasks in each status" :items="collect($tasksByStatus)->mapWithKeys(fn ($count, $status) => [TaskStatus::from($status)->label() => $count])->all()" />
                 </x-workspace.panel>
@@ -48,14 +48,14 @@
     </section>
 
     <section class="mt-14" aria-labelledby="performance-title">
-        <h2 id="performance-title" class="font-display text-2xl font-medium tracking-tight">Employee performance</h2>
+        <h2 id="performance-title" class="font-display text-xl font-semibold tracking-tight">Employee performance</h2>
         @if ($employees->isEmpty())
-            <x-workspace.empty title="No employees to report on" class="mt-6" />
+            <x-workspace.empty icon="users" title="No employees to report on" class="mt-6" />
         @else
-            <div class="mt-6 overflow-x-auto border border-paper/10">
+            <div class="relative mt-6 overflow-x-auto rounded-xl border border-paper/10 bg-charcoal shadow-card">
                 <table class="w-full min-w-[60rem] text-left text-sm">
                     <caption class="sr-only">Employee performance</caption>
-                    <thead class="border-b border-paper/10 bg-charcoal text-[0.68rem] tracking-[0.18em] text-paper/55 uppercase">
+                    <thead class="border-b border-paper/10 bg-graphite/60 text-[0.68rem] tracking-[0.08em] text-paper/55 uppercase">
                         <tr>
                             <th scope="col" class="px-4 py-3.5 font-medium">Employee</th>
                             <th scope="col" class="px-4 py-3.5 text-right font-medium">Assigned</th>
@@ -93,14 +93,14 @@
     </section>
 
     <section class="mt-14" aria-labelledby="projects-title">
-        <h2 id="projects-title" class="font-display text-2xl font-medium tracking-tight">Project completion</h2>
+        <h2 id="projects-title" class="font-display text-xl font-semibold tracking-tight">Project completion</h2>
         @if ($projects->isEmpty())
-            <x-workspace.empty title="No projects to report on" class="mt-6" />
+            <x-workspace.empty icon="folder" title="No projects to report on" class="mt-6" />
         @else
-            <div class="mt-6 overflow-x-auto border border-paper/10">
+            <div class="relative mt-6 overflow-x-auto rounded-xl border border-paper/10 bg-charcoal shadow-card">
                 <table class="w-full min-w-[56rem] text-left text-sm">
                     <caption class="sr-only">Project completion</caption>
-                    <thead class="border-b border-paper/10 bg-charcoal text-[0.68rem] tracking-[0.18em] text-paper/55 uppercase">
+                    <thead class="border-b border-paper/10 bg-graphite/60 text-[0.68rem] tracking-[0.08em] text-paper/55 uppercase">
                         <tr>
                             <th scope="col" class="px-4 py-3.5 font-medium">Project</th>
                             <th scope="col" class="px-4 py-3.5 font-medium">Responsible</th>
@@ -134,7 +134,7 @@
 
     @if ($canViewFinances)
         <section id="finance" class="mt-14 scroll-mt-8" aria-labelledby="finance-title">
-            <h2 id="finance-title" class="font-display text-2xl font-medium tracking-tight">Finances</h2>
+            <h2 id="finance-title" class="font-display text-xl font-semibold tracking-tight">Finances</h2>
             <ul class="mt-6 grid gap-4 sm:grid-cols-3">
                 <li><x-workspace.stat label="Total revenue" :value="$money($finances['revenue'])" icon="wallet" /></li>
                 <li><x-workspace.stat label="Total expenses" :value="$money($finances['expenses'])" icon="wallet" /></li>
@@ -153,9 +153,9 @@
                 />
             </x-workspace.panel>
 
-            <div class="mt-8 overflow-x-auto border border-paper/10">
+            <div class="relative mt-8 overflow-x-auto rounded-xl border border-paper/10 bg-charcoal shadow-card">
                 <table class="w-full min-w-[40rem] text-left text-sm">
-                    <caption class="border-b border-paper/10 bg-charcoal px-4 py-3.5 text-left text-[0.7rem] font-medium tracking-[0.22em] text-paper/55 uppercase">Monthly financial report</caption>
+                    <caption class="border-b border-paper/10 bg-charcoal px-4 py-3.5 text-left text-base font-semibold text-paper">Monthly financial report</caption>
                     <thead class="border-b border-paper/10 text-[0.68rem] tracking-[0.18em] text-paper/55 uppercase">
                         <tr>
                             <th scope="col" class="px-4 py-3.5 font-medium">Month</th>

@@ -5,6 +5,9 @@
     'route',
     'showAssignee' => true,
     'showDescription' => false,
+    // Employee lists: user id => name of whoever assigned each task, with each
+    // task's `assignees` limited to the viewer. Shows "Assigned <date> by <name>".
+    'assignerNames' => null,
     // Adds View, Edit and Delete links under each task. Only for lists already
     // limited to tasks the viewer manages (the admin task list); the actions
     // themselves are still authorized by App\Policies\TaskPolicy.
@@ -13,14 +16,15 @@
 ])
 
 @php
-    $actionClasses = 'inline-flex min-h-11 cursor-pointer list-none items-center text-xs font-medium tracking-[0.14em] uppercase transition-colors';
+    $actionClasses = 'inline-flex min-h-11 cursor-pointer list-none items-center text-xs font-medium tracking-[0.14em] uppercase transition-colors admin:text-sm admin:tracking-normal admin:normal-case';
 @endphp
 
-{{-- Scrolls sideways on narrow screens instead of squeezing the columns. --}}
-<div {{ $attributes->class('overflow-x-auto border border-paper/10') }}>
+{{-- Scrolls sideways on narrow screens instead of squeezing the columns. `relative` keeps the
+     screen-reader-only labels inside the scroll box so they cannot widen the page. --}}
+<div {{ $attributes->class('relative overflow-x-auto border border-paper/10 admin:rounded-xl admin:bg-charcoal admin:shadow-card') }}>
     <table @class(['w-full text-left text-sm', 'min-w-[52rem]' => $showAssignee, 'min-w-[40rem]' => ! $showAssignee])>
         <caption class="sr-only">{{ $caption }}</caption>
-        <thead class="border-b border-paper/10 bg-charcoal text-[0.68rem] tracking-[0.18em] text-paper/55 uppercase">
+        <thead class="border-b border-paper/10 bg-charcoal text-[0.68rem] tracking-[0.18em] text-paper/55 uppercase admin:bg-graphite/60 admin:tracking-[0.08em]">
             <tr>
                 <th scope="col" class="px-4 py-3.5 font-medium">ID</th>
                 <th scope="col" class="px-4 py-3.5 font-medium">Task</th>
@@ -42,13 +46,22 @@
                             <span class="mt-1 block text-paper/70">{{ \Illuminate\Support\Str::limit($task->description, 110) }}</span>
                         @endif
                         <span class="mt-1 block text-paper/55">{{ $task->project?->name ?? 'No project' }}</span>
+                        @php($assignment = $assignerNames === null ? null : $task->assignees->first()?->pivot)
+                        @if ($assignment?->created_at)
+                            <span class="mt-1 block text-xs text-paper/50">
+                                Assigned <time datetime="{{ $assignment->created_at->toIso8601String() }}">{{ $assignment->created_at->format('j M Y') }}</time>
+                                @isset($assignerNames[$assignment->assigned_by])
+                                    by {{ $assignerNames[$assignment->assigned_by] }}
+                                @endisset
+                            </span>
+                        @endif
                         @if ($manage)
                             <div class="mt-1 flex flex-wrap items-start gap-x-4">
                                 <a href="{{ route($route, $task) }}" class="{{ $actionClasses }} text-paper/60 hover:text-brass">View<span class="sr-only">&nbsp;task {{ $task->reference() }}</span></a>
                                 <a href="{{ route('admin.tasks.edit', $task) }}" class="{{ $actionClasses }} text-paper/60 hover:text-brass">Edit<span class="sr-only">&nbsp;task {{ $task->reference() }}</span></a>
                                 <details>
                                     <summary class="{{ $actionClasses }} text-paper/60 hover:text-red-200">Delete<span class="sr-only">&nbsp;task {{ $task->reference() }}</span></summary>
-                                    <form method="POST" action="{{ route('admin.tasks.destroy', $task) }}" class="mb-2 grid w-64 gap-3 border border-red-400/30 bg-graphite p-4" data-submit-state>
+                                    <form method="POST" action="{{ route('admin.tasks.destroy', $task) }}" class="mb-2 grid w-64 gap-3 border border-red-400/30 bg-graphite p-4 admin:rounded-md" data-submit-state>
                                         @csrf
                                         @method('DELETE')
                                         <label class="flex cursor-pointer items-start gap-2 text-sm text-paper/85">

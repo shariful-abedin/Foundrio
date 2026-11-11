@@ -5,19 +5,13 @@ use App\Models\User;
 use App\Services\Auth\AuthenticationProxy;
 use App\Services\Auth\AuthenticationService;
 use App\Services\Auth\RealAuthenticationService;
+use Illuminate\Cache\RateLimiter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 uses(RefreshDatabase::class);
-
-/**
- * Submit the sign-in form with a wrong password the given number of times.
- */
-function failSignIn(string $email, int $times, string $route = 'login.store'): void
-{
-    foreach (range(1, $times) as $attempt) {
-        test()->post(route($route), ['email' => $email, 'password' => 'wrong-password']);
-    }
-}
 
 it('resolves the authentication service to the proxy', function () {
     expect(app(AuthenticationService::class))->toBeInstanceOf(AuthenticationProxy::class)
@@ -183,6 +177,48 @@ it('allows logging in again fifteen minutes after the first failed attempt', fun
 
     $response->assertRedirect(route('account.dashboard'));
     $this->assertAuthenticatedAs($user);
+});
+
+it('ends the lockout of an email address however it was capitalised when its failed attempts are cleared', function () {
+    $this->freezeTime();
+    $user = User::factory()->create(['email' => 'jane@example.com']);
+    failSignIn('Jane@Example.COM', 5);
+
+    app(AuthenticationProxy::class)->clearFailedAttempts('jane@example.com');
+    $response = $this->post(route('login.store'), ['email' => 'jane@example.com', 'password' => 'password']);
+
+    $response->assertRedirect(route('account.dashboard'));
+    $this->assertAuthenticatedAs($user);
+});
+
+it('keeps the lockout of every other email address when one is cleared', function () {
+    $this->freezeTime();
+    $user = User::factory()->create();
+    $otherUser = User::factory()->create();
+    failSignIn($user->email, 5);
+    failSignIn($otherUser->email, 5);
+
+    app(AuthenticationProxy::class)->clearFailedAttempts($user->email);
+    $response = $this->post(route('login.store'), ['email' => $otherUser->email, 'password' => 'password']);
+
+    $response->assertSessionHasErrors(['email' => 'Too many failed login attempts. Please try again in 15 minutes.']);
+    $this->assertGuest();
+});
+
+it('removes the failed attempts from the database cache store the application uses', function () {
+    $this->freezeTime();
+    $proxy = new AuthenticationProxy(app(RealAuthenticationService::class), new RateLimiter(Cache::store('database')));
+    $request = Request::create('/login', 'POST', ['email' => 'jane@example.com', 'password' => 'wrong-password']);
+    $storedCounters = fn (): int => DB::table('cache')->where('key', 'like', '%login-attempts:%')->count();
+
+    foreach (range(1, 5) as $attempt) {
+        $proxy->authenticate($request);
+    }
+    expect($storedCounters())->toBe(2);
+
+    $proxy->clearFailedAttempts('jane@example.com');
+
+    expect($storedCounters())->toBe(0);
 });
 
 it('guards the staff sign-in form too and sends the locked-out user back to it', function () {

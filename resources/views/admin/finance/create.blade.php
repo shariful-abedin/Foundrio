@@ -19,10 +19,10 @@
                     $categoryError = $errors->first('category');
                     $selectedCategory = old('category');
                 @endphp
-                <div class="grid gap-2">
-                    <label for="category" class="text-[0.7rem] font-medium tracking-[0.2em] text-paper/65 uppercase">Category</label>
+                <div class="grid content-start gap-2">
+                    <label for="category" class="text-sm font-medium text-paper/85">Category</label>
                     <div class="relative">
-                        <select id="category" name="category" required @if ($categoryError) aria-invalid="true" aria-describedby="category-error" @endif class="block h-13 w-full cursor-pointer appearance-none border border-paper/15 bg-paper/4 pr-12 pl-4 text-base text-paper scheme-dark transition-colors hover:border-paper/35 focus:border-brass focus:ring-1 focus:ring-brass focus:outline-none aria-invalid:border-red-400 [&_option]:bg-charcoal [&_option]:text-paper">
+                        <select id="category" name="category" required @if ($categoryError) aria-invalid="true" aria-describedby="category-error" @endif class="block h-11 w-full cursor-pointer appearance-none rounded-lg border border-paper/15 bg-charcoal pr-9 pl-3.5 text-[0.95rem] text-paper shadow-card scheme-light transition-colors hover:border-paper/35 focus:border-brass focus:ring-1 focus:ring-brass focus:outline-none aria-invalid:border-red-400 [&_option]:bg-charcoal [&_option]:text-paper">
                             <option value="">Choose a category</option>
                             @foreach ($categories as $group => $options)
                                 <optgroup label="{{ $group }}">
@@ -32,7 +32,7 @@
                                 </optgroup>
                             @endforeach
                         </select>
-                        <x-icon name="chevron-down" class="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-brass" />
+                        <x-icon name="chevron-down" class="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-brass" />
                     </div>
                     @if ($categoryError)
                         <p id="category-error" class="text-sm leading-relaxed text-red-300">{{ $categoryError }}</p>

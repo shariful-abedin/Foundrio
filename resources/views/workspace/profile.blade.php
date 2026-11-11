@@ -43,7 +43,7 @@
         <aside class="grid content-start gap-8 lg:col-span-5" aria-label="Account details">
             <x-workspace.panel title="Account">
                 <div class="flex items-center gap-4">
-                    <span class="flex size-14 shrink-0 items-center justify-center border border-paper/25 font-display text-lg font-medium" aria-hidden="true">{{ $user->initials() }}</span>
+                    <span class="flex size-14 shrink-0 items-center justify-center border border-paper/25 font-display text-lg font-medium admin:rounded-lg admin:border-brass/40 admin:bg-brass/10 admin:text-brass" aria-hidden="true">{{ $user->initials() }}</span>
                     <p class="min-w-0">
                         <span class="block truncate font-display text-lg font-medium">{{ $user->name }}</span>
                         <span class="mt-1 block text-[0.68rem] tracking-[0.2em] text-paper/55 uppercase">{{ $user->role->label() }}</span>

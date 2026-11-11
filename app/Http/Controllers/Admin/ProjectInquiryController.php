@@ -21,8 +21,10 @@ class ProjectInquiryController extends Controller
 {
     /**
      * List project inquiries, newest first, optionally searched by client
-     * name, project title or email and filtered by status and project type.
-     * Invalid filter values are ignored, so the full list is shown instead.
+     * name, project title, email or inquiry ID ("42", "#42" or "#0042") and
+     * filtered by status and project type. The search and both filters
+     * combine. Invalid filter values are ignored, so the full list is shown
+     * instead.
      */
     public function index(Request $request): View
     {
@@ -35,16 +37,18 @@ class ProjectInquiryController extends Controller
             'type' => [Rule::enum(InquiryProjectType::class)],
         ])->valid();
 
-        $search = $filters['search'] ?? '';
+        $search = trim($filters['search'] ?? '');
         $status = InquiryStatus::tryFrom($filters['status'] ?? '');
         $projectType = InquiryProjectType::tryFrom($filters['type'] ?? '');
+        $inquiryId = preg_match('/^#?(\d{1,18})$/', $search, $matches) === 1 ? (int) $matches[1] : null;
 
         $inquiries = Inquiry::query()
             ->quoteRequests()
             ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $query) => $query
                 ->where('name', 'like', "%{$search}%")
                 ->orWhere('subject', 'like', "%{$search}%")
-                ->orWhere('email', 'like', "%{$search}%")))
+                ->orWhere('email', 'like', "%{$search}%")
+                ->when($inquiryId, fn (Builder $query, int $inquiryId) => $query->orWhere('id', $inquiryId))))
             ->when($status, fn (Builder $query, InquiryStatus $status) => $query->where('status', $status))
             ->when($projectType, fn (Builder $query, InquiryProjectType $projectType) => $query->where('project_type', $projectType))
             ->latest()

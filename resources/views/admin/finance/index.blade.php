@@ -35,9 +35,9 @@
     </x-workspace.panel>
 
     <section class="mt-14" aria-labelledby="history-title">
-        <h2 id="history-title" class="font-display text-2xl font-medium tracking-tight">Transaction history</h2>
+        <h2 id="history-title" class="font-display text-xl font-semibold tracking-tight">Transaction history</h2>
 
-        <form method="GET" action="{{ route('admin.finance.index') }}" class="mt-6 grid items-end gap-4 border border-paper/10 bg-charcoal p-5 sm:p-6 md:grid-cols-3 xl:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))_auto]" role="search" aria-label="Search and filter transactions">
+        <form method="GET" action="{{ route('admin.finance.index') }}" class="mt-6 grid items-end gap-4 rounded-xl border border-paper/10 bg-charcoal p-5 shadow-card sm:p-6 md:grid-cols-3 2xl:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))_auto]" role="search" aria-label="Search and filter transactions">
             <x-form.input tone="dark" name="search" type="search" label="Search" :value="$search" placeholder="Description" maxlength="100" />
             <x-form.select tone="dark" name="type" label="Type" :options="$types" :selected="$type?->value" placeholder="All types" />
             <x-form.select tone="dark" name="category" label="Category" :options="$categories" :selected="$category?->value" placeholder="All categories" />
@@ -52,14 +52,14 @@
         </form>
 
         @if ($transactions->isEmpty())
-            <x-workspace.empty :title="$isFiltered ? 'No transactions match these filters' : 'No transactions recorded yet'" class="mt-8">
+            <x-workspace.empty :icon="$isFiltered ? 'search' : 'wallet'" :title="$isFiltered ? 'No transactions match these filters' : 'No transactions recorded yet'" class="mt-8">
                 {{ $isFiltered ? 'Try a different search term, or clear the filters.' : 'Revenue and expense records you add will be listed here.' }}
             </x-workspace.empty>
         @else
-            <div class="mt-8 overflow-x-auto border border-paper/10">
+            <div class="relative mt-8 overflow-x-auto rounded-xl border border-paper/10 bg-charcoal shadow-card">
                 <table class="w-full min-w-[64rem] text-left text-sm">
                     <caption class="sr-only">Transaction history</caption>
-                    <thead class="border-b border-paper/10 bg-charcoal text-[0.68rem] tracking-[0.18em] text-paper/55 uppercase">
+                    <thead class="border-b border-paper/10 bg-graphite/60 text-[0.68rem] tracking-[0.08em] text-paper/55 uppercase">
                         <tr>
                             <th scope="col" class="px-4 py-3.5 font-medium">Date</th>
                             <th scope="col" class="px-4 py-3.5 font-medium">Description</th>
@@ -75,7 +75,7 @@
                             <tr class="align-top transition-colors hover:bg-paper/3">
                                 <td class="px-4 py-4 whitespace-nowrap text-paper/75">
                                     <time datetime="{{ $transaction->transaction_date->toDateString() }}">{{ $transaction->transaction_date->format('j M Y') }}</time>
-                                    <span class="mt-1 block font-display text-xs text-paper/45">{{ $transaction->reference() }}</span>
+                                    <span class="mt-1 block font-display text-xs text-paper/55">{{ $transaction->reference() }}</span>
                                 </td>
                                 <td class="max-w-80 px-4 py-4">
                                     <span class="break-words">{{ $transaction->description }}</span>
@@ -88,12 +88,13 @@
                                 <td class="px-4 py-4 text-right font-medium whitespace-nowrap tabular-nums">{{ $transaction->type === \App\Enums\TransactionType::Expense ? '−' : '+' }}{{ $money($transaction->amount) }}</td>
                                 <td class="px-4 py-4 text-paper/75">
                                     {{ $transaction->creator->name }}
-                                    <span class="mt-1 block text-xs text-paper/45">{{ $transaction->created_at->format('j M Y, g:i a') }}</span>
+                                    <span class="mt-1 block text-xs text-paper/55">{{ $transaction->created_at->format('j M Y, g:i a') }}</span>
                                 </td>
                                 <td class="px-4 py-4 text-right">
-                                    <details class="group relative inline-block text-left">
-                                        <summary class="cursor-pointer list-none text-xs font-medium tracking-[0.14em] text-paper/60 uppercase transition-colors hover:text-red-200">Void</summary>
-                                        <form method="POST" action="{{ route('admin.finance.destroy', $transaction) }}" class="absolute right-0 z-10 mt-2 grid w-64 gap-3 border border-red-400/30 bg-graphite p-4" data-submit-state>
+                                    {{-- Opens in the row rather than floating: the table's scroll container would clip a popover. --}}
+                                    <details class="inline-block text-left">
+                                        <summary class="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-medium text-paper/70 transition-colors hover:text-red-200">Void<span class="sr-only">&nbsp;entry {{ $transaction->reference() }}</span></summary>
+                                        <form method="POST" action="{{ route('admin.finance.destroy', $transaction) }}" class="mb-2 grid w-64 gap-3 rounded-md border border-red-400/30 bg-graphite p-4" data-submit-state>
                                             @csrf
                                             @method('DELETE')
                                             <label class="flex cursor-pointer items-start gap-2 text-sm text-paper/85">

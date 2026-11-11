@@ -22,7 +22,7 @@
         <li><x-workspace.stat label="Overdue" :value="$summary['overdue']" icon="alert" :href="route('admin.tasks.index', ['overdue' => 1])" :alert="$summary['overdue'] > 0" /></li>
     </ul>
 
-    <form method="GET" action="{{ route('admin.tasks.index') }}" class="mt-8 grid items-end gap-4 border border-paper/10 bg-charcoal p-5 sm:p-6 md:grid-cols-3 xl:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))]" role="search" aria-label="Search and filter tasks">
+    <form method="GET" action="{{ route('admin.tasks.index') }}" class="mt-8 grid items-end gap-4 rounded-xl border border-paper/10 bg-charcoal p-5 shadow-card sm:p-6 md:grid-cols-3 xl:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))]" role="search" aria-label="Search and filter tasks">
         <x-form.input tone="dark" name="search" type="search" label="Search" :value="$search" placeholder="Title or task ID" maxlength="100" />
         <x-form.select tone="dark" name="status" label="Status" :options="$statuses" :selected="$status?->value" placeholder="All statuses" />
         <x-form.select tone="dark" name="priority" label="Priority" :options="$priorities" :selected="$priority?->value" placeholder="All priorities" />
@@ -41,7 +41,7 @@
     </form>
 
     @if ($tasks->isEmpty())
-        <x-workspace.empty :title="$isFiltered ? 'No tasks match these filters' : 'No tasks yet'" class="mt-8">
+        <x-workspace.empty :icon="$isFiltered ? 'search' : 'tasks'" :title="$isFiltered ? 'No tasks match these filters' : 'No tasks yet'" class="mt-8">
             {{ $isFiltered ? 'Try a different search term, or clear the filters.' : 'Tasks you assign will be listed here.' }}
         </x-workspace.empty>
     @else

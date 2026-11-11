@@ -20,7 +20,7 @@
     <div class="mt-6 flex flex-col gap-5 border-b border-paper/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div class="min-w-0">
             <p class="eyebrow text-brass">Inquiry {{ $inquiry->reference() }}</p>
-            <h1 class="mt-5 font-display text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.025em] break-words">{{ $inquiry->subject }}</h1>
+            <h1 class="mt-5 font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-tight font-semibold tracking-[-0.02em] break-words">{{ $inquiry->subject }}</h1>
             <p class="mt-3 text-sm text-paper/60">
                 Submitted <time datetime="{{ $inquiry->created_at->toIso8601String() }}">{{ $inquiry->created_at->format('j F Y, g:i a') }}</time>
                 · {{ $inquiry->created_at->diffForHumans() }}
@@ -29,18 +29,18 @@
         <x-admin.status-badge :status="$inquiry->status" class="self-start sm:self-auto" />
     </div>
 
-    <div class="mt-10 grid gap-8 lg:grid-cols-12">
-        <div class="grid content-start gap-8 lg:col-span-8">
-            <section class="border border-paper/10 bg-charcoal p-6 sm:p-8" aria-labelledby="description-title">
-                <h2 id="description-title" class="text-[0.7rem] font-medium tracking-[0.22em] text-paper/55 uppercase">Project description</h2>
+    <div class="mt-10 grid grid-cols-1 gap-8 xl:grid-cols-12">
+        <div class="grid grid-cols-1 content-start gap-8 xl:col-span-8">
+            <section class="rounded-xl border border-paper/10 bg-charcoal p-6 shadow-card sm:p-8" aria-labelledby="description-title">
+                <h2 id="description-title" class="text-base font-semibold text-paper">Project description</h2>
                 <p class="mt-5 text-base leading-relaxed break-words whitespace-pre-line text-paper/90">{{ $inquiry->message }}</p>
             </section>
 
-            <section class="border border-paper/10 bg-charcoal p-6 sm:p-8" aria-labelledby="details-title">
-                <h2 id="details-title" class="text-[0.7rem] font-medium tracking-[0.22em] text-paper/55 uppercase">Project details</h2>
+            <section class="rounded-xl border border-paper/10 bg-charcoal p-6 shadow-card sm:p-8" aria-labelledby="details-title">
+                <h2 id="details-title" class="text-base font-semibold text-paper">Project details</h2>
                 <dl class="mt-5 grid gap-px bg-paper/10 sm:grid-cols-2">
                     @foreach ($details as $label => $value)
-                        <div class="bg-charcoal py-4 sm:odd:pr-6 sm:even:pl-6">
+                        <div class="bg-charcoal py-4 sm:odd:pr-6 sm:even:pl-6 sm:last:odd:col-span-2">
                             <dt class="text-sm text-paper/55">{{ $label }}</dt>
                             <dd class="mt-1.5 font-medium">{{ $value ?? 'Not provided' }}</dd>
                         </div>
@@ -48,8 +48,8 @@
                 </dl>
             </section>
 
-            <section class="border border-paper/10 bg-charcoal p-6 sm:p-8" aria-labelledby="client-title">
-                <h2 id="client-title" class="text-[0.7rem] font-medium tracking-[0.22em] text-paper/55 uppercase">Client</h2>
+            <section class="rounded-xl border border-paper/10 bg-charcoal p-6 shadow-card sm:p-8" aria-labelledby="client-title">
+                <h2 id="client-title" class="text-base font-semibold text-paper">Client</h2>
                 <dl class="mt-5 grid gap-px bg-paper/10 sm:grid-cols-2">
                     <div class="bg-charcoal py-4 sm:pr-6">
                         <dt class="text-sm text-paper/55">Name</dt>
@@ -77,9 +77,9 @@
             </section>
         </div>
 
-        <aside class="grid content-start gap-8 lg:col-span-4" aria-label="Manage this inquiry">
-            <section class="border border-paper/10 bg-charcoal p-6" aria-labelledby="status-title">
-                <h2 id="status-title" class="text-[0.7rem] font-medium tracking-[0.22em] text-paper/55 uppercase">Inquiry status</h2>
+        <aside class="grid grid-cols-1 content-start gap-8 xl:col-span-4" aria-label="Manage this inquiry">
+            <section class="rounded-xl border border-paper/10 bg-charcoal p-6 shadow-card" aria-labelledby="status-title">
+                <h2 id="status-title" class="text-base font-semibold text-paper">Inquiry status</h2>
                 <form method="POST" action="{{ route('admin.inquiries.status', $inquiry) }}" class="mt-5 grid gap-4" data-submit-state>
                     @csrf
                     @method('PATCH')
@@ -97,8 +97,8 @@
                 </form>
             </section>
 
-            <section class="border border-paper/10 bg-charcoal p-6" aria-labelledby="record-title">
-                <h2 id="record-title" class="text-[0.7rem] font-medium tracking-[0.22em] text-paper/55 uppercase">Record</h2>
+            <section class="rounded-xl border border-paper/10 bg-charcoal p-6 shadow-card" aria-labelledby="record-title">
+                <h2 id="record-title" class="text-base font-semibold text-paper">Record</h2>
                 <dl class="mt-5 grid gap-4 text-sm">
                     <div>
                         <dt class="text-paper/55">Submitted</dt>
@@ -115,8 +115,8 @@
                 </dl>
             </section>
 
-            <section class="border border-red-400/30 bg-red-500/5 p-6" aria-labelledby="delete-title">
-                <h2 id="delete-title" class="text-[0.7rem] font-medium tracking-[0.22em] text-red-200 uppercase">Delete inquiry</h2>
+            <section class="rounded-xl border border-red-400/30 bg-red-500/5 p-6" aria-labelledby="delete-title">
+                <h2 id="delete-title" class="text-base font-semibold text-red-200">Delete inquiry</h2>
                 <p class="mt-3 text-sm leading-relaxed text-paper/65">The inquiry will be removed from the admin panel. This cannot be undone from here.</p>
 
                 <form method="POST" action="{{ route('admin.inquiries.destroy', $inquiry) }}" class="mt-5 grid gap-4" data-submit-state>

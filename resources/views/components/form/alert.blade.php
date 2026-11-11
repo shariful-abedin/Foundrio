@@ -12,7 +12,7 @@
 <div
     role="{{ $isError ? 'alert' : 'status' }}"
     {{ $attributes->class([
-        'border-l-2 px-4 py-3 text-sm leading-relaxed',
+        'border-l-2 px-4 py-3 text-sm leading-relaxed admin:rounded-lg admin:border admin:border-l-4',
         'border-brass-deep bg-bone text-ink' => ! $isError && ! $isDark,
         'border-red-700 bg-red-50 text-red-900' => $isError && ! $isDark,
         'border-brass bg-brass/10 text-paper' => ! $isError && $isDark,

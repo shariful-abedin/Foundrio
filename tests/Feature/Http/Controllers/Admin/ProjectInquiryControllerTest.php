@@ -78,6 +78,34 @@ it('searches by client name, project title or email', function (string $term) {
     'email' => 'ayesha@example',
 ]);
 
+it('finds an inquiry by its ID', function (Closure $searchTerm) {
+    $wanted = Inquiry::factory()->create(['subject' => 'Riverside office tower']);
+    Inquiry::factory()->create(['subject' => 'Lakeside villa']);
+
+    $response = $this->actingAs(User::factory()->admin()->create())->get(route('admin.inquiries.index', ['search' => $searchTerm($wanted)]));
+
+    $response->assertSeeText('Riverside office tower');
+    $response->assertDontSeeText('Lakeside villa');
+})->with([
+    'plain number' => [fn (Inquiry $inquiry): string => (string) $inquiry->id],
+    'reference as shown in the list' => [fn (Inquiry $inquiry): string => $inquiry->reference()],
+    'number with a hash' => [fn (Inquiry $inquiry): string => '#'.$inquiry->id],
+]);
+
+it('combines the search with the status and project type filters', function () {
+    Inquiry::factory()->status(InquiryStatus::InProgress)->create(['name' => 'Ayesha Rahman', 'project_type' => InquiryProjectType::Commercial, 'subject' => 'Matching tower']);
+    Inquiry::factory()->status(InquiryStatus::New)->create(['name' => 'Ayesha Rahman', 'project_type' => InquiryProjectType::Commercial, 'subject' => 'Wrong status']);
+    Inquiry::factory()->status(InquiryStatus::InProgress)->create(['name' => 'Ayesha Rahman', 'project_type' => InquiryProjectType::Residential, 'subject' => 'Wrong type']);
+    Inquiry::factory()->status(InquiryStatus::InProgress)->create(['name' => 'Karim Hossain', 'project_type' => InquiryProjectType::Commercial, 'subject' => 'Wrong client']);
+
+    $response = $this->actingAs(User::factory()->admin()->create())
+        ->get(route('admin.inquiries.index', ['search' => 'ayesha', 'status' => 'in_progress', 'type' => 'commercial']));
+
+    $response->assertSeeText('Matching tower');
+    $response->assertDontSeeText(['Wrong status', 'Wrong type', 'Wrong client']);
+    $response->assertSeeText('1 inquiry matches the filters');
+});
+
 it('filters by status', function () {
     Inquiry::factory()->status(InquiryStatus::Completed)->create(['subject' => 'Finished clinic']);
     Inquiry::factory()->status(InquiryStatus::New)->create(['subject' => 'Fresh brief']);
@@ -204,6 +232,16 @@ it('escapes the client\'s submitted text', function () {
         $response->assertDontSee('<script>alert("subject")</script>', escape: false);
     }
     $details->assertDontSee('<img src=x onerror=alert(1)>', escape: false);
+});
+
+it('answers not found when deleting an inquiry that no longer exists', function () {
+    $inquiry = Inquiry::factory()->create();
+    $inquiry->delete();
+
+    $response = $this->actingAs(User::factory()->admin()->create())->delete(route('admin.inquiries.destroy', $inquiry->id), ['confirm_deletion' => '1']);
+
+    $response->assertNotFound();
+    $this->assertDatabaseCount('activity_logs', 0);
 });
 
 it('deletes an inquiry once the deletion is confirmed and records it in the audit log', function () {

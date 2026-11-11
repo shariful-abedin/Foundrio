@@ -6,6 +6,7 @@ use App\Actions\Fortify\ResetUserPassword;
 use App\Enums\VerificationPurpose;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Auth\AuthenticationProxy;
 use App\Services\Auth\VerificationService;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Contracts\View\View;
@@ -23,6 +24,10 @@ use Illuminate\Validation\ValidationException;
  * Every step answers the same way whether or not the address belongs to an
  * account that may be reset, so the flow cannot be used to discover
  * accounts. Deactivated accounts never receive a code and are never reset.
+ *
+ * Entering the right code, and later saving the new password, ends any
+ * sign-in lockout on that account's address (AuthenticationProxy), so its
+ * owner can sign in at once instead of waiting out the lockout.
  */
 class PasswordResetController extends Controller
 {
@@ -67,7 +72,7 @@ class PasswordResetController extends Controller
         return view('auth.verify-code', ['email' => $email]);
     }
 
-    public function verify(Request $request, VerificationService $verification): RedirectResponse
+    public function verify(Request $request, VerificationService $verification, AuthenticationProxy $loginAttempts): RedirectResponse
     {
         $email = $request->session()->get(self::EMAIL_SESSION_KEY);
 
@@ -88,6 +93,8 @@ class PasswordResetController extends Controller
             // Only reachable by guessing a code that was never sent.
             throw ValidationException::withMessages(['code' => __('This code is no longer valid. Please request a new code.')]);
         }
+
+        $loginAttempts->clearFailedAttempts($user->email);
 
         $request->session()->forget(self::EMAIL_SESSION_KEY);
         $request->session()->put(self::VERIFIED_SESSION_KEY, [
@@ -123,7 +130,7 @@ class PasswordResetController extends Controller
         return view('auth.reset-password', ['email' => $user->email]);
     }
 
-    public function update(Request $request, ResetUserPassword $resetter): RedirectResponse
+    public function update(Request $request, ResetUserPassword $resetter, AuthenticationProxy $loginAttempts): RedirectResponse
     {
         $user = $this->verifiedUser($request);
 
@@ -132,6 +139,10 @@ class PasswordResetController extends Controller
         }
 
         $resetter->reset($user, $request->only('password', 'password_confirmation'));
+
+        // Cleared again: failed attempts may have locked the address while
+        // the new password was being chosen.
+        $loginAttempts->clearFailedAttempts($user->email);
 
         $request->session()->forget(self::VERIFIED_SESSION_KEY);
 

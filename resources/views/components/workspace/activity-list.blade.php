@@ -9,8 +9,9 @@
 @else
     <ol {{ $attributes->class('grid gap-4') }}>
         @foreach ($entries as $entry)
-            <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-3 text-sm">
-                <span class="mt-1.5 size-1.5 rounded-full bg-brass" aria-hidden="true"></span>
+            <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-3 text-sm admin:items-start">
+                {{-- A brass dot; in the admin panel, a round avatar with the person's initials. --}}
+                <span class="mt-1.5 size-1.5 rounded-full bg-brass admin:mt-0 admin:flex admin:size-8 admin:items-center admin:justify-center admin:bg-brass/12 admin:text-[0.68rem] admin:font-semibold admin:text-brass" aria-hidden="true"><span class="hidden admin:inline-flex">@if ($showUser){{ $entry->user?->initials() ?? '—' }}@else<x-icon name="clock" class="size-3.5" />@endif</span></span>
                 <div class="min-w-0">
                     <p class="break-words text-paper/85">
                         @if ($showUser)

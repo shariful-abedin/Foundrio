@@ -11,9 +11,11 @@
         </x-slot:actions>
     </x-workspace.page-header>
 
+    @include('admin.dashboard.partials.attention')
+
     <section class="mt-10" aria-labelledby="my-figures-title">
-        <h2 id="my-figures-title" class="sr-only">Your figures</h2>
-        <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <h2 id="my-figures-title" class="text-base font-semibold text-paper">Your figures</h2>
+        <ul class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <li><x-workspace.stat label="My employees" :value="$employeeCount" note="Employees you manage" icon="users" :href="route('admin.employees.index')" /></li>
             <li><x-workspace.stat label="Active projects" :value="$projectSummary['ongoing']" :note="$projectSummary['pending'].' pending start'" icon="folder" :href="route('admin.projects.index')" /></li>
             <li><x-workspace.stat label="Completed projects" :value="$projectSummary['completed']" :note="$projectSummary['total'].' projects in total'" icon="quality" :href="route('admin.projects.index', ['status' => 'completed'])" /></li>
@@ -23,7 +25,7 @@
         </ul>
     </section>
 
-    <div class="mt-8 grid gap-8 xl:grid-cols-12">
+    <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
         <x-workspace.panel title="Tasks by status" class="xl:col-span-5">
             <x-chart.bars
                 caption="Number of your tasks in each status"
@@ -64,14 +66,14 @@
 
     <section class="mt-14" aria-labelledby="deadlines-title">
         <div class="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="deadlines-title" class="font-display text-2xl font-medium tracking-tight">Upcoming deadlines</h2>
+            <h2 id="deadlines-title" class="font-display text-xl font-semibold tracking-tight">Upcoming deadlines</h2>
             <a href="{{ route('admin.tasks.index') }}" class="link-arrow text-paper/75 transition-colors hover:text-paper">
                 <span>All tasks</span>
                 <x-icon name="arrow-right" class="size-4 text-brass" />
             </a>
         </div>
         @if ($upcomingTasks->isEmpty())
-            <x-workspace.empty title="No open tasks" class="mt-6">Tasks you assign will appear here, nearest deadline first.</x-workspace.empty>
+            <x-workspace.empty icon="tasks" title="No open tasks" class="mt-6">Tasks you assign will appear here, nearest deadline first.</x-workspace.empty>
         @else
             <x-workspace.task-table :tasks="$upcomingTasks" route="admin.tasks.show" caption="Open tasks, nearest deadline first" class="mt-6" />
         @endif

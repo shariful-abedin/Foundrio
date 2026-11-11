@@ -1,0 +1,44 @@
+<?php
+
+namespace App\View\Components\Workspace;
+
+use App\Models\User;
+use Closure;
+use Illuminate\Contracts\View\View;
+use Illuminate\View\Component;
+
+/**
+ * Top bar of the staff workspace (admin and employee panels) on large
+ * screens: where you are, your unread notifications and your account. Below
+ * the lg breakpoint the sidebar's own top bar takes its place.
+ */
+class Topbar extends Component
+{
+    public int $unreadNotifications;
+
+    public function __construct(public User $user, public string $title)
+    {
+        $this->unreadNotifications = $user->unreadNotifications()->count();
+    }
+
+    public function homeRoute(): string
+    {
+        return $this->user->role->homeRoute();
+    }
+
+    /**
+     * The first breadcrumb: the panel the signed-in user works in.
+     */
+    public function panelName(): string
+    {
+        return $this->user->hasAdministrativeRole() ? 'Admin panel' : 'My workspace';
+    }
+
+    /**
+     * Get the view / contents that represent the component.
+     */
+    public function render(): View|Closure|string
+    {
+        return view('components.workspace.topbar');
+    }
+}

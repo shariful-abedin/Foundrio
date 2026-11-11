@@ -7,7 +7,7 @@
         </x-slot:actions>
     </x-workspace.page-header>
 
-    <form method="GET" action="{{ route('admin.admins.index') }}" class="mt-10 grid items-end gap-4 border border-paper/10 bg-charcoal p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto]" role="search" aria-label="Search administrators">
+    <form method="GET" action="{{ route('admin.admins.index') }}" class="mt-10 grid items-end gap-4 rounded-xl border border-paper/10 bg-charcoal p-5 shadow-card sm:p-6 md:grid-cols-[minmax(0,1fr)_auto]" role="search" aria-label="Search administrators">
         <x-form.input tone="dark" name="search" type="search" label="Search" :value="$search" placeholder="Name or email" maxlength="100" />
         <div class="flex items-center gap-4">
             <x-form.submit variant="primary" class="sm:w-auto">Search</x-form.submit>
@@ -18,14 +18,14 @@
     </form>
 
     @if ($administrators->isEmpty())
-        <x-workspace.empty :title="$search !== '' ? 'No administrators match this search' : 'No administrators yet'" class="mt-8">
+        <x-workspace.empty :icon="$search !== '' ? 'search' : 'shield'" :title="$search !== '' ? 'No administrators match this search' : 'No administrators yet'" class="mt-8">
             {{ $search !== '' ? 'Try a different name or email address.' : 'Administrators you add will be listed here.' }}
         </x-workspace.empty>
     @else
-        <div class="mt-8 overflow-x-auto border border-paper/10">
+        <div class="relative mt-8 overflow-x-auto rounded-xl border border-paper/10 bg-charcoal shadow-card">
             <table class="w-full min-w-[56rem] text-left text-sm">
                 <caption class="sr-only">Administrators</caption>
-                <thead class="border-b border-paper/10 bg-charcoal text-[0.68rem] tracking-[0.18em] text-paper/55 uppercase">
+                <thead class="border-b border-paper/10 bg-graphite/60 text-[0.68rem] tracking-[0.08em] text-paper/55 uppercase">
                     <tr>
                         <th scope="col" class="px-4 py-3.5 font-medium">Administrator</th>
                         <th scope="col" class="px-4 py-3.5 text-right font-medium">Employees</th>
@@ -47,11 +47,7 @@
                             <td class="px-4 py-4 text-right tabular-nums">{{ $administrator->created_tasks_count }}</td>
                             <td class="px-4 py-4 whitespace-nowrap text-paper/75">{{ $administrator->last_login_at?->diffForHumans() ?? 'Never' }}</td>
                             <td class="px-4 py-4">
-                                @if ($administrator->is_active)
-                                    <span class="text-emerald-200">Active</span>
-                                @else
-                                    <span class="text-red-200">Deactivated</span>
-                                @endif
+                                <x-admin.account-status :active="$administrator->is_active" />
                             </td>
                         </tr>
                     @endforeach

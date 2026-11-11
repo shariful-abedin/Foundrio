@@ -13,11 +13,11 @@
     </x-workspace.page-header>
 
     @if ($notifications->isEmpty())
-        <x-workspace.empty title="No notifications yet" class="mt-10">You will be notified here when something changes on a task that involves you.</x-workspace.empty>
+        <x-workspace.empty title="No notifications yet" icon="bell" class="mt-10">You will be notified here when something changes on a task that involves you.</x-workspace.empty>
     @else
         <p class="mt-10 text-sm text-paper/60" role="status">{{ trans_choice('{0} Everything is read|{1} :count unread notification|[2,*] :count unread notifications', $unreadCount) }}</p>
 
-        <ul class="mt-4 divide-y divide-paper/8 border border-paper/10">
+        <ul class="mt-4 divide-y divide-paper/8 border border-paper/10 admin:overflow-hidden admin:rounded-lg admin:shadow-card">
             @foreach ($notifications as $notification)
                 <li>
                     <a href="{{ route('workspace.notifications.show', $notification->id) }}" @class(['group flex gap-4 px-5 py-5 transition-colors hover:bg-paper/3', 'bg-paper/4' => $notification->unread()])>
@@ -30,7 +30,7 @@
                                 {{ $notification->data['title'] ?? 'Notification' }}
                             </span>
                             <span class="mt-1 block break-words text-sm text-paper/70">{{ $notification->data['message'] ?? '' }}</span>
-                            <time datetime="{{ $notification->created_at->toIso8601String() }}" class="mt-2 block text-xs text-paper/45">{{ $notification->created_at->diffForHumans() }}</time>
+                            <time datetime="{{ $notification->created_at->toIso8601String() }}" class="mt-2 block text-xs text-paper/45 admin:text-paper/55">{{ $notification->created_at->diffForHumans() }}</time>
                         </span>
                     </a>
                 </li>

@@ -2,6 +2,7 @@
 
 namespace App\View\Components\Workspace;
 
+use App\Models\Inquiry;
 use App\Models\User;
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -50,28 +51,46 @@ class Sidebar extends Component
             ];
         }
 
-        $management = [
-            ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'icon' => 'grid'],
+        // Administrators: grouped by what the links are about rather than by who may use them.
+        $people = [
             ['label' => $user->isSuperAdmin() ? 'Employees' : 'My employees', 'route' => 'admin.employees.index', 'active' => 'admin.employees.*', 'icon' => 'users'],
-            ['label' => 'Projects', 'route' => 'admin.projects.index', 'active' => 'admin.projects.*', 'icon' => 'folder'],
-            ['label' => 'Tasks', 'route' => 'admin.tasks.index', 'active' => 'admin.tasks.*', 'icon' => 'tasks'],
-            ['label' => 'Reports', 'route' => 'admin.reports.index', 'active' => 'admin.reports.*', 'icon' => 'chart'],
-            ['label' => 'Project inquiries', 'route' => 'admin.inquiries.index', 'active' => 'admin.inquiries.*', 'icon' => 'consult'],
         ];
 
-        if (! $user->isSuperAdmin()) {
-            return [['label' => 'Administration', 'items' => $management], $account];
+        if ($user->isSuperAdmin()) {
+            $people[] = ['label' => 'Administrators', 'route' => 'admin.admins.index', 'active' => 'admin.admins.*', 'icon' => 'shield'];
         }
 
-        return [
-            ['label' => 'Administration', 'items' => $management],
-            ['label' => 'Company', 'items' => [
-                ['label' => 'Administrators', 'route' => 'admin.admins.index', 'active' => 'admin.admins.*', 'icon' => 'shield'],
+        $sections = [
+            ['label' => 'Overview', 'items' => [
+                ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'icon' => 'grid'],
+                ['label' => 'Reports', 'route' => 'admin.reports.index', 'active' => 'admin.reports.*', 'icon' => 'chart'],
+            ]],
+            ['label' => 'Work', 'items' => [
+                ['label' => 'Project inquiries', 'route' => 'admin.inquiries.index', 'active' => 'admin.inquiries.*', 'icon' => 'consult', 'badge' => $this->unreadInquiries()],
+                ['label' => 'Projects', 'route' => 'admin.projects.index', 'active' => 'admin.projects.*', 'icon' => 'folder'],
+                ['label' => 'Tasks', 'route' => 'admin.tasks.index', 'active' => 'admin.tasks.*', 'icon' => 'tasks'],
+            ]],
+            ['label' => 'People', 'items' => $people],
+        ];
+
+        if ($user->isSuperAdmin()) {
+            $sections[] = ['label' => 'Company', 'items' => [
                 ['label' => 'Finance', 'route' => 'admin.finance.index', 'active' => 'admin.finance.*', 'icon' => 'wallet'],
                 ['label' => 'Activity log', 'route' => 'admin.activity.index', 'active' => 'admin.activity.*', 'icon' => 'clock'],
-            ]],
-            $account,
-        ];
+            ]];
+        }
+
+        $sections[] = $account;
+
+        return $sections;
+    }
+
+    /**
+     * Project inquiries from the public form that no administrator has opened yet.
+     */
+    private function unreadInquiries(): int
+    {
+        return Inquiry::query()->quoteRequests()->whereNull('read_at')->count();
     }
 
     public function homeRoute(): string

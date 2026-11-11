@@ -1,3 +1,8 @@
+@php
+    // Same calculation as User::completionRate(), which administrators see for this employee.
+    $completionRate = $summary['total'] === 0 ? 0 : (int) round($summary['done'] / $summary['total'] * 100);
+@endphp
+
 @extends('layouts.workspace', ['title' => 'My dashboard'])
 
 @section('content')
@@ -8,8 +13,8 @@
     </x-workspace.page-header>
 
     <section class="mt-10" aria-labelledby="my-tasks-title">
-        <h2 id="my-tasks-title" class="sr-only">My task figures</h2>
-        <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <h2 id="my-tasks-title" class="text-base font-semibold text-paper">My task figures</h2>
+        <ul class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <li><x-workspace.stat label="Assigned tasks" :value="$summary['total']" note="Everything assigned to you" icon="tasks" :href="route('employee.tasks.index')" /></li>
             <li><x-workspace.stat label="Completed" :value="$summary['done']" note="Finished work" icon="check-square" :href="route('employee.tasks.index', ['status' => 'completed'])" /></li>
             <li><x-workspace.stat label="Pending" :value="$summary['open']" :note="$summary['in_progress'].' in progress'" icon="clock" /></li>
@@ -17,23 +22,33 @@
         </ul>
     </section>
 
-    <div class="mt-8 grid gap-8 xl:grid-cols-12">
+    {{-- grid-cols-1: one column below xl that cannot grow wider than the page, so the task table scrolls inside its card. --}}
+    <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
         <section class="xl:col-span-8" aria-labelledby="next-title">
             <div class="flex flex-wrap items-end justify-between gap-4">
-                <h2 id="next-title" class="font-display text-2xl font-medium tracking-tight">Up next</h2>
+                <h2 id="next-title" class="font-display text-xl font-semibold tracking-tight">Up next</h2>
                 <a href="{{ route('employee.tasks.index') }}" class="link-arrow text-paper/75 transition-colors hover:text-paper">
                     <span>All my tasks</span>
                     <x-icon name="arrow-right" class="size-4 text-brass" />
                 </a>
             </div>
             @if ($upcomingTasks->isEmpty())
-                <x-workspace.empty title="You are all caught up" class="mt-6">New tasks assigned to you will appear here straight away.</x-workspace.empty>
+                <x-workspace.empty icon="check-square" title="You are all caught up" class="mt-6">New tasks assigned to you will appear here straight away.</x-workspace.empty>
             @else
                 <x-workspace.task-table :tasks="$upcomingTasks" route="employee.tasks.show" :show-assignee="false" caption="My open tasks, nearest deadline first" class="mt-6" />
             @endif
         </section>
 
-        <div class="grid content-start gap-8 xl:col-span-4">
+        <div class="grid grid-cols-1 content-start gap-8 xl:col-span-4">
+            <x-workspace.panel title="My progress">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <p class="font-display text-3xl font-semibold tabular-nums">{{ $completionRate }}%</p>
+                    <p class="text-sm text-paper/60">{{ $summary['total'] === 0 ? 'No tasks assigned yet' : $summary['done'].' of '.trans_choice('{1} :count task|[2,*] :count tasks', $summary['total']).' done' }}</p>
+                </div>
+                <progress class="meter meter-success mt-3" max="100" value="{{ $completionRate }}" aria-label="{{ $completionRate }}% of my tasks done">{{ $completionRate }}%</progress>
+                <p class="mt-3 text-sm text-paper/60">{{ $summary['in_progress'] }} in progress · {{ $summary['overdue'] }} overdue</p>
+            </x-workspace.panel>
+
             <x-workspace.panel title="Current projects">
                 @if ($currentProjects->isEmpty())
                     <p class="text-sm text-paper/55">You are not on any active project.</p>

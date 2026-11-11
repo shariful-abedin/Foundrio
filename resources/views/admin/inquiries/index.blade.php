@@ -5,20 +5,16 @@
 @extends('layouts.workspace', ['title' => 'Project inquiries'])
 
 @section('content')
-    <div>
-        <p class="eyebrow text-brass">Administration</p>
-        <h1 class="mt-5 font-display text-[clamp(2rem,4vw,3rem)] leading-[1.05] font-medium tracking-[-0.03em]">Project inquiries</h1>
-        <p class="mt-3 text-paper/60">Newest submissions first. Open an inquiry to read the full brief, update its status or delete it.</p>
-    </div>
+    <x-workspace.page-header eyebrow="Administration" title="Project inquiries" description="Newest submissions first. Open an inquiry to read the full brief, update its status or delete it." />
 
-    <form method="GET" action="{{ route('admin.inquiries.index') }}" class="mt-10 grid items-end gap-4 border border-paper/10 bg-charcoal p-5 sm:p-6 md:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]" role="search" aria-label="Search and filter project inquiries">
+    <form method="GET" action="{{ route('admin.inquiries.index') }}" class="mt-10 grid items-end gap-4 rounded-xl border border-paper/10 bg-charcoal p-5 shadow-card sm:p-6 md:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]" role="search" aria-label="Search and filter project inquiries">
         <x-form.input
             tone="dark"
             name="search"
             type="search"
             label="Search"
             :value="$search"
-            placeholder="Client name, project title or email"
+            placeholder="Client name, email, project title or ID (#0042)"
             maxlength="100"
         />
 
@@ -49,15 +45,9 @@
     </form>
 
     @if ($inquiries->isEmpty())
-        <div class="mt-8 border border-dashed border-paper/15 px-6 py-14 text-center">
-            @if ($isFiltered)
-                <p class="font-display text-lg font-medium">No inquiries match these filters</p>
-                <p class="mx-auto mt-2 max-w-md text-sm text-paper/60">Try a different search term, or clear the filters to see every inquiry.</p>
-            @else
-                <p class="font-display text-lg font-medium">No project inquiries yet</p>
-                <p class="mx-auto mt-2 max-w-md text-sm text-paper/60">Submissions from the public “Start a project” form will be listed here automatically.</p>
-            @endif
-        </div>
+        <x-workspace.empty :title="$isFiltered ? 'No inquiries match these filters' : 'No project inquiries yet'" :icon="$isFiltered ? 'search' : 'consult'" class="mt-8">
+            {{ $isFiltered ? 'Try a different search term, or clear the filters to see every inquiry.' : 'Submissions from the public “Start a project” form will be listed here automatically.' }}
+        </x-workspace.empty>
     @else
         <p class="mt-8 text-sm text-paper/60" role="status">
             @if ($isFiltered)

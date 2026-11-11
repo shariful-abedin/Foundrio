@@ -32,25 +32,25 @@
         </x-slot:actions>
     </x-workspace.page-header>
 
-    <section class="mt-10 border border-paper/10 bg-charcoal p-6" aria-labelledby="progress-title">
+    <section class="mt-10 rounded-xl border border-paper/10 bg-charcoal p-6 shadow-card" aria-labelledby="progress-title">
         <div class="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 id="progress-title" class="text-[0.7rem] font-medium tracking-[0.22em] text-paper/55 uppercase">Progress</h2>
+            <h2 id="progress-title" class="text-base font-semibold text-paper">Progress</h2>
             <p class="font-display text-3xl font-medium tabular-nums">{{ $project->progress() }}%</p>
         </div>
         <progress class="meter mt-4" max="100" value="{{ $project->progress() }}" aria-label="{{ $project->progress() }}% complete">{{ $project->progress() }}%</progress>
         <p class="mt-3 text-sm text-paper/55">{{ $project->done_tasks_count }} of {{ trans_choice('{0} no tasks|{1} :count task|[2,*] :count tasks', $project->tasks_count) }} completed</p>
     </section>
 
-    <div class="mt-8 grid gap-8 lg:grid-cols-12">
-        <div class="grid content-start gap-8 lg:col-span-8">
+    <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
+        <div class="grid grid-cols-1 content-start gap-8 xl:col-span-8">
             <x-workspace.panel title="Description">
                 <p class="leading-relaxed break-words whitespace-pre-line text-paper/85">{{ $project->description }}</p>
             </x-workspace.panel>
 
             <section aria-labelledby="tasks-title">
-                <h2 id="tasks-title" class="font-display text-2xl font-medium tracking-tight">Tasks</h2>
+                <h2 id="tasks-title" class="font-display text-xl font-semibold tracking-tight">Tasks</h2>
                 @if ($tasks->isEmpty())
-                    <x-workspace.empty title="No tasks in this project yet" class="mt-6">
+                    <x-workspace.empty icon="tasks" title="No tasks in this project yet" class="mt-6">
                         <a href="{{ route('admin.tasks.create', ['project' => $project->id]) }}" class="text-brass underline-offset-4 hover:underline">Assign the first task</a>
                     </x-workspace.empty>
                 @else
@@ -85,7 +85,7 @@
             </x-workspace.panel>
         </div>
 
-        <aside class="grid content-start gap-8 lg:col-span-4" aria-label="Project details">
+        <aside class="grid grid-cols-1 content-start gap-8 xl:col-span-4" aria-label="Project details">
             <x-workspace.panel title="Details">
                 <dl class="grid gap-4 text-sm">
                     @foreach ($details as $label => $value)
@@ -127,8 +127,8 @@
             @endif
 
             @can('delete', $project)
-                <section class="border border-red-400/30 bg-red-500/5 p-6" aria-labelledby="delete-title">
-                    <h2 id="delete-title" class="text-[0.7rem] font-medium tracking-[0.22em] text-red-200 uppercase">Delete project</h2>
+                <section class="rounded-xl border border-red-400/30 bg-red-500/5 p-6" aria-labelledby="delete-title">
+                    <h2 id="delete-title" class="text-base font-semibold text-red-200">Delete project</h2>
                     <p class="mt-3 text-sm leading-relaxed text-paper/65">The project leaves every list. Its tasks stay on record.</p>
 
                     <form method="POST" action="{{ route('admin.projects.destroy', $project) }}" class="mt-5 grid gap-4" data-submit-state>

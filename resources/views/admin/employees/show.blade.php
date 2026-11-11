@@ -23,11 +23,7 @@
 
     <x-workspace.page-header class="mt-6" :eyebrow="$profile?->designation ?? 'Employee'" :title="$employee->name">
         <x-slot:actions>
-            @if ($employee->is_active)
-                <span class="inline-flex items-center gap-2 border border-emerald-300/30 bg-emerald-300/10 px-2.5 py-1 text-[0.68rem] font-medium tracking-[0.14em] text-emerald-200 uppercase">Active</span>
-            @else
-                <span class="inline-flex items-center gap-2 border border-red-300/30 bg-red-400/10 px-2.5 py-1 text-[0.68rem] font-medium tracking-[0.14em] text-red-200 uppercase">Deactivated</span>
-            @endif
+            <x-admin.account-status :active="$employee->is_active" />
             <x-workspace.action :href="route('admin.tasks.create', ['employee' => $employee->id])" icon="plus">Assign task</x-workspace.action>
             @can('updateEmployee', $employee)
                 <x-workspace.action :href="route('admin.employees.edit', $employee)" icon="edit" variant="outline">Edit</x-workspace.action>
@@ -46,18 +42,18 @@
         </ul>
     </section>
 
-    <div class="mt-8 grid gap-8 lg:grid-cols-12">
-        <div class="grid content-start gap-8 lg:col-span-8">
+    <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
+        <div class="grid grid-cols-1 content-start gap-8 xl:col-span-8">
             <section aria-labelledby="tasks-title">
                 <div class="flex flex-wrap items-end justify-between gap-4">
-                    <h2 id="tasks-title" class="font-display text-2xl font-medium tracking-tight">Tasks</h2>
+                    <h2 id="tasks-title" class="font-display text-xl font-semibold tracking-tight">Tasks</h2>
                     <a href="{{ route('admin.tasks.index', ['employee' => $employee->id]) }}" class="link-arrow text-paper/75 transition-colors hover:text-paper">
                         <span>All of {{ $employee->name }}’s tasks</span>
                         <x-icon name="arrow-right" class="size-4 text-brass" />
                     </a>
                 </div>
                 @if ($tasks->isEmpty())
-                    <x-workspace.empty title="No tasks assigned yet" class="mt-6" />
+                    <x-workspace.empty icon="tasks" title="No tasks assigned yet" class="mt-6" />
                 @else
                     <x-workspace.task-table :tasks="$tasks" route="admin.tasks.show" :show-assignee="false" :caption="$employee->name.'’s tasks'" class="mt-6" />
                 @endif
@@ -68,7 +64,7 @@
             </x-workspace.panel>
         </div>
 
-        <aside class="grid content-start gap-8 lg:col-span-4" aria-label="Employee details">
+        <aside class="grid grid-cols-1 content-start gap-8 xl:col-span-4" aria-label="Employee details">
             <x-workspace.panel title="Profile">
                 <dl class="grid gap-4 text-sm">
                     @foreach ($details as $label => $value)
@@ -86,7 +82,7 @@
                 @else
                     <ul class="grid gap-3 text-sm">
                         @foreach ($employee->projects as $project)
-                            <li class="flex items-center justify-between gap-3">
+                            <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                                 @can('view', $project)
                                     <a href="{{ route('admin.projects.show', $project) }}" class="font-medium text-paper transition-colors hover:text-brass">{{ $project->name }}</a>
                                 @else
@@ -116,8 +112,8 @@
             @endcan
 
             @can('deleteEmployee', $employee)
-                <section class="border border-red-400/30 bg-red-500/5 p-6" aria-labelledby="delete-title">
-                    <h2 id="delete-title" class="text-[0.7rem] font-medium tracking-[0.22em] text-red-200 uppercase">Delete employee</h2>
+                <section class="rounded-xl border border-red-400/30 bg-red-500/5 p-6" aria-labelledby="delete-title">
+                    <h2 id="delete-title" class="text-base font-semibold text-red-200">Delete employee</h2>
                     <p class="mt-3 text-sm leading-relaxed text-paper/65">The account is removed and can no longer sign in. Tasks and history stay on record.</p>
 
                     <form method="POST" action="{{ route('admin.employees.destroy', $employee) }}" class="mt-5 grid gap-4" data-submit-state>

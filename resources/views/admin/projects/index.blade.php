@@ -23,7 +23,7 @@
         <li><x-workspace.stat label="Completed" :value="$summary['completed']" icon="quality" :href="route('admin.projects.index', ['status' => 'completed'])" /></li>
     </ul>
 
-    <form method="GET" action="{{ route('admin.projects.index') }}" @class(['mt-8 grid items-end gap-4 border border-paper/10 bg-charcoal p-5 sm:p-6 md:grid-cols-2', 'xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]' => $isSuperAdmin, 'xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto]' => ! $isSuperAdmin]) role="search" aria-label="Search and filter projects">
+    <form method="GET" action="{{ route('admin.projects.index') }}" @class(['mt-8 grid items-end gap-4 rounded-xl border border-paper/10 bg-charcoal p-5 shadow-card sm:p-6 md:grid-cols-2', 'xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]' => $isSuperAdmin, 'xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto]' => ! $isSuperAdmin]) role="search" aria-label="Search and filter projects">
         <x-form.input tone="dark" name="search" type="search" label="Search" :value="$search" placeholder="Project, client or location" maxlength="100" />
         <x-form.select tone="dark" name="status" label="Status" :options="$statuses" :selected="$status?->value" placeholder="All statuses" />
         @if ($isSuperAdmin)
@@ -38,19 +38,20 @@
     </form>
 
     @if ($projects->isEmpty())
-        <x-workspace.empty :title="$isFiltered ? 'No projects match these filters' : 'No projects yet'" class="mt-8">
+        <x-workspace.empty :icon="$isFiltered ? 'search' : 'folder'" :title="$isFiltered ? 'No projects match these filters' : 'No projects yet'" class="mt-8">
             {{ $isFiltered ? 'Try a different search term, or clear the filters.' : 'Projects you create will be listed here.' }}
         </x-workspace.empty>
     @else
         <ul class="mt-8 grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
             @foreach ($projects as $project)
-                <li class="flex flex-col border border-paper/10 bg-charcoal p-6 transition-colors hover:border-brass/50">
+                {{-- The title link stretches over the whole card, so anywhere on it opens the project. --}}
+                <li class="group relative flex flex-col rounded-xl border border-paper/10 bg-charcoal p-6 shadow-card transition duration-300 ease-architect hover:-translate-y-0.5 hover:border-brass/50 hover:shadow-card-raised">
                     <div class="flex items-start justify-between gap-4">
-                        <p class="font-display text-sm text-paper/50 tabular-nums">{{ $project->reference() }}</p>
+                        <p class="font-display text-sm text-paper/55 tabular-nums">{{ $project->reference() }}</p>
                         <x-admin.status-badge :status="$project->status" />
                     </div>
                     <h2 class="mt-4 font-display text-xl leading-snug font-medium">
-                        <a href="{{ route('admin.projects.show', $project) }}" class="transition-colors hover:text-brass">{{ $project->name }}</a>
+                        <a href="{{ route('admin.projects.show', $project) }}" class="transition-colors group-hover:text-brass after:absolute after:inset-0 after:rounded-xl">{{ $project->name }}</a>
                     </h2>
                     <p class="mt-2 text-sm text-paper/60">{{ $project->client ?? 'No client recorded' }} · {{ $project->location }}</p>
 

@@ -13,10 +13,11 @@
     $display = fn (int|float $value): string => $format ? $format($value) : number_format($value);
 @endphp
 
-{{-- Label and value on one line with the bar beneath, so the bar keeps its length in narrow panels. --}}
-<ul {{ $attributes->class('grid gap-4') }} @if ($caption) aria-label="{{ $caption }}" @endif>
+{{-- Label and value on one line with the bar beneath, so the bar keeps its length in narrow panels.
+     grid-cols-1 caps the column at the panel width so long labels truncate instead of overflowing. --}}
+<ul {{ $attributes->class('grid grid-cols-1 gap-4') }} @if ($caption) aria-label="{{ $caption }}" @endif>
     @foreach ($items as $label => $value)
-        <li class="grid gap-2 text-sm">
+        <li class="grid grid-cols-1 gap-2 text-sm">
             <div class="flex items-baseline justify-between gap-4">
                 <span class="min-w-0 truncate text-paper/75">{{ $label }}</span>
                 <span class="shrink-0 font-medium tabular-nums">{{ $display($value) }}</span>

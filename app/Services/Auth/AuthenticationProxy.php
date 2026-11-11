@@ -18,7 +18,8 @@ use Symfony\Component\HttpFoundation\Response;
  * Each email address gets MAX_FAILED_ATTEMPTS attempts in a window of
  * DECAY_SECONDS that starts with its first failed attempt. Once they are used
  * up, further attempts are refused before any password is checked, until the
- * window ends. A successful login clears the count.
+ * window ends. A successful login clears the count, and so does
+ * clearFailedAttempts() once the owner has proved control of the address.
  *
  * The count is kept server-side by Laravel's rate limiter (in the cache),
  * under a hash of the submitted email address. It is kept whether or not an
@@ -56,15 +57,32 @@ class AuthenticationProxy implements AuthenticationService
     }
 
     /**
+     * End the lockout of one email address at once by forgetting the failed
+     * attempts counted against it. Every other address keeps its count.
+     *
+     * Only called once the owner has entered the code emailed to the address
+     * or has just reset its password (see PasswordResetController). Anyone
+     * who can do that could reset the password anyway, so this gives an
+     * attacker nothing.
+     */
+    public function clearFailedAttempts(string $email): void
+    {
+        $this->limiter->clear($this->throttleKeyFor($email));
+    }
+
+    private function throttleKey(Request $request): string
+    {
+        return $this->throttleKeyFor($request->string(Fortify::username())->toString());
+    }
+
+    /**
      * One count per email address rather than per IP address, so switching
      * networks gains an attacker no extra guesses, and one person's successful
      * login never clears another person's count.
      */
-    private function throttleKey(Request $request): string
+    private function throttleKeyFor(string $email): string
     {
-        $email = Str::transliterate(Str::lower($request->string(Fortify::username())->toString()));
-
-        return 'login-attempts:'.hash('sha256', $email);
+        return 'login-attempts:'.hash('sha256', Str::transliterate(Str::lower($email)));
     }
 
     /**

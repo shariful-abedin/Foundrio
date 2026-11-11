@@ -38,6 +38,7 @@ class DashboardController extends Controller
             'upcomingTasks' => Task::query()->visibleTo($user)->open()->with(['assignees', 'project'])->byUrgency()->limit(6)->get(),
             'inquirySummary' => $this->inquirySummary(),
             'recentInquiries' => Inquiry::query()->quoteRequests()->latest()->latest('id')->limit(6)->get(),
+            'unreadNotificationCount' => $user->unreadNotifications()->count(),
         ];
 
         if ($user->isSuperAdmin()) {

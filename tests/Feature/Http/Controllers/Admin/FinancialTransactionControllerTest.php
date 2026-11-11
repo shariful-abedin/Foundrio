@@ -64,7 +64,8 @@ it('validates financial records', function (array $input, array $errors) {
     'zero amount' => [['amount' => '0'], ['amount' => 'The amount must be greater than zero.']],
     'negative amount' => [['amount' => '-50'], ['amount']],
     'three decimals' => [['amount' => '10.555'], ['amount' => 'Enter the amount with at most two decimal places.']],
-    'future date' => [['transaction_date' => now()->addDay()->toDateString()], ['transaction_date' => 'The date cannot be in the future.']],
+    // Resolved when the test runs, so "tomorrow" uses the app's time zone.
+    'future date' => [fn (): array => ['transaction_date' => now()->addDay()->toDateString()], ['transaction_date' => 'The date cannot be in the future.']],
     'missing description' => [['description' => ''], ['description']],
 ]);
 

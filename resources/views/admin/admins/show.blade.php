@@ -8,11 +8,7 @@
 
     <x-workspace.page-header class="mt-6" eyebrow="Administrator" :title="$administrator->name" :description="$administrator->email">
         <x-slot:actions>
-            @if ($administrator->is_active)
-                <span class="inline-flex items-center gap-2 border border-emerald-300/30 bg-emerald-300/10 px-2.5 py-1 text-[0.68rem] font-medium tracking-[0.14em] text-emerald-200 uppercase">Active</span>
-            @else
-                <span class="inline-flex items-center gap-2 border border-red-300/30 bg-red-400/10 px-2.5 py-1 text-[0.68rem] font-medium tracking-[0.14em] text-red-200 uppercase">Deactivated</span>
-            @endif
+            <x-admin.account-status :active="$administrator->is_active" />
             <x-workspace.action :href="route('admin.admins.edit', $administrator)" icon="edit" variant="outline">Edit</x-workspace.action>
         </x-slot:actions>
     </x-workspace.page-header>
@@ -27,8 +23,8 @@
         </ul>
     </section>
 
-    <div class="mt-8 grid gap-8 lg:grid-cols-12">
-        <div class="grid content-start gap-8 lg:col-span-7">
+    <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
+        <div class="grid grid-cols-1 content-start gap-8 xl:col-span-7">
             <x-workspace.panel title="Employees managed">
                 @if ($employees->isEmpty())
                     <p class="text-sm text-paper/55">No employees assigned to this administrator.</p>
@@ -69,7 +65,7 @@
             </x-workspace.panel>
         </div>
 
-        <div class="grid content-start gap-8 lg:col-span-5">
+        <div class="grid grid-cols-1 content-start gap-8 xl:col-span-5">
             <x-workspace.panel title="Activity">
                 <x-workspace.activity-list :entries="$recentActivity" :show-user="false" />
                 <div class="mt-6 text-paper">{{ $recentActivity->links() }}</div>

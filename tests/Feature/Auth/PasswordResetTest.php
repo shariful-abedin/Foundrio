@@ -222,6 +222,111 @@ it('lets staff reset their password and sends them to the staff sign-in form', f
     'employee' => [fn () => User::factory()->employee()->create()],
 ]);
 
+it('ends a sign-in lockout once the emailed code is entered, so the user can sign in at once', function () {
+    Mail::fake();
+    $this->freezeTime();
+    $user = User::factory()->create();
+    failSignIn($user->email, 5);
+    $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
+        ->assertSessionHasErrors(['email' => 'Too many failed login attempts. Please try again in 15 minutes.']);
+
+    verifyPasswordResetCode($user->email)->assertRedirect(route('password.reset'));
+    $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password']);
+
+    $response->assertRedirect(route('account.dashboard'));
+    $this->assertAuthenticatedAs($user);
+});
+
+it('lets a locked-out user sign in with the new password straight after resetting it', function () {
+    Mail::fake();
+    $this->freezeTime();
+    $user = User::factory()->create();
+    failSignIn($user->email, 5);
+    verifyPasswordResetCode($user->email);
+    $this->post(route('password.update'), newPasswordPayload())->assertRedirect(route('login'));
+
+    $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'N3w-Secure-Passw0rd!']);
+
+    $response->assertRedirect(route('account.dashboard'));
+    $this->assertAuthenticatedAs($user);
+});
+
+it('lets locked-out staff sign in on the staff form straight after resetting their password', function (Closure $createStaff) {
+    Mail::fake();
+    $this->freezeTime();
+    $staff = $createStaff();
+    failSignIn($staff->email, 5, 'admin.login.store');
+    verifyPasswordResetCode($staff->email);
+    $this->post(route('password.update'), newPasswordPayload())->assertRedirect(route('admin.login'));
+
+    $response = $this->post(route('admin.login.store'), ['email' => $staff->email, 'password' => 'N3w-Secure-Passw0rd!']);
+
+    $response->assertRedirect(route($staff->role->homeRoute()));
+    $this->assertAuthenticatedAs($staff);
+})->with([
+    'super administrator' => [fn () => User::factory()->superAdmin()->create()],
+    'administrator' => [fn () => User::factory()->admin()->create()],
+    'employee' => [fn () => User::factory()->employee()->create()],
+]);
+
+it('clears a lockout that built up while the new password was being chosen', function () {
+    Mail::fake();
+    $this->freezeTime();
+    $user = User::factory()->create();
+    verifyPasswordResetCode($user->email);
+    failSignIn($user->email, 5);
+
+    $this->post(route('password.update'), newPasswordPayload());
+    $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'N3w-Secure-Passw0rd!']);
+
+    $response->assertRedirect(route('account.dashboard'));
+    $this->assertAuthenticatedAs($user);
+});
+
+it('keeps the sign-in lockout when a wrong code is entered', function () {
+    Mail::fake();
+    $this->freezeTime();
+    $user = User::factory()->create();
+    failSignIn($user->email, 5);
+    $this->post(route('password.email'), ['email' => $user->email]);
+    $this->post(route('password.verify.store'), ['code' => differentCode(sentVerificationCode($user->email))]);
+
+    $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password']);
+
+    $response->assertSessionHasErrors(['email' => 'Too many failed login attempts. Please try again in 15 minutes.']);
+    $this->assertGuest();
+});
+
+it('keeps the sign-in lockout when the new password is rejected', function () {
+    Mail::fake();
+    $this->freezeTime();
+    $user = User::factory()->create();
+    verifyPasswordResetCode($user->email);
+    failSignIn($user->email, 5);
+    $this->post(route('password.update'), ['password' => 'short', 'password_confirmation' => 'short']);
+
+    $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password']);
+
+    $response->assertSessionHasErrors(['email' => 'Too many failed login attempts. Please try again in 15 minutes.']);
+    $this->assertGuest();
+});
+
+it('does not end the sign-in lockout of anyone else when a password is reset', function () {
+    Mail::fake();
+    $this->freezeTime();
+    $user = User::factory()->create();
+    $otherUser = User::factory()->create();
+    failSignIn($user->email, 5);
+    failSignIn($otherUser->email, 5);
+    verifyPasswordResetCode($user->email);
+    $this->post(route('password.update'), newPasswordPayload());
+
+    $response = $this->post(route('login.store'), ['email' => $otherUser->email, 'password' => 'password']);
+
+    $response->assertSessionHasErrors(['email' => 'Too many failed login attempts. Please try again in 15 minutes.']);
+    $this->assertGuest();
+});
+
 it('requires the new password and its confirmation to match', function () {
     Mail::fake();
     $user = User::factory()->create();

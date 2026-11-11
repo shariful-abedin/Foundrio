@@ -7,7 +7,7 @@
 @section('content')
     <x-workspace.page-header eyebrow="Employee workspace" title="My tasks" description="Everything assigned to you, including finished work. Open tasks come first, nearest deadline first." />
 
-    <form method="GET" action="{{ route('employee.tasks.index') }}" class="mt-10 grid items-end gap-4 border border-paper/10 bg-charcoal p-5 sm:p-6 md:grid-cols-2 xl:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]" role="search" aria-label="Search and filter my tasks">
+    <form method="GET" action="{{ route('employee.tasks.index') }}" class="mt-10 grid items-end gap-4 rounded-xl border border-paper/10 bg-charcoal p-5 shadow-card sm:p-6 md:grid-cols-2 xl:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]" role="search" aria-label="Search and filter my tasks">
         <x-form.input tone="dark" name="search" type="search" label="Search" :value="$search" placeholder="Task title" maxlength="100" />
         <x-form.select tone="dark" name="status" label="Status" :options="$statuses" :selected="$status?->value" placeholder="All statuses" />
         <x-form.select tone="dark" name="priority" label="Priority" :options="$priorities" :selected="$priority?->value" placeholder="All priorities" />
@@ -25,12 +25,12 @@
     </form>
 
     @if ($tasks->isEmpty())
-        <x-workspace.empty :title="$isFiltered ? 'No tasks match these filters' : 'No tasks assigned to you yet'" class="mt-8">
+        <x-workspace.empty :icon="$isFiltered ? 'search' : 'tasks'" :title="$isFiltered ? 'No tasks match these filters' : 'No tasks assigned to you yet'" class="mt-8">
             {{ $isFiltered ? 'Try a different search term, or clear the filters.' : 'When an administrator assigns you a task, it appears here straight away.' }}
         </x-workspace.empty>
     @else
         <p class="mt-8 text-sm text-paper/60" role="status">{{ trans_choice('{1} :count task|[2,*] :count tasks', $tasks->total()) }}</p>
-        <x-workspace.task-table :tasks="$tasks" route="employee.tasks.show" :show-assignee="false" caption="My tasks" class="mt-4" />
+        <x-workspace.task-table :tasks="$tasks" route="employee.tasks.show" :show-assignee="false" show-description :assigner-names="$assignerNames" caption="My tasks" class="mt-4" />
         <div class="mt-8 text-paper">{{ $tasks->links() }}</div>
     @endif
 @endsection

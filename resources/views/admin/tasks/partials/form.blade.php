@@ -21,9 +21,9 @@
         @if ($employees->isEmpty())
             <p class="mt-3 text-sm text-paper/55">There are no active employees to assign yet.</p>
         @else
-            <div class="mt-4 grid max-h-80 gap-2 overflow-y-auto border border-paper/10 p-3 sm:grid-cols-2">
+            <div class="mt-4 grid max-h-80 gap-2 overflow-y-auto rounded-md border border-paper/10 p-3 sm:grid-cols-2">
                 @foreach ($employees as $employee)
-                    <label class="flex cursor-pointer items-start gap-3 p-2 text-sm transition-colors hover:bg-paper/5">
+                    <label class="flex cursor-pointer items-start gap-3 rounded p-2 text-sm transition-colors hover:bg-paper/5">
                         <input type="checkbox" name="assignee_ids[]" value="{{ $employee->id }}" class="mt-0.5 size-4 shrink-0 cursor-pointer accent-brass" @checked(in_array($employee->id, $selectedAssignees, true))>
                         <span>
                             <span class="block font-medium">{{ $employee->name }}</span>

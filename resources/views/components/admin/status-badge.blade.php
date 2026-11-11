@@ -14,7 +14,7 @@
     ];
 @endphp
 
-<span {{ $attributes->class(['inline-flex items-center gap-2 border px-2.5 py-1 text-[0.68rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase', $tones[$status->tone()]]) }}>
+<span {{ $attributes->class(['inline-flex items-center gap-2 border px-2.5 py-1 text-[0.68rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase admin:rounded-full admin:px-2.5 admin:text-xs admin:tracking-normal admin:normal-case', $tones[$status->tone()]]) }}>
     <span class="size-1.5 shrink-0 rounded-full bg-current" aria-hidden="true"></span>
     {{ $status->label() }}
 </span>

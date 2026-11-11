@@ -50,3 +50,13 @@ it('opens the company-wide activity log to super administrators with filters', f
     $this->actingAs($superAdmin)->get(route('admin.activity.index', ['group' => 'task']))
         ->assertSeeText('Created task for the lobby')->assertDontSeeText('Signed in');
 });
+
+it('names each activity log event in plain words', function () {
+    $administrator = User::factory()->admin()->create();
+    app(ActivityLogger::class)->log(AuditEvent::LoginFailed, 'Failed sign-in attempt', $administrator, actor: $administrator);
+
+    $this->actingAs(User::factory()->superAdmin()->create())->get(route('admin.activity.index'))
+        ->assertOk()
+        ->assertSeeText('Auth — login failed')
+        ->assertDontSeeText(AuditEvent::LoginFailed->value);
+});

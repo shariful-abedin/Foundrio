@@ -9,12 +9,12 @@
         <ul class="flex flex-wrap items-center gap-1">
             <li>
                 @if ($paginator->onFirstPage())
-                    <span class="inline-flex size-10 items-center justify-center border border-current/10 opacity-35" aria-disabled="true">
+                    <span class="inline-flex size-10 items-center justify-center border border-current/10 opacity-35 admin:rounded-lg admin:bg-charcoal" aria-disabled="true">
                         <x-icon name="arrow-left" class="size-4" />
                         <span class="sr-only">{{ __('Previous page') }}</span>
                     </span>
                 @else
-                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="inline-flex size-10 items-center justify-center border border-current/20 transition-colors hover:border-brass hover:text-brass">
+                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="inline-flex size-10 items-center justify-center border border-current/20 transition-colors hover:border-brass hover:text-brass admin:rounded-lg admin:bg-charcoal">
                         <x-icon name="arrow-left" class="size-4" />
                         <span class="sr-only">{{ __('Previous page') }}</span>
                     </a>
@@ -30,9 +30,9 @@
                     @foreach ($element as $page => $url)
                         <li>
                             @if ($page == $paginator->currentPage())
-                                <span aria-current="page" class="inline-flex size-10 items-center justify-center border border-brass text-sm text-brass tabular-nums">{{ $page }}</span>
+                                <span aria-current="page" class="inline-flex size-10 items-center justify-center border border-brass text-sm text-brass tabular-nums admin:rounded-lg admin:bg-charcoal">{{ $page }}</span>
                             @else
-                                <a href="{{ $url }}" class="inline-flex size-10 items-center justify-center border border-current/20 text-sm tabular-nums transition-colors hover:border-brass hover:text-brass" aria-label="{{ __('Go to page :page', ['page' => $page]) }}">{{ $page }}</a>
+                                <a href="{{ $url }}" class="inline-flex size-10 items-center justify-center border border-current/20 text-sm tabular-nums transition-colors hover:border-brass hover:text-brass admin:rounded-lg admin:bg-charcoal" aria-label="{{ __('Go to page :page', ['page' => $page]) }}">{{ $page }}</a>
                             @endif
                         </li>
                     @endforeach
@@ -41,12 +41,12 @@
 
             <li>
                 @if ($paginator->hasMorePages())
-                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="inline-flex size-10 items-center justify-center border border-current/20 transition-colors hover:border-brass hover:text-brass">
+                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="inline-flex size-10 items-center justify-center border border-current/20 transition-colors hover:border-brass hover:text-brass admin:rounded-lg admin:bg-charcoal">
                         <x-icon name="arrow-right" class="size-4" />
                         <span class="sr-only">{{ __('Next page') }}</span>
                     </a>
                 @else
-                    <span class="inline-flex size-10 items-center justify-center border border-current/10 opacity-35" aria-disabled="true">
+                    <span class="inline-flex size-10 items-center justify-center border border-current/10 opacity-35 admin:rounded-lg admin:bg-charcoal" aria-disabled="true">
                         <x-icon name="arrow-right" class="size-4" />
                         <span class="sr-only">{{ __('Next page') }}</span>
                     </span>

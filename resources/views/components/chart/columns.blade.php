@@ -13,7 +13,7 @@
     {{-- Wide enough to keep the axis text legible; scrolls sideways on small screens. --}}
     <div class="overflow-x-auto">
         <svg viewBox="0 0 {{ $width }} {{ $height }}" class="h-auto w-full min-w-[34rem]" role="img" aria-label="{{ $caption }}">
-            <g class="text-paper/45" font-size="11" fill="currentColor">
+            <g class="text-paper/55" font-size="11" fill="currentColor">
                 @foreach ($ticks as $tick)
                     <line x1="{{ $plotLeft }}" x2="{{ $plotRight }}" y1="{{ $tick['y'] }}" y2="{{ $tick['y'] }}" stroke="currentColor" stroke-opacity="{{ $loop->first ? '0.5' : '0.18' }}" stroke-width="1" />
                     <text x="{{ $plotLeft - 8 }}" y="{{ $tick['y'] + 4 }}" text-anchor="end">{{ $tick['label'] }}</text>
@@ -26,7 +26,7 @@
                     @foreach ($group['bars'] as $bar)
                         <path class="chart-mark {{ $bar['class'] }}" d="{{ $bar['path'] }}" />
                     @endforeach
-                    <text x="{{ $group['x'] + $group['width'] / 2 }}" y="{{ $height - 8 }}" text-anchor="middle" font-size="11" class="fill-paper/55">{{ $group['label'] }}</text>
+                    <text x="{{ $group['x'] + $group['width'] / 2 }}" y="{{ $height - 8 }}" text-anchor="middle" font-size="11" class="fill-paper/65">{{ $group['label'] }}</text>
                 </g>
             @endforeach
         </svg>

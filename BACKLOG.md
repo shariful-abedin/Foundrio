@@ -1,6 +1,6 @@
 # Foundrio — Product Backlog
 
-Last updated: 4 November 2026 (Sprint 3, Part 2)
+Last updated: 4 November 2026 (Sprint 3, Part 3)
 
 ## Status key
 
@@ -19,7 +19,7 @@ Every Sprint 2 and Sprint 3 requirement below is a **proposed** requirement. The
 
 Sprint 3 covers online project inquiries, the admin inquiry management panel, the Projects pages, the Team page, the Start a Project inquiry form and the continuation of the employee dashboard. It is delivered in three parts: **Part 1** is tasks 1–4, **Part 2** is tasks 5–8, and **Part 3** is tasks 9–11.
 
-Some later tasks were already built in earlier work. A task is marked Done only when it belongs to a delivered part and the automated test suite confirms it. Part 3 tasks stay open until Part 3 reviews them, even where some of the work already exists.
+Some later tasks were already built in earlier work. A task is marked Done only when it belongs to a delivered part and the automated test suite confirms it.
 
 ### Task board
 
@@ -33,9 +33,9 @@ Some later tasks were already built in earlier work. A task is marked Done only 
 | 6 | Start a Project buttons across the website | 2 | 4 | Done | Pending Client Confirmation |
 | 7 | Admin login | 2 | — | Done: staff sign-in kept by the project team's decision (Q12) | Pending Client Confirmation |
 | 8 | Admin dashboard | 2 | 5, 7 | Done | Pending Client Confirmation |
-| 9 | Inquiry management panel | 3 | 5, 7 | In Progress: built in earlier work and its tests pass; review is scheduled for Part 3 | Pending Client Confirmation |
-| 10 | Automated tests for Sprint 3 | 3 | 2–9, 11 | Pending | Pending Client Confirmation |
-| 11 | Employee dashboard continuation | 3 | Sprint 2 tasks 4 and 6, Q10 | Pending: scope not yet defined (Q10) | Pending Client Confirmation |
+| 9 | Inquiry management panel | 3 | 5, 7 | Done | Pending Client Confirmation |
+| 10 | Automated tests for Sprint 3 | 3 | 2–9, 11 | Done: 648 tests pass | Pending Client Confirmation |
+| 11 | Employee dashboard continuation (My Tasks list) | 3 | Sprint 2 tasks 4 and 6 | Done | Pending Client Confirmation |
 
 ### S3-1 · Confirm Sprint 3 scope and update the backlog
 
@@ -126,30 +126,51 @@ All content comes from the company data file (`resources/data/foundrio.json`, co
 
 ### S3-9 · Inquiry management panel
 
-Already in place from earlier work, and its tests pass:
-
-- `/admin/inquiries` lists the inquiries newest first, 15 per page.
-- The list can be searched by client name, project title or email, and filtered by status and project type.
-- An inquiry opens in full and is marked as read the first time it is opened.
-- The status can be changed to New, Reviewed, In progress or Completed. Each change records who made it and is written to the audit log.
-- Deleting an inquiry requires an explicit confirmation and is written to the audit log.
-- Employees and other users cannot open any inquiry page.
-
-Still to do:
-
-- [ ] Part 3 reviews the panel against the criteria the client confirms.
+- [x] `/admin/inquiries` lists the inquiries from the database, newest first, with ID, client name and email, phone, company, project title and type, budget, submission date and status.
+- [x] The search runs in the database and matches client name, email, project title or inquiry ID (`42`, `#42` or `#0042`).
+- [x] Filters by status and by project type use the existing values. The search and both filters can be combined.
+- [x] The list is paged 15 at a time, and the page links keep the search and filters.
+- [x] An inquiry's details page shows all 11 form fields, the submission date and time, and the current status. It is marked as read the first time it is opened.
+- [x] The status can be changed to New, Reviewed, In progress or Completed. The server rejects any other value, records who made the change and writes it to the audit log. The dashboard totals change straight away.
+- [x] Deleting an inquiry requires an explicit confirmation and shows a success message. Without the confirmation, the inquiry is kept. An inquiry that no longer exists answers "not found". Deleted inquiries are kept on record (soft delete) and every deletion is audited.
+- [x] Only super administrators and administrators can open the pages or perform the actions. Employees and other users get 403 Forbidden, whatever ID they put in the address. Every change needs a CSRF token.
 
 ### S3-10 · Automated tests for Sprint 3
 
-- [ ] Every confirmed Sprint 3 acceptance criterion is covered by an automated test, and the whole suite passes. *Scheduled for Part 2.*
+- [x] **Inquiry form:** a valid submission is stored with all 11 fields; missing and invalid fields are rejected with a message beside each; JSON clients get 422; CSRF protection is active; the rate limit applies (`ProjectInquiryControllerTest`).
+- [x] **Admin sign-in:**
+  - valid staff credentials sign in, and wrong ones are rejected;
+  - normal users are refused on the staff page;
+  - an employee who signs in there cannot open the admin panel;
+  - guests are sent to the sign-in page;
+  - five wrong passwords lock the email address;
+  - signing out ends the session.
 
-Existing tests already cover the Projects pages (17 tests), the Team page (6), the Start a Project form (20) and the inquiry panel (19), and they pass.
+  These are covered by `AdminAuthenticationTest`, `AuthenticationProxyTest` and `WorkspaceAccessTest`.
+- [x] **Admin panel:**
+  - the dashboard and its totals, including after a status change;
+  - the inquiry list, search (including by ID), the status and project type filters, combined filters and pagination;
+  - the details page, status changes, and deletion, including a missing record;
+  - non-admins are refused.
 
-### S3-11 · Employee dashboard continuation
+  These are covered by `Admin/DashboardControllerTest`, `Admin/ProjectInquiryControllerTest` and `Admin/ProjectInquiryStatusControllerTest`.
+- [x] **Employee My Tasks:** an employee sees only their own tasks, with description, priority, deadline, status and assignment details; the list shows an empty state, filters by status and pages through results; another employee's task answers "not found" (`Employee/TaskControllerTest`).
+- [x] The whole suite was run on 4 November 2026: 648 tests passed and none failed. There are no duplicate routes, the routes can be cached, and no migrations are pending.
 
-- [ ] The client defines what the continuation adds (Q10).
+**Issues found and fixed during Sprint 3:**
 
-The employee dashboard built in Sprint 2 keeps working: employees see only their own tasks, with statuses and deadlines.
+- The inquiry search could not find an inquiry by ID. It now can (Part 3).
+- The My Tasks list did not show task descriptions or when and by whom each task was assigned. It now does (Part 3).
+- The navigation bar hid its "Start a Project" button on screens 1024 to 1279 pixels wide. The button now shows at those widths (Part 2).
+- A database failure while saving an inquiry showed an error page and lost what the visitor had typed. It now shows a general message and keeps the form filled in (Part 2).
+
+### S3-11 · Employee dashboard continuation (My Tasks list)
+
+- [x] Employees sign in as before. The employee dashboard and its layout are unchanged.
+- [x] `/employee/tasks` lists the tasks assigned to the signed-in employee. For each it shows the title, description, project, priority, deadline (flagged when overdue) and status, plus when and by whom the employee was assigned.
+- [x] The list is built only from the signed-in account on the server. An employee ID in the address is ignored, and another employee's task answers "not found". Administrators keep their existing access to tasks.
+- [x] The list shows an empty state, can be searched and filtered by status, priority, project and overdue work, and is paged 15 at a time.
+- [x] The list reuses the existing task assignments; no tables were added.
 
 ### Questions for the client — Sprint 3
 
@@ -159,7 +180,7 @@ The employee dashboard built in Sprint 2 keeps working: employees see only their
 | Q7 | Which upcoming projects should be shown, and where is each one? | The upcoming projects file is empty, so the website shows "No upcoming projects announced yet". |
 | Q8 | Can you supply descriptions for the completed projects, and the location of Enamul Residence? | foundrio-bd.com publishes no project descriptions, so none of the 29 projects has one. Enamul Residence has no published location. |
 | Q9 | Should any team member's personal email or phone number be published? | None are published. Visitors are directed to the office instead. |
-| Q10 | What should the employee dashboard continuation add? | The Sprint 2 employee dashboard is in place. No further features have been specified. |
+| Q10 | Is the My Tasks list what the employee dashboard continuation should add? | The Sprint 3 Part 3 brief defined it as the My Tasks list, which is now built (S3-11). |
 | Q11 | Are the inquiry statuses (New, Reviewed, In progress, Completed) and the admin inquiry features above what you need? | They are built as listed under S3-8 and S3-9. |
 | Q12 | Should `/admin/login` sign in administrators only? | The Sprint 3 brief describes an administrators-only sign-in page. The project team decided to keep `/admin/login` as the sign-in page for all staff: employees who sign in there go to their own dashboard and cannot open any admin page. Normal users are refused. |
 
@@ -284,7 +305,7 @@ The employee dashboard built in Sprint 2 keeps working: employees see only their
 
 ## How this backlog was verified
 
-The status of every requirement above was checked against the automated test suite on 4 November 2026. All 638 tests pass. To run them:
+The status of every requirement above was checked against the automated test suite on 4 November 2026. All 648 tests pass. To run them:
 
 ```
 php artisan test --compact
@@ -308,3 +329,4 @@ The main test files for Sprint 3 are:
 - Admin login: `tests/Feature/Auth/AdminAuthenticationTest.php` and `tests/Feature/Services/Auth/AuthenticationProxyTest.php`
 - Admin dashboard: `tests/Feature/Http/Controllers/Admin/DashboardControllerTest.php`
 - Inquiry management panel: `tests/Feature/Http/Controllers/Admin/ProjectInquiryControllerTest.php` and `tests/Feature/Http/Controllers/Admin/ProjectInquiryStatusControllerTest.php`
+- Employee My Tasks: `tests/Feature/Http/Controllers/Employee/TaskControllerTest.php`

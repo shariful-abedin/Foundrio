@@ -9,8 +9,8 @@
 @php
     $variants = [
         'dark' => 'bg-ink text-paper hover:bg-graphite disabled:bg-graphite',
-        'primary' => 'bg-brass text-ink hover:bg-paper disabled:bg-brass/70',
-        'danger' => 'bg-red-700 text-paper hover:bg-red-600 disabled:bg-red-700/70',
+        'primary' => 'bg-brass text-ink hover:bg-paper disabled:bg-brass/70 admin:hover:bg-brass-deep',
+        'danger' => 'bg-red-700 text-paper hover:bg-red-600 disabled:bg-red-700/70 admin:text-white',
     ];
 @endphp
 
@@ -19,7 +19,7 @@
     data-submit-button
     @if ($busyLabel) data-busy-label="{{ $busyLabel }}" @endif
     {{ $attributes->class([
-        'group inline-flex min-h-13 w-full items-center justify-center gap-4 px-7 text-[0.78rem] font-medium tracking-[0.16em] uppercase transition-colors duration-300 disabled:cursor-wait',
+        'group inline-flex min-h-13 w-full items-center justify-center gap-4 px-7 text-[0.78rem] font-medium tracking-[0.16em] uppercase transition-colors duration-300 disabled:cursor-wait admin:min-h-11 admin:gap-3 admin:rounded-lg admin:px-5 admin:text-sm admin:font-semibold admin:tracking-normal admin:normal-case',
         $variants[$variant] ?? $variants['dark'],
     ]) }}
 >
