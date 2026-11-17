@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\UserRole;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsurePasswordIsChanged;
 use App\Http\Middleware\EnsureUserHasRole;
@@ -45,11 +44,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'password.changed' => EnsurePasswordIsChanged::class,
         ]);
 
-        // Guests reaching any staff page (admin, employee or shared workspace)
-        // are sent to the staff sign-in page.
-        $middleware->redirectGuestsTo(
-            fn (Request $request): string => $request->is(...UserRole::staffPathPatterns()) ? route('admin.login') : route('login'),
-        );
+        // Only staff have accounts, so guests reaching any signed-in page are
+        // sent to the staff sign-in page.
+        $middleware->redirectGuestsTo(fn (): string => route('admin.login'));
         $middleware->redirectUsersTo(fn (Request $request) => route($request->user()->role->homeRoute()));
     })
     ->withExceptions(function (Exceptions $exceptions): void {

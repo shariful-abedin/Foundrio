@@ -294,3 +294,49 @@ it('forbids employees to create, edit, reassign or delete tasks', function () {
         ->and($task->fresh())->title->toBe('Original title')->trashed()->toBeFalse()
         ->and($task->isAssignedTo($colleague))->toBeFalse();
 });
+
+/*
+ * Phase 2 (Group 1) tests: one describe block per application method.
+ * Run only these: php artisan test tests/Feature/Http/Controllers/Admin/TaskControllerTest.php --filter="TaskController::"
+ */
+describe('TaskController::create', function () {
+    // Expected: the form preselects the project and employee from
+    // ?project=…&employee=….
+    it('preselects the project and employee given in the address', function () {
+        $this->actingAs($this->administrator)
+            ->get(route('admin.tasks.create', ['project' => $this->project->id, 'employee' => $this->employee->id]))
+            ->assertOk()
+            ->assertViewHas('selectedProjectId', $this->project->id)
+            ->assertViewHas('selectedEmployeeId', $this->employee->id);
+    });
+
+    // Expected: "?project=abc" preselects nothing; an employee gets 403.
+    it('ignores a preselection that is not a number, and refuses employees', function () {
+        $this->actingAs($this->administrator)->get(route('admin.tasks.create', ['project' => 'abc']))
+            ->assertOk()
+            ->assertViewHas('selectedProjectId', null)
+            ->assertViewHas('selectedEmployeeId', null);
+        $this->actingAs($this->employee)->get(route('admin.tasks.create'))->assertForbidden();
+    });
+});
+
+describe('TaskController::edit', function () {
+    // Expected: 200 OK with the task title filled in and its assignees loaded.
+    it('shows the managing administrator the edit form with the current assignees', function () {
+        $task = Task::factory()->assignedTo($this->employee)->create(['created_by' => $this->administrator->id, 'title' => 'Check rebar spacing']);
+
+        $this->actingAs($this->administrator)->get(route('admin.tasks.edit', $task))
+            ->assertOk()
+            ->assertViewIs('admin.tasks.edit')
+            ->assertViewHas('task', fn (Task $shown): bool => $shown->relationLoaded('assignees') && $shown->assignees->contains('id', $this->employee->id))
+            ->assertSee('value="Check rebar spacing"', escape: false);
+    });
+
+    // Expected: 200 for the super admin; 403 for the employee.
+    it('lets the super administrator edit any task, and refuses the assignee', function () {
+        $task = Task::factory()->assignedTo($this->employee)->create(['created_by' => $this->administrator->id]);
+
+        $this->actingAs(User::factory()->superAdmin()->create())->get(route('admin.tasks.edit', $task))->assertOk();
+        $this->actingAs($this->employee)->get(route('admin.tasks.edit', $task))->assertForbidden();
+    });
+});

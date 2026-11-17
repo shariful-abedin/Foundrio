@@ -140,3 +140,80 @@ it('lets a super administrator delete a project once confirmed', function () {
 
     expect($project->fresh()->trashed())->toBeTrue();
 });
+
+/*
+ * Phase 2 (Group 1) tests: one describe block per application method.
+ * Run only these: php artisan test tests/Feature/Http/Controllers/Admin/ProjectControllerTest.php --filter="ProjectController::"
+ */
+describe('ProjectController::create', function () {
+    // Expected: the team list holds only the admin's own active employee; no manager
+    // list.
+    it('offers an administrator only their own active employees and no manager choice', function () {
+        $administrator = User::factory()->admin()->create();
+        $ownEmployee = User::factory()->managedBy($administrator)->create();
+        User::factory()->managedBy($administrator)->inactive()->create();
+        User::factory()->managedBy(User::factory()->admin()->create())->create();
+
+        $this->actingAs($administrator)->get(route('admin.projects.create'))
+            ->assertOk()
+            ->assertViewHas('managers', [])
+            ->assertViewHas('employees', fn ($employees): bool => $employees->pluck('id')->all() === [$ownEmployee->id]);
+    });
+
+    // Expected: the super admin sees the manager list; an employee gets 403.
+    it('lets the super administrator choose the responsible administrator, and refuses employees', function () {
+        $administrator = User::factory()->admin()->create(['name' => 'Rajin Ahmed']);
+
+        $this->actingAs(User::factory()->superAdmin()->create())->get(route('admin.projects.create'))
+            ->assertOk()
+            ->assertViewHas('managers', [$administrator->id => 'Rajin Ahmed']);
+        $this->actingAs(User::factory()->employee()->create())->get(route('admin.projects.create'))->assertForbidden();
+    });
+});
+
+describe('ProjectController::edit', function () {
+    // Expected: a deactivated member is still listed on the edit form.
+    it('keeps current team members on the form even after they stop being selectable', function () {
+        $administrator = User::factory()->admin()->create();
+        $project = Project::factory()->managedBy($administrator)->create();
+        $departed = User::factory()->managedBy($administrator)->inactive()->create();
+        $project->members()->attach($departed->id, ['assigned_by' => $administrator->id]);
+
+        $this->actingAs($administrator)->get(route('admin.projects.edit', $project))
+            ->assertOk()
+            ->assertViewHas('project', fn (Project $shown): bool => $shown->is($project))
+            ->assertViewHas('employees', fn ($employees): bool => $employees->contains('id', $departed->id));
+    });
+
+    // Expected: 404 Not Found.
+    it('hides the edit form of another administrator\'s project as not found', function () {
+        $project = Project::factory()->managedBy(User::factory()->admin()->create())->create();
+
+        $this->actingAs(User::factory()->admin()->create())->get(route('admin.projects.edit', $project))->assertNotFound();
+    });
+});
+
+describe('ProjectController::recordCompletion (private, via store and update)', function () {
+    // Expected: the completion date stays 2026-01-15.
+    it('keeps the original completion date when a completed project is saved again', function () {
+        $administrator = User::factory()->admin()->create();
+        $project = Project::factory()->managedBy($administrator)->status(ProjectStatus::Completed)->create(['completion_date' => '2026-01-15']);
+
+        $this->actingAs($administrator)->put(route('admin.projects.update', $project), newProjectInput(['status' => 'completed']))
+            ->assertRedirect(route('admin.projects.show', $project));
+
+        expect($project->fresh()->completion_date->toDateString())->toBe('2026-01-15');
+    });
+
+    // Expected: today's date for the completed project; null for the ongoing one.
+    it('sets a completion date when a project is created as completed, and none for an ongoing one', function () {
+        $this->freezeTime();
+        $administrator = User::factory()->admin()->create();
+
+        $this->actingAs($administrator)->post(route('admin.projects.store'), newProjectInput(['name' => 'Finished Tower', 'status' => 'completed']));
+        $this->actingAs($administrator)->post(route('admin.projects.store'), newProjectInput(['name' => 'Rising Tower', 'status' => 'under_construction']));
+
+        expect(Project::where('name', 'Finished Tower')->sole()->completion_date->toDateString())->toBe(now()->toDateString())
+            ->and(Project::where('name', 'Rising Tower')->sole()->completion_date)->toBeNull();
+    });
+});

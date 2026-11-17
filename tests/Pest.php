@@ -113,7 +113,7 @@ function differentCode(string $code): string
 /**
  * Submit the sign-in form with a wrong password the given number of times.
  */
-function failSignIn(string $email, int $times, string $route = 'login.store'): void
+function failSignIn(string $email, int $times, string $route = 'admin.login.store'): void
 {
     foreach (range(1, $times) as $attempt) {
         test()->post(route($route), ['email' => $email, 'password' => 'wrong-password']);

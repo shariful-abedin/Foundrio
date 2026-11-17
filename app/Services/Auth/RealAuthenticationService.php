@@ -32,11 +32,11 @@ class RealAuthenticationService implements AuthenticationService
             return null;
         }
 
-        // The staff sign-in form (/admin/login) accepts super administrators,
-        // administrators and employees; LoginResponse then sends each to
-        // their own dashboard. Other accounts get the generic failure, so
-        // the form reveals nothing.
-        if ($request->routeIs('admin.login.store') && ! $user->isStaff()) {
+        // Only staff sign in: super administrators, administrators and
+        // employees; LoginResponse then sends each to their own dashboard.
+        // An account with the retired User role gets the generic failure on
+        // every sign-in route, so nothing reveals that it exists.
+        if (! $user->isStaff()) {
             return null;
         }
 

@@ -18,7 +18,7 @@ it('asks an account with a temporary password to choose its own', function () {
 });
 
 it('lets any signed-in user change their password voluntarily', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
 
     $response = $this->actingAs($user)->get(route('password.change'));
 
@@ -45,7 +45,7 @@ it('replaces the temporary password and lifts the password change requirement', 
 });
 
 it('keeps the session that changed the password signed in', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     $this->actingAs($user)->get(route('password.change'))->assertOk();
 
     $this->from(route('password.change'))->put(route('user-password.update'), [
@@ -54,12 +54,12 @@ it('keeps the session that changed the password signed in', function () {
         'password_confirmation' => 'N3w-Secure-Passw0rd!',
     ]);
 
-    $this->get(route('account.dashboard'))->assertOk();
+    $this->get(route('employee.dashboard'))->assertOk();
     $this->assertAuthenticatedAs($user);
 });
 
 it('rejects a wrong current password and keeps the old one', function () {
-    $user = User::factory()->withTemporaryPassword()->create();
+    $user = User::factory()->employee()->withTemporaryPassword()->create();
 
     $response = $this->actingAs($user)->from(route('password.change'))->put(route('user-password.update'), [
         'current_password' => 'not-my-password',

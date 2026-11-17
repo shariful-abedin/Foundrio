@@ -16,9 +16,12 @@ class Topbar extends Component
 {
     public int $unreadNotifications;
 
-    public function __construct(public User $user, public string $title)
+    /**
+     * @param  int|null  $unreadNotifications  already counted by the layout, which shares it with the sidebar
+     */
+    public function __construct(public User $user, public string $title, ?int $unreadNotifications = null)
     {
-        $this->unreadNotifications = $user->unreadNotifications()->count();
+        $this->unreadNotifications = $unreadNotifications ?? $user->unreadNotifications()->count();
     }
 
     public function homeRoute(): string

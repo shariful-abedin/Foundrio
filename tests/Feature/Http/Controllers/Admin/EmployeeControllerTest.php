@@ -272,7 +272,7 @@ describe('status and deletion', function () {
         expect($employee->fresh()->is_active)->toBeFalse();
         $this->assertDatabaseHas('activity_logs', ['event' => AuditEvent::EmployeeDeactivated->value, 'subject_id' => $employee->id]);
 
-        $this->actingAs($employee->fresh())->get(route('employee.dashboard'))->assertRedirect(route('login'));
+        $this->actingAs($employee->fresh())->get(route('employee.dashboard'))->assertRedirect(route('admin.login'));
         $this->assertGuest();
     });
 
@@ -319,5 +319,35 @@ describe('status and deletion', function () {
         $this->actingAs($superAdmin)->delete(route('admin.employees.destroy', $employee), ['confirm_deletion' => '1'])
             ->assertRedirect(route('admin.employees.index'));
         expect($employee->fresh()->trashed())->toBeTrue();
+    });
+});
+
+/*
+ * Phase 2 (Group 1) tests: one describe block per application method.
+ * Run only these: php artisan test tests/Feature/Http/Controllers/Admin/EmployeeControllerTest.php --filter="EmployeeController::"
+ */
+describe('EmployeeController::create', function () {
+    // Expected: 200 OK, an empty manager list and a non-empty department list.
+    it('shows an administrator the new employee form without a manager choice, since they become the manager', function () {
+        $this->actingAs(User::factory()->admin()->create())->get(route('admin.employees.create'))
+            ->assertOk()
+            ->assertViewIs('admin.employees.create')
+            ->assertViewHas('managers', [])
+            ->assertViewHas('departments', fn (array $departments): bool => $departments !== []);
+    });
+
+    // Expected: the manager list holds only the active admin, not the deactivated one.
+    it('lets the super administrator choose among the active administrators only', function () {
+        $active = User::factory()->admin()->create(['name' => 'Rajin Ahmed']);
+        User::factory()->admin()->inactive()->create(['name' => 'Former Admin']);
+
+        $this->actingAs(User::factory()->superAdmin()->create())->get(route('admin.employees.create'))
+            ->assertOk()
+            ->assertViewHas('managers', [$active->id => 'Rajin Ahmed']);
+    });
+
+    // Expected: the request is refused with HTTP 403 Forbidden.
+    it('refuses employees', function () {
+        $this->actingAs(User::factory()->employee()->create())->get(route('admin.employees.create'))->assertForbidden();
     });
 });

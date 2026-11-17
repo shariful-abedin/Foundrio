@@ -35,7 +35,7 @@ it('delivers the message through Laravel mail with its recipient, subject, text 
 });
 
 it('carries the password reset verification email', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     $adapter = $this->spy(EmailAdapter::class);
 
     $this->post(route('password.email'), ['email' => $user->email]);

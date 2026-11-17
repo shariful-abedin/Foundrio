@@ -2,6 +2,8 @@
 
 namespace App\Enums;
 
+use LogicException;
+
 /**
  * Application roles. The role is stored as a string, so another role can be
  * added here without changing the users table.
@@ -9,6 +11,10 @@ namespace App\Enums;
  * Super administrators, administrators and employees are company staff and
  * sign in at /admin/login. Super administrator accounts can only be created
  * from the command line (`php artisan user:create --role=super_admin`).
+ *
+ * User is retired: the public user area has been removed and such accounts
+ * can neither sign in nor be created. The value remains only so an existing
+ * row, or the users.role column default ('user'), still loads.
  */
 enum UserRole: string
 {
@@ -34,27 +40,29 @@ enum UserRole: string
     }
 
     /**
-     * The named route a user with this role lands on after signing in.
+     * The named route a user with this role lands on after signing in. The
+     * retired User role has no area, so it only ever reaches the sign-in page
+     * (which refuses it).
      */
     public function homeRoute(): string
     {
         return match ($this) {
             self::SuperAdmin, self::Admin => 'admin.dashboard',
             self::Employee => 'employee.dashboard',
-            self::User => 'account.dashboard',
+            self::User => 'admin.login',
         };
     }
 
     /**
-     * The URL path prefix of the area this role works in. It must match the
-     * prefix of the role's route group in routes/web.php.
+     * The URL path prefix of the area this staff role works in. It must match
+     * the prefix of the role's route group in routes/web.php.
      */
     public function areaPath(): string
     {
         return match ($this) {
             self::SuperAdmin, self::Admin => 'admin',
             self::Employee => 'employee',
-            self::User => 'account',
+            self::User => throw new LogicException('The retired User role has no area.'),
         };
     }
 
@@ -68,13 +76,14 @@ enum UserRole: string
 
     /**
      * URL path prefixes this role may be returned to after signing in: its
-     * own area and, for staff, the pages every staff role shares.
+     * own area and the pages every staff role shares. None for the retired
+     * User role.
      *
      * @return list<string>
      */
     public function workspacePaths(): array
     {
-        return $this->isStaff() ? [$this->areaPath(), self::SHARED_WORKSPACE_PATH] : [$this->areaPath()];
+        return $this->isStaff() ? [$this->areaPath(), self::SHARED_WORKSPACE_PATH] : [];
     }
 
     /**
@@ -91,18 +100,5 @@ enum UserRole: string
     public function isAdministrative(): bool
     {
         return $this === self::SuperAdmin || $this === self::Admin;
-    }
-
-    /**
-     * Path patterns of every page that belongs to staff. Guests reaching one
-     * are sent to the staff sign-in page.
-     *
-     * @return list<string>
-     */
-    public static function staffPathPatterns(): array
-    {
-        return collect([self::Admin->areaPath(), self::Employee->areaPath(), self::SHARED_WORKSPACE_PATH])
-            ->flatMap(fn (string $path): array => [$path, $path.'/*'])
-            ->all();
     }
 }

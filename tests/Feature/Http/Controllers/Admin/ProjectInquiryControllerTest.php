@@ -5,6 +5,7 @@ use App\Enums\ContactMethod;
 use App\Enums\InquiryBudget;
 use App\Enums\InquiryProjectType;
 use App\Enums\InquiryStatus;
+use App\Enums\UserRole;
 use App\Models\Inquiry;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -273,7 +274,7 @@ it('keeps the inquiry when the deletion is not confirmed', function () {
     $this->assertNotSoftDeleted($inquiry);
 });
 
-it('forbids employees and other users from every inquiry page and action', function (User $user, string $method, string $routeName) {
+it('forbids employees from every inquiry page and action', function (User $user, string $method, string $routeName) {
     $inquiry = Inquiry::factory()->create();
 
     $response = $this->actingAs($user)->call($method, route($routeName, $inquiry), ['status' => 'completed', 'confirm_deletion' => '1']);
@@ -282,8 +283,23 @@ it('forbids employees and other users from every inquiry page and action', funct
     expect($inquiry->fresh())->status->toBe(InquiryStatus::New)->trashed()->toBeFalse();
 })->with([
     'employee' => fn () => User::factory()->employee()->create(),
-    'user' => fn () => User::factory()->create(),
 ])->with([
+    'list' => ['GET', 'admin.inquiries.index'],
+    'details' => ['GET', 'admin.inquiries.show'],
+    'status update' => ['PATCH', 'admin.inquiries.status'],
+    'deletion' => ['DELETE', 'admin.inquiries.destroy'],
+]);
+
+it('signs out an account with the retired User role before it can see or change an inquiry', function (string $method, string $routeName) {
+    $inquiry = Inquiry::factory()->create();
+    $user = User::factory()->create(['role' => UserRole::User]);
+
+    $response = $this->actingAs($user)->call($method, route($routeName, $inquiry), ['status' => 'completed', 'confirm_deletion' => '1']);
+
+    $response->assertRedirect(route('admin.login'));
+    $this->assertGuest();
+    expect($inquiry->fresh())->status->toBe(InquiryStatus::New)->trashed()->toBeFalse();
+})->with([
     'list' => ['GET', 'admin.inquiries.index'],
     'details' => ['GET', 'admin.inquiries.show'],
     'status update' => ['PATCH', 'admin.inquiries.status'],

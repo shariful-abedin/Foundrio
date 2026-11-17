@@ -67,3 +67,45 @@ it('edits and deactivates an administrator', function () {
         ->role->toBe(UserRole::Admin);
     $this->assertDatabaseHas('activity_logs', ['event' => AuditEvent::AdminDeactivated->value, 'subject_id' => $administrator->id]);
 });
+
+/*
+ * Phase 2 (Group 1) tests: one describe block per application method.
+ * Run only these: php artisan test tests/Feature/Http/Controllers/Admin/AdministratorControllerTest.php --filter="AdministratorController::"
+ */
+describe('AdministratorController::create', function () {
+    // Expected: 200 OK with the admins.create view and a form posting to
+    // admin.admins.store.
+    it('shows the super administrator the new administrator form', function () {
+        $this->actingAs(User::factory()->superAdmin()->create())->get(route('admin.admins.create'))
+            ->assertOk()
+            ->assertViewIs('admin.admins.create')
+            ->assertSee('action="'.route('admin.admins.store').'"', escape: false);
+    });
+
+    // Expected: the request is refused with HTTP 403 Forbidden.
+    it('refuses administrators and employees', function (string $role) {
+        $this->actingAs(User::factory()->{$role}()->create())->get(route('admin.admins.create'))->assertForbidden();
+    })->with(['admin', 'employee']);
+});
+
+describe('AdministratorController::edit', function () {
+    // Expected: 200 OK with the name and email already filled in.
+    it('shows the super administrator the edit form filled with the administrator\'s details', function () {
+        $administrator = User::factory()->admin()->create(['name' => 'Rajin Ahmed', 'email' => 'rajin@foundrio.test']);
+
+        $this->actingAs(User::factory()->superAdmin()->create())->get(route('admin.admins.edit', $administrator))
+            ->assertOk()
+            ->assertViewHas('administrator', fn (User $shown): bool => $shown->is($administrator))
+            ->assertSee('value="Rajin Ahmed"', escape: false)
+            ->assertSee('value="rajin@foundrio.test"', escape: false);
+    });
+
+    // Expected: 404 for an employee or super admin account; 403 when an admin tries.
+    it('reports an account that is not an administrator as not found, and refuses other administrators', function () {
+        $superAdmin = User::factory()->superAdmin()->create();
+
+        $this->actingAs($superAdmin)->get(route('admin.admins.edit', User::factory()->employee()->create()))->assertNotFound();
+        $this->actingAs($superAdmin)->get(route('admin.admins.edit', User::factory()->superAdmin()->create()))->assertNotFound();
+        $this->actingAs(User::factory()->admin()->create())->get(route('admin.admins.edit', User::factory()->admin()->create()))->assertForbidden();
+    });
+});

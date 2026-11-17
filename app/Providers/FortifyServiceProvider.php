@@ -55,7 +55,9 @@ class FortifyServiceProvider extends ServiceProvider
             fn (Request $request): ?User => $this->app->make(AuthenticationService::class)->authenticate($request),
         );
 
-        Fortify::loginView(fn () => view('auth.login'));
+        // Only staff have accounts, and they sign in at /admin/login, so
+        // Fortify's /login page (and every "sign in" link to it) forwards there.
+        Fortify::loginView(fn () => redirect()->route('admin.login'));
         Fortify::twoFactorChallengeView(fn () => view('auth.two-factor-challenge'));
         Fortify::confirmPasswordView(fn () => view('auth.confirm-password'));
 
@@ -90,7 +92,7 @@ class FortifyServiceProvider extends ServiceProvider
             ], Response::HTTP_TOO_MANY_REQUESTS, $headers);
         }
 
-        return redirect()->route($request->routeIs('admin.*') ? 'admin.login' : 'login')
+        return redirect()->route('admin.login')
             ->withInput($request->only(Fortify::username(), 'remember'))
             ->withErrors([Fortify::username() => $message]);
     }

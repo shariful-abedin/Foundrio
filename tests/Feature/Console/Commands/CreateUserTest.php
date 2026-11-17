@@ -63,6 +63,26 @@ it('refuses an unknown role', function () {
     $this->assertDatabaseCount('users', 0);
 });
 
+it('refuses the retired user role', function () {
+    $this->artisan('user:create', ['--name' => 'Jane Doe', '--email' => 'jane@example.com', '--role' => 'user'])
+        ->expectsQuestion('Password', 'Str0ng!Passw0rd#')
+        ->expectsQuestion('Confirm password', 'Str0ng!Passw0rd#')
+        ->expectsOutputToContain('The selected role is invalid.')
+        ->assertFailed();
+
+    $this->assertDatabaseCount('users', 0);
+});
+
+it('creates an employee when no role is given', function () {
+    $this->artisan('user:create', ['--name' => 'Sam Lee', '--email' => 'sam@example.com'])
+        ->expectsQuestion('Password', 'Str0ng!Passw0rd#')
+        ->expectsQuestion('Confirm password', 'Str0ng!Passw0rd#')
+        ->expectsOutputToContain('Created Employee account for [sam@example.com].')
+        ->assertSuccessful();
+
+    expect(User::query()->where('email', 'sam@example.com')->sole()->role)->toBe(UserRole::Employee);
+});
+
 it('creates the first super administrator from the command line', function () {
     $this->artisan('user:create', ['--name' => 'Farhana Kabir', '--email' => 'owner@example.com', '--role' => 'super_admin'])
         ->expectsQuestion('Password', 'Str0ng!Passw0rd#')

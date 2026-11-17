@@ -8,11 +8,20 @@ use Laravel\Fortify\Http\Requests\LoginRequest as FortifyLoginRequest;
 
 /**
  * Fortify's login request with stricter input rules. Only the credentials
- * and "remember me" are read; anything else in the payload, such as a role,
- * is ignored because the role always comes from the user record.
+ * are read; anything else in the payload, such as a role, is ignored because
+ * the role always comes from the user record.
  */
 class LoginRequest extends FortifyLoginRequest
 {
+    /**
+     * Staff sessions end with the browser session, so "remember me" is never
+     * honoured, even if a request asks for it.
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['remember' => false]);
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -23,7 +32,6 @@ class LoginRequest extends FortifyLoginRequest
         return [
             Fortify::username() => ['required', 'string', 'email', 'max:255'],
             'password' => ['required', 'string', 'max:255'],
-            'remember' => ['sometimes'],
         ];
     }
 

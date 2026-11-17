@@ -105,6 +105,7 @@ class AuthenticationProxy implements AuthenticationService
                 ['minutes' => $minutes],
             )],
         ])->status(Response::HTTP_TOO_MANY_REQUESTS)
-            ->redirectTo(route($request->routeIs('admin.*') ? 'admin.login' : 'login'));
+            // Every account is staff, and staff sign in at /admin/login.
+            ->redirectTo(route('admin.login'));
     }
 }

@@ -47,3 +47,26 @@ it('updates the employee\'s name and contact details but nothing an administrato
         ->designation->toBe($designation)
         ->managed_by->toBeNull();
 });
+
+/*
+ * Phase 2 (Group 1) tests: one describe block per application method.
+ * Run only these: php artisan test tests/Feature/Http/Controllers/Workspace/ProfileControllerTest.php --filter="ProfileController::"
+ */
+describe('ProfileController::show', function () {
+    // Expected: 200 OK showing the staff code and "Rajin Ahmed".
+    it('shows an employee their staff code and the administrator who manages them', function () {
+        $administrator = User::factory()->admin()->create(['name' => 'Rajin Ahmed']);
+        $employee = User::factory()->managedBy($administrator)->create();
+
+        $this->actingAs($employee->fresh())->get(route('workspace.profile.show'))
+            ->assertOk()
+            ->assertViewHas('user', fn (User $shown): bool => $shown->is($employee) && $shown->employeeProfile->relationLoaded('manager'))
+            ->assertSeeText($employee->employeeProfile->employee_code)
+            ->assertSeeText('Rajin Ahmed');
+    });
+
+    // Expected: redirect to /admin/login.
+    it('sends a guest to the staff sign-in page', function () {
+        $this->get(route('workspace.profile.show'))->assertRedirect(route('admin.login'));
+    });
+});

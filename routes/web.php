@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Account\DashboardController as AccountDashboardController;
 use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\AdministratorController;
 use App\Http\Controllers\Admin\AdministratorStatusController;
@@ -66,10 +65,11 @@ Route::middleware('guest')->group(function () {
 | Sign-in goes through App\Services\Auth\AuthenticationProxy.
 | Each role's area prefix must match UserRole::areaPath().
 |
-| All staff (super administrators, administrators and employees) sign in at
-| /admin/login. It posts to Fortify's session controller, so it shares the
-| credential checks, throttling, two-factor step and session handling of
-| /login; LoginResponse then sends each role to its own dashboard.
+| Only staff have accounts: super administrators, administrators and
+| employees. They all sign in at /admin/login, which posts to Fortify's
+| session controller (credential checks, throttling, two-factor step and
+| session handling); LoginResponse then sends each role to its own dashboard.
+| Fortify's own /login page simply forwards to /admin/login.
 |
 | /admin always opens the sign-in page, even for someone already signed in.
 | Signing in there first signs out whoever was signed in (EndCurrentSession).
@@ -145,9 +145,5 @@ Route::middleware('auth')->group(function () {
         Route::post('/tasks/{task}/comments', TaskCommentController::class)->middleware('throttle:comments')->name('tasks.comments.store');
         Route::post('/tasks/{task}/updates', TaskUpdateController::class)->middleware('throttle:uploads')->name('tasks.updates.store');
         Route::get('/files/{attachment}', TaskAttachmentController::class)->name('files.show');
-    });
-
-    Route::prefix('account')->name('account.')->middleware(['role:user', 'password.changed'])->group(function () {
-        Route::get('/', AccountDashboardController::class)->name('dashboard');
     });
 });

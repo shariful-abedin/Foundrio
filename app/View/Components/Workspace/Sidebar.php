@@ -22,9 +22,12 @@ class Sidebar extends Component
 
     public int $unreadNotifications;
 
-    public function __construct(public User $user)
+    /**
+     * @param  int|null  $unreadNotifications  already counted by the layout, which shares it with the top bar
+     */
+    public function __construct(public User $user, ?int $unreadNotifications = null)
     {
-        $this->unreadNotifications = $user->unreadNotifications()->count();
+        $this->unreadNotifications = $unreadNotifications ?? $user->unreadNotifications()->count();
         $this->sections = $this->sectionsFor($user);
     }
 

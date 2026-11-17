@@ -43,7 +43,7 @@ it('renders the forgot password form', function () {
 
 it('emails a 6-digit code to a registered address and asks for it', function () {
     Mail::fake();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
 
     $response = $this->post(route('password.email'), ['email' => $user->email]);
 
@@ -104,7 +104,7 @@ it('requires the code to be exactly six digits', function (string $code) {
 
 it('rejects a wrong code and keeps the new password form locked', function () {
     Mail::fake();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     $this->post(route('password.email'), ['email' => $user->email]);
 
     $response = $this->from(route('password.verify'))->post(route('password.verify.store'), ['code' => differentCode(sentVerificationCode($user->email))]);
@@ -116,7 +116,7 @@ it('rejects a wrong code and keeps the new password form locked', function () {
 it('rejects an expired code', function () {
     Mail::fake();
     $this->freezeTime();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     $this->post(route('password.email'), ['email' => $user->email]);
     $code = sentVerificationCode($user->email);
     $this->travel(10)->minutes();
@@ -130,7 +130,7 @@ it('rejects an expired code', function () {
 
 it('refuses even the right code after five wrong guesses', function () {
     Mail::fake();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     $this->post(route('password.email'), ['email' => $user->email]);
     $code = sentVerificationCode($user->email);
 
@@ -145,7 +145,7 @@ it('refuses even the right code after five wrong guesses', function () {
 
 it('opens the new password form for the verified account once the right code is entered', function () {
     Mail::fake();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     verifyPasswordResetCode($user->email)->assertRedirect(route('password.reset'));
 
     $response = $this->get(route('password.reset'));
@@ -159,7 +159,7 @@ it('opens the new password form for the verified account once the right code is 
 
 it('does not accept the same code a second time', function () {
     Mail::fake();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     $this->post(route('password.email'), ['email' => $user->email]);
     $code = sentVerificationCode($user->email);
     $this->post(route('password.verify.store'), ['code' => $code]);
@@ -174,13 +174,13 @@ it('does not accept the same code a second time', function () {
 
 it('resets the password, invalidates remembered sessions and returns to sign-in', function () {
     Mail::fake();
-    $user = User::factory()->withTemporaryPassword()->create();
+    $user = User::factory()->employee()->withTemporaryPassword()->create();
     $previousRememberToken = $user->remember_token;
     verifyPasswordResetCode($user->email);
 
     $response = $this->post(route('password.update'), newPasswordPayload());
 
-    $response->assertRedirect(route('login'));
+    $response->assertRedirect(route('admin.login'));
     $response->assertSessionHas('status', 'Your password has been reset. You can now sign in with your new password.');
 
     $user->refresh();
@@ -193,17 +193,17 @@ it('resets the password, invalidates remembered sessions and returns to sign-in'
 
 it('lets the user sign in with the new password but not the old one', function () {
     Mail::fake();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     verifyPasswordResetCode($user->email);
     $this->post(route('password.update'), newPasswordPayload());
 
-    $this->from(route('login'))->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
+    $this->from(route('admin.login'))->post(route('admin.login.store'), ['email' => $user->email, 'password' => 'password'])
         ->assertSessionHasErrors(['email' => 'These credentials do not match our records.']);
     $this->assertGuest();
 
-    $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'N3w-Secure-Passw0rd!']);
+    $response = $this->post(route('admin.login.store'), ['email' => $user->email, 'password' => 'N3w-Secure-Passw0rd!']);
 
-    $response->assertRedirect(route('account.dashboard'));
+    $response->assertRedirect(route('employee.dashboard'));
     $this->assertAuthenticatedAs($user);
 });
 
@@ -225,29 +225,29 @@ it('lets staff reset their password and sends them to the staff sign-in form', f
 it('ends a sign-in lockout once the emailed code is entered, so the user can sign in at once', function () {
     Mail::fake();
     $this->freezeTime();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     failSignIn($user->email, 5);
-    $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
+    $this->post(route('admin.login.store'), ['email' => $user->email, 'password' => 'password'])
         ->assertSessionHasErrors(['email' => 'Too many failed login attempts. Please try again in 15 minutes.']);
 
     verifyPasswordResetCode($user->email)->assertRedirect(route('password.reset'));
-    $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password']);
+    $response = $this->post(route('admin.login.store'), ['email' => $user->email, 'password' => 'password']);
 
-    $response->assertRedirect(route('account.dashboard'));
+    $response->assertRedirect(route('employee.dashboard'));
     $this->assertAuthenticatedAs($user);
 });
 
 it('lets a locked-out user sign in with the new password straight after resetting it', function () {
     Mail::fake();
     $this->freezeTime();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     failSignIn($user->email, 5);
     verifyPasswordResetCode($user->email);
-    $this->post(route('password.update'), newPasswordPayload())->assertRedirect(route('login'));
+    $this->post(route('password.update'), newPasswordPayload())->assertRedirect(route('admin.login'));
 
-    $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'N3w-Secure-Passw0rd!']);
+    $response = $this->post(route('admin.login.store'), ['email' => $user->email, 'password' => 'N3w-Secure-Passw0rd!']);
 
-    $response->assertRedirect(route('account.dashboard'));
+    $response->assertRedirect(route('employee.dashboard'));
     $this->assertAuthenticatedAs($user);
 });
 
@@ -272,26 +272,26 @@ it('lets locked-out staff sign in on the staff form straight after resetting the
 it('clears a lockout that built up while the new password was being chosen', function () {
     Mail::fake();
     $this->freezeTime();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     verifyPasswordResetCode($user->email);
     failSignIn($user->email, 5);
 
     $this->post(route('password.update'), newPasswordPayload());
-    $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'N3w-Secure-Passw0rd!']);
+    $response = $this->post(route('admin.login.store'), ['email' => $user->email, 'password' => 'N3w-Secure-Passw0rd!']);
 
-    $response->assertRedirect(route('account.dashboard'));
+    $response->assertRedirect(route('employee.dashboard'));
     $this->assertAuthenticatedAs($user);
 });
 
 it('keeps the sign-in lockout when a wrong code is entered', function () {
     Mail::fake();
     $this->freezeTime();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     failSignIn($user->email, 5);
     $this->post(route('password.email'), ['email' => $user->email]);
     $this->post(route('password.verify.store'), ['code' => differentCode(sentVerificationCode($user->email))]);
 
-    $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password']);
+    $response = $this->post(route('admin.login.store'), ['email' => $user->email, 'password' => 'password']);
 
     $response->assertSessionHasErrors(['email' => 'Too many failed login attempts. Please try again in 15 minutes.']);
     $this->assertGuest();
@@ -300,12 +300,12 @@ it('keeps the sign-in lockout when a wrong code is entered', function () {
 it('keeps the sign-in lockout when the new password is rejected', function () {
     Mail::fake();
     $this->freezeTime();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     verifyPasswordResetCode($user->email);
     failSignIn($user->email, 5);
     $this->post(route('password.update'), ['password' => 'short', 'password_confirmation' => 'short']);
 
-    $response = $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password']);
+    $response = $this->post(route('admin.login.store'), ['email' => $user->email, 'password' => 'password']);
 
     $response->assertSessionHasErrors(['email' => 'Too many failed login attempts. Please try again in 15 minutes.']);
     $this->assertGuest();
@@ -314,14 +314,14 @@ it('keeps the sign-in lockout when the new password is rejected', function () {
 it('does not end the sign-in lockout of anyone else when a password is reset', function () {
     Mail::fake();
     $this->freezeTime();
-    $user = User::factory()->create();
-    $otherUser = User::factory()->create();
+    $user = User::factory()->employee()->create();
+    $otherUser = User::factory()->employee()->create();
     failSignIn($user->email, 5);
     failSignIn($otherUser->email, 5);
     verifyPasswordResetCode($user->email);
     $this->post(route('password.update'), newPasswordPayload());
 
-    $response = $this->post(route('login.store'), ['email' => $otherUser->email, 'password' => 'password']);
+    $response = $this->post(route('admin.login.store'), ['email' => $otherUser->email, 'password' => 'password']);
 
     $response->assertSessionHasErrors(['email' => 'Too many failed login attempts. Please try again in 15 minutes.']);
     $this->assertGuest();
@@ -329,7 +329,7 @@ it('does not end the sign-in lockout of anyone else when a password is reset', f
 
 it('requires the new password and its confirmation to match', function () {
     Mail::fake();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     verifyPasswordResetCode($user->email);
 
     $response = $this->from(route('password.reset'))->post(route('password.update'), [
@@ -343,7 +343,7 @@ it('requires the new password and its confirmation to match', function () {
 
 it('rejects a new password that does not meet the password policy', function () {
     Mail::fake();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     verifyPasswordResetCode($user->email);
 
     $response = $this->from(route('password.reset'))->post(route('password.update'), [
@@ -356,7 +356,7 @@ it('rejects a new password that does not meet the password policy', function () 
 });
 
 it('does not let anyone choose a new password without a verified code', function (string $method) {
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
 
     $response = $this->call($method, route('password.update'), newPasswordPayload());
 
@@ -368,7 +368,7 @@ it('does not let anyone choose a new password without a verified code', function
 it('locks the new password form again once the verified time has run out', function () {
     Mail::fake();
     $this->freezeTime();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     verifyPasswordResetCode($user->email);
     $this->travel(10)->minutes();
     $this->travel(1)->seconds();
@@ -382,7 +382,7 @@ it('locks the new password form again once the verified time has run out', funct
 it('does not send another code during the one-minute cooldown', function () {
     Mail::fake();
     $this->freezeTime();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     $this->post(route('password.email'), ['email' => $user->email]);
 
     $response = $this->from(route('password.verify'))->post(route('password.verify.resend'));
@@ -394,7 +394,7 @@ it('does not send another code during the one-minute cooldown', function () {
 it('sends a new code after the cooldown that replaces the earlier one', function () {
     Mail::fake();
     $this->freezeTime();
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
     $this->post(route('password.email'), ['email' => $user->email]);
     $this->travel(61)->seconds();
     $this->from(route('password.verify'))->post(route('password.verify.resend'))
@@ -418,10 +418,21 @@ it('applies the cooldown to unknown addresses too, so it reveals nothing', funct
 
 it('never emails a code for a deactivated account', function () {
     Mail::fake();
-    $user = User::factory()->inactive()->create();
+    $user = User::factory()->employee()->inactive()->create();
 
     $response = $this->post(route('password.email'), ['email' => $user->email]);
 
+    $response->assertSessionHas('status', 'If an account exists for this email, a verification code has been sent.');
+    Mail::assertNothingSent();
+});
+
+it('never emails a code for an account with the retired User role, and answers as for any address', function () {
+    Mail::fake();
+    $user = User::factory()->create(['role' => UserRole::User]);
+
+    $response = $this->post(route('password.email'), ['email' => $user->email]);
+
+    $response->assertRedirect(route('password.verify'));
     $response->assertSessionHas('status', 'If an account exists for this email, a verification code has been sent.');
     Mail::assertNothingSent();
 });
@@ -450,13 +461,13 @@ it('keeps the role and status of the account, whatever the reset request sends',
         ->and($user->is_active)->toBeTrue()
         ->and(Hash::check('N3w-Secure-Passw0rd!', $user->password))->toBeTrue();
 })->with([
+    'super administrator' => [fn () => User::factory()->superAdmin()->create(), UserRole::SuperAdmin],
     'administrator' => [fn () => User::factory()->admin()->create(), UserRole::Admin],
     'employee' => [fn () => User::factory()->employee()->create(), UserRole::Employee],
-    'user' => [fn () => User::factory()->create(), UserRole::User],
 ]);
 
 it('is not available to someone who is already signed in', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->employee()->create();
 
     $response = $this->actingAs($user)->get(route('password.request'));
 

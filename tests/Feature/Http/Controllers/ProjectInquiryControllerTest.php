@@ -475,3 +475,51 @@ it('rejects a submission without a valid CSRF token', function () {
     $response->assertStatus(419);
     $this->assertDatabaseEmpty('inquiries');
 });
+
+/*
+ * Phase 2 (Group 1) tests: one describe block per application method.
+ * Run only these: php artisan test tests/Feature/Http/Controllers/ProjectInquiryControllerTest.php --filter="ProjectInquiryController::"
+ */
+describe('ProjectInquiryController::submitted (private, via store)', function () {
+    // Expected: 201 Created with confirmation_sent false and the "confirmation failed"
+    // text; the inquiry is saved.
+    it('tells a JSON client when the inquiry was stored but the confirmation email could not be sent', function () {
+        failMailDeliveryTo('ayesha@example.com');
+        Log::spy();
+
+        $response = $this->postJson(route('project-inquiry.store'), projectInquiryPayload());
+
+        $response->assertCreated()->assertExactJson([
+            'message' => config('pages.project_inquiry.success.title'),
+            'detail' => config('pages.project_inquiry.success.confirmation_failed'),
+            'confirmation_sent' => false,
+        ]);
+        $this->assertDatabaseCount('inquiries', 1);
+    });
+
+    // Expected: redirect to /project-inquiry#inquiry-form with status
+    // "project-inquiry-submitted".
+    it('returns a browser to the form section with the outcome in the session', function () {
+        Mail::fake();
+
+        $this->post(route('project-inquiry.store'), projectInquiryPayload())
+            ->assertRedirect(route('project-inquiry.create').'#inquiry-form')
+            ->assertSessionHas('status', 'project-inquiry-submitted');
+    });
+});
+
+describe('ProjectInquiryController::notStored (private, via store)', function () {
+    // Expected: 500 with the general failure message; nothing is saved and no email is
+    // sent.
+    it('answers a JSON client with 500 and a general message when the inquiry cannot be saved', function () {
+        Mail::fake();
+        Exceptions::fake();
+        Inquiry::creating(fn () => throw new RuntimeException('SQLSTATE[HY000] [2002] Connection refused'));
+
+        $this->postJson(route('project-inquiry.store'), projectInquiryPayload())
+            ->assertStatus(500)
+            ->assertExactJson(['message' => config('pages.project_inquiry.failed')]);
+        $this->assertDatabaseEmpty('inquiries');
+        Mail::assertNothingSent();
+    });
+});

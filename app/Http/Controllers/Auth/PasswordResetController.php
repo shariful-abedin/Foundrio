@@ -148,8 +148,7 @@ class PasswordResetController extends Controller
 
         event(new PasswordReset($user));
 
-        // Staff sign in on the staff form, everyone else on the public one.
-        return redirect()->route($user->isStaff() ? 'admin.login' : 'login')
+        return redirect()->route('admin.login')
             ->with('status', __('Your password has been reset. You can now sign in with your new password.'));
     }
 
@@ -158,16 +157,20 @@ class PasswordResetController extends Controller
         return __('If an account exists for this email, a verification code has been sent.');
     }
 
+    /**
+     * Only active staff accounts can reset a password; any other address is
+     * treated like an unknown one, with the same generic message.
+     */
     private function resettableUser(string $email): ?User
     {
         $user = User::query()->where('email', $email)->first();
 
-        return $user?->is_active ? $user : null;
+        return $user?->is_active && $user->isStaff() ? $user : null;
     }
 
     /**
      * The account whose code was accepted in this session, checked again in
-     * case it was deactivated since.
+     * case it was deactivated (or is not a staff account) since.
      */
     private function verifiedUser(Request $request): ?User
     {
@@ -179,7 +182,7 @@ class PasswordResetController extends Controller
 
         $user = User::query()->find($verified['user_id']);
 
-        return $user?->is_active ? $user : null;
+        return $user?->is_active && $user->isStaff() ? $user : null;
     }
 
     private function redirectToStart(): RedirectResponse
