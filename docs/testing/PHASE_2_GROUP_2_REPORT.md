@@ -11,7 +11,7 @@ Every result in this report comes from a real run of `php artisan test` on 2026-
 1. [Results at a glance](#1-results-at-a-glance)
 2. [How Group 2 was chosen](#2-how-group-2-was-chosen)
 3. [How to run the tests](#3-how-to-run-the-tests)
-4. [The one test that does not pass](#4-the-one-test-that-does-not-pass)
+4. [The application defect found by Group 2, and its approved fix](#4-the-application-defect-found-by-group-2-and-its-approved-fix)
 5. [Group 1 regression check](#5-group-1-regression-check)
 6. [Test files and commands](#6-test-files-and-commands)
 7. [Test case evidence](#7-test-case-evidence)
@@ -27,18 +27,19 @@ Every result in this report comes from a real run of `php artisan test` on 2026-
 | Testable methods (Phase 1) | 496 |
 | Split into three groups | 166 / 165 / 165 |
 | **Methods in Group 2** | **165** |
-| Group 2 methods where every test passed | **164 / 165** |
+| Group 2 methods where every test passed | **165 / 165** |
 | Group 2 methods with a failing test (FAIL) | 0 |
-| Group 2 methods with a test that stopped on an error (ERROR) | 1 (see section 4) |
+| Group 2 methods with a test that stopped on an error (ERROR) | 0 (see section 4) |
 | Group 2 methods not tested | 0 |
 | Test cases written in Group 2 | 289 (314 runs, counting each data set) |
-| Group 2 test cases that passed / failed / errored | 288 / 0 / 1 |
+| Group 2 test cases that passed / failed / errored | 289 / 0 / 0 |
 | Methods covered only by tests written before Phase 2 | 22 (section 8) |
 | New test files | 47, plus 2 shared helper files in `tests/Concerns/` |
-| **Whole suite: `php artisan test`** | **1 failed, 1514 passed (5266 assertions)**, 295 s |
+| **Whole suite: `php artisan test`** | **1515 passed (5268 assertions)**, 59 s |
+| Application change | One approved line in `app/View/Components/Chart/Columns.php` (section 4.3) |
 | **Group 1 regression check** | **52 / 52 Group 1 files pass, with the same test and assertion counts as when Group 1 was completed** (section 5) |
 
-The only failure in the whole suite is the Group 2 test described in section 4. It found a real defect in the chart component, which was not changed because application code may not be modified.
+One Group 2 test found a real defect in the chart component (section 4). The investigation confirmed that the test was correct and the defect was in the application. With your approval, the defect was fixed with a one-line change on 2026-11-17, without changing the test. All tests now pass.
 
 ## 2. How Group 2 was chosen
 
@@ -159,7 +160,9 @@ it('requires at least one assignee', function () {
 });
 ```
 
-## 4. The one test that does not pass
+## 4. The application defect found by Group 2, and its approved fix
+
+### 4.1 What the test found
 
 | | |
 |---|---|
@@ -167,14 +170,116 @@ it('requires at least one assignee', function () {
 | **Test** | Columns::__construct → it still draws an axis when there is no data |
 | **Method** | `View\Components\Chart\Columns::__construct()` |
 | **Expected** | no rows gives no bars, but the axis still shows five ticks from 0 to 4. |
-| **Actual** | Error: TypeError: max(): Argument #1 ($value) must be of type array, int given |
-| **Status** | ⚠️ ERROR |
+| **Result when first run** | ⚠️ ERROR: `TypeError: max(): Argument #1 ($value) must be of type array, int given` at `app/View/Components/Chart/Columns.php:80` |
 
-**Cause.** `Columns::layout()` finds the largest value with `max(0, ...$values)`. With no rows the list is empty, so the call becomes `max(0)`. PHP 8 only accepts a single argument to `max()` if it is an array, so it throws a `TypeError` before the chart is drawn. The rest of the component clearly expects to handle an empty chart: it uses `max(1, count($rows))` for the column width and a minimum axis of 4.
+**Cause.** `Columns::layout()` found the largest value with `max(0, ...$values)`. With no rows the list is empty, so the call became `max(0)`. PHP 8 only accepts a single argument to `max()` if it is an array, so it threw a `TypeError` before the chart was drawn. The rest of the component clearly expects to handle an empty chart: it uses `max(1, count($rows))` for the column width, and the axis has a minimum of 4.
 
-**Impact today.** Low. Every page that uses `<x-chart.columns>` passes a fixed number of months: `monthlyFinancials(6)` on the super-admin dashboard and finance page, and `taskTrend(…, 6)` and `monthlyFinancials(12)` on the reports page. The one place that can produce an empty list (the reports page for an administrator who may not see finances, `ReportController` line 42) does not draw the chart at all, because it is wrapped in `@if ($canViewFinances)`. The defect would only appear if a future page passed an empty data set.
+**Impact before the fix.** Low. Every page that uses `<x-chart.columns>` passes a fixed number of months: `monthlyFinancials(6)` on the super-admin dashboard and finance page, and `taskTrend(…, 6)` and `monthlyFinancials(12)` on the reports page. The one place that can produce an empty list (the reports page for an administrator who may not see finances, `ReportController` line 42) does not draw the chart, because it is wrapped in `@if ($canViewFinances)`. The defect would only have appeared if a page passed an empty data set.
 
-**Not fixed.** Changing application code was not allowed for this phase, so the test was kept as it is and reported honestly instead of being changed to pass. A one-line fix would be `max([0, ...$values])`. It needs your approval.
+### 4.2 Follow-up investigation: test or application?
+
+The error was investigated again before anything was changed. **The test was correct, and the error came from the application.** The test was never modified.
+
+| Check | Finding |
+|---|---|
+| Is the test's input allowed? | Yes. The constructor documents `$rows` as `list<array<string, mixed>>`, and an empty list is a valid list. A non-empty requirement would be written `non-empty-list`. |
+| Where did the error happen? | Inside the application, at `Columns.php` line 80 (`layout()`, called by the constructor on line 68), before the test's first assertion ran ("0 assertions"). |
+| Is it caused by PHP itself? | It was caused by how the code called PHP. Run on its own outside the application, `max(0, ...[])` throws the same `TypeError`, while `max(0, ...[3.0, 5.0])` returns `5`. |
+| Is the expected result right? | Yes. It follows the component's own design for empty data: `max(1, count($this->rows))` on line 92 avoids dividing by zero, and the axis minimum is 4 (`max(4, …)` on line 82, and `niceMaximum()` returns 4 for 0 or less). That gives no bars and the ticks 0 to 4, which is what the test expects. |
+| Could the test be changed to pass? | Only by weakening it. Giving it rows would remove the empty-data case, expecting a `TypeError` would record the bug as correct, and skipping it would hide the result. None of these was done. |
+
+Real output of the test before the fix (2026-11-17, colours removed). Command: `php artisan test tests/Unit/View/Components/Chart/ColumnsTest.php --filter="still draws an axis"`
+
+```text
+   FAIL  Tests\Unit\View\Components\Chart\ColumnsTest
+  ⨯ Columns::__construct → it still draws an axis when there is no data                                          0.08s
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   FAILED  Tests\Unit\View\Components\Chart\ColumnsTest > `Columns::__construct` → it still draws an axis…  TypeError
+  max(): Argument #1 ($value) must be of type array, int given
+
+  at app\View\Components\Chart\Columns.php:80
+     76▕     private function layout(): void
+     77▕     {
+     78▕         $plotHeight = $this->baseline - self::TOP;
+     79▕         $plotWidth = self::WIDTH - self::LEFT - self::RIGHT;
+  ➜  80▕         $largest = max(0, ...collect($this->rows)->flatMap(fn (array $row) => collect($this->series)->map(fn (array $series) => (float) $row[$series['key']]))->all());
+     81▕         // Counts step in whole numbers: four ticks of at least 1 each.
+     82▕         $max = $this->currency ? $this->niceMaximum($largest) : max(4, (int) ceil($largest / 4) * 4);
+     83▕
+     84▕         foreach (range(0, 4) as $step) {
+
+  1   app\View\Components\Chart\Columns.php:80
+  2   app\View\Components\Chart\Columns.php:68
+
+
+  Tests:    1 failed (0 assertions)
+  Duration: 0.97s
+```
+
+### 4.3 The approved fix
+
+On 2026-11-17 you approved a one-line change in the application. Before it was applied, the surrounding code was checked and the old and new forms were compared in plain PHP:
+
+| Values passed to `max` | Old form `max(0, ...$values)` | New form `max([0, ...$values])` |
+|---|---|---|
+| none (empty chart) | `TypeError` | `0` |
+| all zero | `0` | `0` |
+| 3.0, 5.0, 1.5 | `5.0` | `5.0` |
+| 7300.0, 120.0 | `7300.0` | `7300.0` |
+
+The new form returns exactly the same value (and type) whenever there is data, so every chart that worked before draws exactly as before. With no data it returns 0, and the next line already turns a largest value of 0 into an axis of 0 to 4.
+
+**The exact change** (the only application change in Group 2: one file, 1 line changed):
+
+```diff
+diff --git a/app/View/Components/Chart/Columns.php b/app/View/Components/Chart/Columns.php
+index 105a90f..1a5dce2 100644
+--- a/app/View/Components/Chart/Columns.php
++++ b/app/View/Components/Chart/Columns.php
+@@ -77,7 +77,7 @@ private function layout(): void
+     {
+         $plotHeight = $this->baseline - self::TOP;
+         $plotWidth = self::WIDTH - self::LEFT - self::RIGHT;
+-        $largest = max(0, ...collect($this->rows)->flatMap(fn (array $row) => collect($this->series)->map(fn (array $series) => (float) $row[$series['key']]))->all());
++        $largest = max([0, ...collect($this->rows)->flatMap(fn (array $row) => collect($this->series)->map(fn (array $series) => (float) $row[$series['key']]))->all()]);
+         // Counts step in whole numbers: four ticks of at least 1 each.
+         $max = $this->currency ? $this->niceMaximum($largest) : max(4, (int) ceil($largest / 4) * 4);
+```
+
+Laravel Pint (the project's code formatter) reported nothing to reformat in the changed file. Nothing else in `app/`, `routes/`, `resources/`, `config/` or the database was changed, and the test was not changed.
+
+### 4.4 Results after the fix
+
+**The previously failing test** (`php artisan test tests/Unit/View/Components/Chart/ColumnsTest.php --filter="still draws an axis"`):
+
+```text
+   PASS  Tests\Unit\View\Components\Chart\ColumnsTest
+  ✓ Columns::__construct → it still draws an axis when there is no data                                          0.03s
+
+  Tests:    1 passed (2 assertions)
+  Duration: 0.31s
+```
+
+**The whole chart test file** (`php artisan test tests/Unit/View/Components/Chart/ColumnsTest.php`). The other nine chart tests, which check charts with data, still pass, so existing charts are unaffected:
+
+```text
+   PASS  Tests\Unit\View\Components\Chart\ColumnsTest
+  ✓ Columns::__construct → it lays out one group of bars per row, in order                                       0.03s
+  ✓ Columns::__construct → it still draws an axis when there is no data
+  ✓ Columns::format → it formats counts with thousands separators
+  ✓ Columns::format → it formats money in taka                                                                   0.01s
+  ✓ Columns::layout (private, via the constructor) → it rounds the count axis up to a multiple of four
+  ✓ Columns::layout (private, via the constructor) → it skips empty bars but lists every series in the tooltip
+  ✓ Columns::barPath (private, via the constructor) → it draws the tallest bar from the baseline to the top of the chart
+  ✓ Columns::barPath (private, via the constructor) → it limits the rounded corner to the height of a very short bar
+  ✓ Columns::niceMaximum (private, via a money chart) → it rounds the money axis up to a readable maximum
+  ✓ Columns::niceMaximum (private, via a money chart) → it uses the 2.5 step and falls back to 4 when everything is zero
+
+  Tests:    10 passed (20 assertions)
+  Duration: 0.36s
+```
+
+**The complete suite** (`php artisan test`): **1515 passed, 0 failed, 0 errors, 0 skipped** (5268 assertions). Before the fix it was 1514 passed and 1 failed (5266 assertions). The two extra assertions are the two checks in the previously failing test, which can now run to the end.
 
 ## 5. Group 1 regression check
 
@@ -235,7 +340,9 @@ After the Group 2 tests were added, each of the 52 Group 1 test files was run ag
 | 51 | `tests/Unit/Enums/TransactionCategoryTest.php` | 2 passed (31 assertions) | 2 passed (31 assertions) | ✅ |
 | 52 | `tests/Unit/Enums/UserRoleTest.php` | 28 passed (29 assertions) | 28 passed (29 assertions) | ✅ |
 
-**52 of 52 Group 1 files** give the same result as before, with no failures. File dates confirm that no Group 1 test file, no other existing test file and nothing in `app/`, `routes/`, `resources/`, `config/`, `bootstrap/` or `database/` was modified during Group 2.
+In the latest full-suite run, the Group 1 files contributed **691 test runs, of which 691 passed** and 0 failed.
+
+**52 of 52 Group 1 files** give the same result as before, with no failures. File dates confirm that no Group 1 test file, no other existing test file and nothing in `app/`, `routes/`, `resources/`, `config/`, `bootstrap/` or `database/` was modified during Group 2, apart from the approved one-line fix in `app/View/Components/Chart/Columns.php` (section 4.3). The per-file runs in this table were made after that fix.
 
 ## 6. Test files and commands
 
@@ -243,7 +350,7 @@ Each file was run on its own with the command shown; *Individual run* is the rea
 
 | # | Test file | Test class | Application class tested | Tests | Command | Individual run | Result |
 |---:|---|---|---|---:|---|---|---|
-| 1 | `tests/Unit/View/Components/Chart/ColumnsTest.php` | `Tests\Unit\View\Components\Chart\ColumnsTest` | `View\Components\Chart\Columns` | 10 | `php artisan test tests/Unit/View/Components/Chart/ColumnsTest.php` | 1 failed, 9 passed (18 assertions) | ⚠️ 1 ERROR |
+| 1 | `tests/Unit/View/Components/Chart/ColumnsTest.php` | `Tests\Unit\View\Components\Chart\ColumnsTest` | `View\Components\Chart\Columns` | 10 | `php artisan test tests/Unit/View/Components/Chart/ColumnsTest.php` | 10 passed (20 assertions) | ✅ PASS |
 | 2 | `tests/Feature/Actions/Fortify/PasswordValidationRulesTest.php` | `Tests\Feature\Actions\Fortify\PasswordValidationRulesTest` | `Actions\Fortify\PasswordValidationRules` | 3 | `php artisan test tests/Feature/Actions/Fortify/PasswordValidationRulesTest.php` | 3 passed (5 assertions) | ✅ PASS |
 | 3 | `tests/Feature/Http/Controllers/Admin/AdministratorControllerStoreUpdateTest.php` | `Tests\Feature\Http\Controllers\Admin\AdministratorControllerStoreUpdateTest` | `Http\Controllers\Admin\AdministratorController` | 4 | `php artisan test tests/Feature/Http/Controllers/Admin/AdministratorControllerStoreUpdateTest.php` | 4 passed (15 assertions) | ✅ PASS |
 | 4 | `tests/Feature/Http/Controllers/Admin/AdministratorStatusControllerTest.php` | `Tests\Feature\Http\Controllers\Admin\AdministratorStatusControllerTest` | `Http\Controllers\Admin\AdministratorStatusController` | 3 | `php artisan test tests/Feature/Http/Controllers/Admin/AdministratorStatusControllerTest.php` | 3 passed (9 assertions) | ✅ PASS |
@@ -304,7 +411,7 @@ One table per test file. **Expected result** is the `// Expected:` comment writt
 | # | Test method | Application method | Expected result | Actual result | Status |
 |---:|---|---|---|---|---|
 | 1 | Columns::__construct → it lays out one group of bars per row, in order | `View\Components\Chart\Columns::__construct()` | the baseline sits at 212 (240 high minus a 28-pixel bottom margin) and there is one group per row, in order. | Passed (2 assertions) | ✅ PASS |
-| 2 | Columns::__construct → it still draws an axis when there is no data | `View\Components\Chart\Columns::__construct()` | no rows gives no bars, but the axis still shows five ticks from 0 to 4. | Error: TypeError: max(): Argument #1 ($value) must be of type array, int given | ⚠️ ERROR |
+| 2 | Columns::__construct → it still draws an axis when there is no data | `View\Components\Chart\Columns::__construct()` | no rows gives no bars, but the axis still shows five ticks from 0 to 4. | Passed (2 assertions) | ✅ PASS |
 | 3 | Columns::format → it formats counts with thousands separators | `View\Components\Chart\Columns::format()` | counts use thousands separators: 1234567 → "1,234,567". | Passed (1 assertion) | ✅ PASS |
 | 4 | Columns::format → it formats money in taka | `View\Components\Chart\Columns::format()` | a money chart shows the amount in Bangladeshi taka with two decimals ("BDT" and "1,500.00"). | Passed (2 assertions) | ✅ PASS |
 | 5 | Columns::layout (private, via the constructor) → it rounds the count axis up to a multiple of four | `View\Components\Chart\Columns::layout()` *(private, via the constructor)* | a largest count of 10 is rounded up to 12, so the ticks read 0, 3, 6, 9, 12 from bottom to top. | Passed (3 assertions) | ✅ PASS |
@@ -1240,7 +1347,7 @@ For 22 controller actions in Group 2, the project already had at least two tests
 | 147 | `TaskWorkflow::postUpdate()` | Service | 2 | 0 | ✅ PASS |
 | 148 | `TaskWorkflow::comment()` | Service | 2 | 0 | ✅ PASS |
 | 149 | `TaskWorkflow::peopleInvolved()` *(private)* | Service | 2 | 0 | ✅ PASS |
-| 150 | `Columns::__construct()` | View component | 2 | 0 | ⚠️ ERROR |
+| 150 | `Columns::__construct()` | View component | 2 | 0 | ✅ PASS |
 | 151 | `Columns::format()` | View component | 2 | 0 | ✅ PASS |
 | 152 | `Columns::layout()` *(private)* | View component | 2 | 0 | ✅ PASS |
 | 153 | `Columns::barPath()` *(private)* | View component | 2 | 0 | ✅ PASS |
@@ -1329,7 +1436,9 @@ While the tests were being written, some first versions failed because of mistak
 - `tests/Feature/View/Components/Workspace/SidebarTest.php`
 - `tests/Feature/View/Components/Workspace/TopbarTest.php`
 
-**Not changed:** application code, routes, views, configuration, `.env`, `php.ini`, the database and every existing test file (including all Group 1 files). No packages or extensions were installed, and no migrations or database commands were run.
+**Application code:** one approved line changed in `app/View/Components/Chart/Columns.php` (section 4.3).
+
+**Not changed:** any other application code, routes, views, configuration, `.env`, `php.ini`, the database and every existing test file (including all Group 1 files). No packages or extensions were installed, and no migrations or database commands were run.
 
 ---
 

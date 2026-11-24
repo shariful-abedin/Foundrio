@@ -77,7 +77,7 @@ class Columns extends Component
     {
         $plotHeight = $this->baseline - self::TOP;
         $plotWidth = self::WIDTH - self::LEFT - self::RIGHT;
-        $largest = max(0, ...collect($this->rows)->flatMap(fn (array $row) => collect($this->series)->map(fn (array $series) => (float) $row[$series['key']]))->all());
+        $largest = max([0, ...collect($this->rows)->flatMap(fn (array $row) => collect($this->series)->map(fn (array $series) => (float) $row[$series['key']]))->all()]);
         // Counts step in whole numbers: four ticks of at least 1 each.
         $max = $this->currency ? $this->niceMaximum($largest) : max(4, (int) ceil($largest / 4) * 4);
 
