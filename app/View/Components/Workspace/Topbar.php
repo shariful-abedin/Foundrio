@@ -24,9 +24,13 @@ class Topbar extends Component
         $this->unreadNotifications = $unreadNotifications ?? $user->unreadNotifications()->count();
     }
 
+    /**
+     * The dashboard of this workspace: the admin dashboard for super
+     * administrators and administrators, the employee dashboard otherwise.
+     */
     public function homeRoute(): string
     {
-        return $this->user->role->homeRoute();
+        return $this->user->hasAdministrativeRole() ? 'admin.dashboard' : $this->user->role->homeRoute();
     }
 
     /**

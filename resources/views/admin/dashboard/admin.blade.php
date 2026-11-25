@@ -5,9 +5,15 @@
 @section('content')
     <x-workspace.page-header eyebrow="Administration" :title="'Welcome, '.$user->name" description="Your employees, projects and the tasks you are responsible for.">
         <x-slot:actions>
-            <x-workspace.action :href="route('admin.employees.create')" icon="plus" variant="outline">Add employee</x-workspace.action>
-            <x-workspace.action :href="route('admin.projects.create')" icon="plus" variant="outline">New project</x-workspace.action>
-            <x-workspace.action :href="route('admin.tasks.create')" icon="plus">Assign task</x-workspace.action>
+            @can('createEmployee', \App\Models\User::class)
+                <x-workspace.action :href="route('admin.employees.create')" icon="plus" variant="outline">Add employee</x-workspace.action>
+            @endcan
+            @can('create', \App\Models\Project::class)
+                <x-workspace.action :href="route('admin.projects.create')" icon="plus" variant="outline">New project</x-workspace.action>
+            @endcan
+            @can('create', \App\Models\Task::class)
+                <x-workspace.action :href="route('admin.tasks.create')" icon="plus">Assign task</x-workspace.action>
+            @endcan
         </x-slot:actions>
     </x-workspace.page-header>
 
@@ -34,15 +40,17 @@
         </x-workspace.panel>
 
         <x-workspace.panel title="Team progress" class="xl:col-span-7">
-            <x-slot:actions>
-                <a href="{{ route('admin.reports.index') }}" class="link-arrow text-paper/70 transition-colors hover:text-paper">
-                    <span>Reports</span>
-                    <x-icon name="arrow-right" class="size-4 text-brass" />
-                </a>
-            </x-slot:actions>
+            @can('view-reports')
+                <x-slot:actions>
+                    <a href="{{ route('admin.reports.index') }}" class="link-arrow text-paper/70 transition-colors hover:text-paper">
+                        <span>Reports</span>
+                        <x-icon name="arrow-right" class="size-4 text-brass" />
+                    </a>
+                </x-slot:actions>
+            @endcan
 
             @if ($team->isEmpty())
-                <p class="text-sm text-paper/60">You do not manage any employees yet. <a href="{{ route('admin.employees.create') }}" class="text-brass underline-offset-4 hover:underline">Add an employee</a>.</p>
+                <p class="text-sm text-paper/60">You do not manage any employees yet.@can('createEmployee', \App\Models\User::class) <a href="{{ route('admin.employees.create') }}" class="text-brass underline-offset-4 hover:underline">Add an employee</a>.@endcan</p>
             @else
                 <ul class="grid gap-5">
                     @foreach ($team as $member)

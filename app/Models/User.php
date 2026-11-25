@@ -2,13 +2,17 @@
 
 namespace App\Models;
 
+use App\Enums\Permission;
 use App\Enums\UserRole;
+use App\Services\PermissionRegistry;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -29,6 +33,20 @@ class User extends Authenticatable
     use HasFactory, Notifiable, SoftDeletes, TwoFactorAuthenticatable;
 
     /**
+     * The security columns are always present, as in the database, so they
+     * can be read on any account instance (including one built in memory).
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'blocked_at' => null,
+        'blocked_until' => null,
+        'blocked_reason' => null,
+        'blocked_by' => null,
+        'sessions_revoked_at' => null,
+    ];
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -43,12 +61,75 @@ class User extends Authenticatable
             'password_changed_at' => 'datetime',
             'last_login_at' => 'datetime',
             'two_factor_confirmed_at' => 'datetime',
+            'blocked_at' => 'datetime',
+            'blocked_until' => 'datetime',
+            'sessions_revoked_at' => 'datetime',
         ];
+    }
+
+    /**
+     * The original Super Admin account (the first one ever created) cannot be
+     * deleted, demoted, deactivated or blocked by any code path that goes
+     * through the model.
+     */
+    protected static function booted(): void
+    {
+        static::updating(function (User $user): void {
+            if ($user->getOriginal('role') !== UserRole::SuperAdmin || ! $user->isOriginalSuperAdmin()) {
+                return;
+            }
+
+            $isDemoted = $user->isDirty('role') && $user->role !== UserRole::SuperAdmin;
+            $isDeactivated = $user->isDirty('is_active') && ! $user->is_active;
+            $isBlocked = $user->isDirty('blocked_at') && $user->blocked_at !== null;
+
+            if ($isDemoted || $isDeactivated || $isBlocked) {
+                throw new AuthorizationException(__('The original Super Admin account is protected and cannot be demoted, deactivated or blocked.'));
+            }
+        });
+
+        static::deleting(function (User $user): void {
+            if ($user->isOriginalSuperAdmin()) {
+                throw new AuthorizationException(__('The original Super Admin account is protected and cannot be deleted.'));
+            }
+        });
     }
 
     public function isSuperAdmin(): bool
     {
         return $this->role === UserRole::SuperAdmin;
+    }
+
+    /**
+     * Whether this is the first Super Admin account ever created (the lowest
+     * id, deleted accounts included), which is protected from deletion and
+     * privilege removal.
+     */
+    public function isOriginalSuperAdmin(): bool
+    {
+        if ($this->getKey() === null || ($this->role !== UserRole::SuperAdmin && $this->getOriginal('role') !== UserRole::SuperAdmin)) {
+            return false;
+        }
+
+        return (int) static::withTrashed()->where('role', UserRole::SuperAdmin)->min('id') === (int) $this->getKey();
+    }
+
+    /**
+     * Whether a Super Admin has blocked the account and the block has not
+     * expired yet.
+     */
+    public function isBlocked(): bool
+    {
+        return $this->blocked_at !== null && ($this->blocked_until === null || $this->blocked_until->isFuture());
+    }
+
+    /**
+     * Whether the role-level permission is granted to this user. Super
+     * administrators always have every permission.
+     */
+    public function hasPermission(Permission $permission): bool
+    {
+        return app(PermissionRegistry::class)->allows($this, $permission);
     }
 
     /**
@@ -213,6 +294,39 @@ class User extends Authenticatable
     public function activityLogs(): HasMany
     {
         return $this->hasMany(ActivityLog::class);
+    }
+
+    /**
+     * The Super Admin who blocked the account.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function blocker(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'blocked_by')->withTrashed();
+    }
+
+    /**
+     * Accounts under a block that has not expired.
+     *
+     * @param  Builder<User>  $query
+     */
+    #[Scope]
+    protected function blocked(Builder $query): void
+    {
+        $query->whereNotNull('blocked_at')
+            ->where(fn (Builder $query) => $query->whereNull('blocked_until')->orWhere('blocked_until', '>', now()));
+    }
+
+    /**
+     * Company staff: super administrators, administrators and employees.
+     *
+     * @param  Builder<User>  $query
+     */
+    #[Scope]
+    protected function staff(Builder $query): void
+    {
+        $query->whereIn('role', [UserRole::SuperAdmin, UserRole::Admin, UserRole::Employee]);
     }
 
     /**

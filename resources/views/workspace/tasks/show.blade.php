@@ -61,6 +61,7 @@
             </x-workspace.panel>
 
             <x-workspace.panel title="Work updates" id="updates">
+                @can('postUpdate', $task)
                 <form method="POST" action="{{ route('workspace.tasks.updates.store', $task) }}" enctype="multipart/form-data" class="grid gap-4" data-submit-state>
                     @csrf
                     <x-form.textarea tone="dark" name="notes" label="Post a work update" :value="old('notes')" maxlength="5000" class="min-h-28" placeholder="What you have done, what is left, anything blocking you…" />
@@ -84,6 +85,9 @@
 
                     <x-form.submit variant="primary" busy-label="Posting…" class="sm:w-auto sm:justify-self-start">Post update</x-form.submit>
                 </form>
+                @else
+                    <p class="text-sm text-paper/55">Posting work updates has been switched off for your role.</p>
+                @endcan
 
                 @if ($task->submissions->isEmpty())
                     <p class="mt-6 text-sm text-paper/55">No work updates yet.</p>
@@ -136,11 +140,15 @@
                     </ol>
                 @endif
 
+                @can('comment', $task)
                 <form method="POST" action="{{ route('workspace.tasks.comments.store', $task) }}" class="mt-6 grid gap-4 border-t border-paper/10 pt-6" data-submit-state>
                     @csrf
                     <x-form.textarea tone="dark" name="body" label="Add a comment" :value="old('body')" required maxlength="2000" class="min-h-24" />
                     <x-form.submit variant="primary" busy-label="Posting…" class="sm:w-auto sm:justify-self-start">Post comment</x-form.submit>
                 </form>
+                @else
+                    <p class="mt-6 border-t border-paper/10 pt-6 text-sm text-paper/55">Commenting has been switched off for your role.</p>
+                @endcan
             </x-workspace.panel>
 
             <x-workspace.panel title="History">
@@ -151,7 +159,7 @@
         <aside class="grid content-start gap-8 lg:col-span-4" aria-label="Task status and details">
             <x-workspace.panel title="Status">
                 @if ($statusOptions === [])
-                    <p class="text-sm leading-relaxed text-paper/65">This task has been approved and can no longer be changed.</p>
+                    <p class="text-sm leading-relaxed text-paper/65">{{ $statusLockedMessage ?? 'This task has been approved and can no longer be changed.' }}</p>
                 @else
                     <form method="POST" action="{{ route('workspace.tasks.status', $task) }}" class="grid gap-4" data-submit-state>
                         @csrf

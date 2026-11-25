@@ -22,11 +22,14 @@ enum AuditEvent: string
     case EmployeeDeactivated = 'employee.deactivated';
     case EmployeeActivated = 'employee.activated';
     case EmployeeDeleted = 'employee.deleted';
+    case EmployeeTransferred = 'employee.transferred';
 
     case AdminCreated = 'admin.created';
     case AdminUpdated = 'admin.updated';
     case AdminDeactivated = 'admin.deactivated';
     case AdminActivated = 'admin.activated';
+    case AdminDeleted = 'admin.deleted';
+    case AdminPasswordReset = 'admin.password_reset';
 
     case TaskCreated = 'task.created';
     case TaskUpdated = 'task.updated';
@@ -47,6 +50,10 @@ enum AuditEvent: string
     case ProjectDeleted = 'project.deleted';
     case ProjectTeamChanged = 'project.team_changed';
     case ProjectUpdatePosted = 'project.update_posted';
+    case ProjectApproved = 'project.approved';
+    case ProjectReassigned = 'project.reassigned';
+    case ProjectOverridden = 'project.overridden';
+    case ProjectClosed = 'project.closed';
 
     case TransactionRecorded = 'finance.transaction_recorded';
     case TransactionVoided = 'finance.transaction_voided';
@@ -59,6 +66,25 @@ enum AuditEvent: string
 
     case InquiryStatusChanged = 'inquiry.status_changed';
     case InquiryDeleted = 'inquiry.deleted';
+
+    case PermissionsUpdated = 'permission.updated';
+
+    case SettingsUpdated = 'settings.updated';
+    case MailSettingsUpdated = 'settings.mail_updated';
+    case MailTestSent = 'settings.mail_test_sent';
+
+    case SecurityRulesUpdated = 'security.rules_updated';
+    case AccountBlocked = 'security.account_blocked';
+    case AccountUnblocked = 'security.account_unblocked';
+    case SessionsRevoked = 'security.sessions_revoked';
+
+    case BackupCreated = 'backup.created';
+    case BackupUploaded = 'backup.uploaded';
+    case BackupDownloaded = 'backup.downloaded';
+    case BackupDeleted = 'backup.deleted';
+    case BackupRestored = 'backup.restored';
+
+    case ReportExported = 'report.exported';
 
     public function label(): string
     {
@@ -89,6 +115,34 @@ enum AuditEvent: string
             'finance' => 'Finance',
             'inquiry' => 'Inquiries',
         ];
+    }
+
+    /**
+     * Every event group, for the Super Admin audit log: the groups above plus
+     * the areas only the Super Admin panel writes to.
+     *
+     * @return array<string, string> group => label
+     */
+    public static function allGroupOptions(): array
+    {
+        return [
+            ...self::groupOptions(),
+            'permission' => 'Permissions',
+            'security' => 'Security controls',
+            'settings' => 'System settings',
+            'backup' => 'Backups',
+            'report' => 'Reports & exports',
+        ];
+    }
+
+    /**
+     * Events about sensitive Super Admin operations, highlighted in the
+     * audit log.
+     */
+    public function isSensitive(): bool
+    {
+        return in_array($this->group(), ['permission', 'security', 'settings', 'backup'], true)
+            || in_array($this, [self::AdminDeleted, self::AdminPasswordReset, self::EmployeeDeleted, self::ProjectDeleted, self::TransactionVoided], true);
     }
 
     public function isSecurityEvent(): bool

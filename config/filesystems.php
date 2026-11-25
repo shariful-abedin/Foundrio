@@ -38,6 +38,18 @@ return [
             'report' => false,
         ],
 
+        // Database backups made in the Super Admin panel. Outside the served
+        // local disk, never given a URL, and only reachable through the
+        // panel's authorized download action. Files are encrypted.
+        'backups' => [
+            'driver' => 'local',
+            'root' => storage_path('app/backups'),
+            'serve' => false,
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

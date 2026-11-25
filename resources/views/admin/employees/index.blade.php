@@ -12,7 +12,9 @@
         :description="$isSuperAdmin ? 'Every employee account, with their workload and performance.' : 'The employees you manage, with their workload and performance.'"
     >
         <x-slot:actions>
-            <x-workspace.action :href="route('admin.employees.create')" icon="plus">Add employee</x-workspace.action>
+            @can('createEmployee', \App\Models\User::class)
+                <x-workspace.action :href="route('admin.employees.create')" icon="plus">Add employee</x-workspace.action>
+            @endcan
         </x-slot:actions>
     </x-workspace.page-header>
 

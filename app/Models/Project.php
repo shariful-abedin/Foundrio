@@ -47,6 +47,7 @@ class Project extends Model
             'start_date' => 'date',
             'due_date' => 'date',
             'budget' => 'decimal:2',
+            'approved_at' => 'datetime',
             'area_sqft' => 'integer',
             'floors' => 'integer',
             'is_featured' => 'boolean',
@@ -93,6 +94,14 @@ class Project extends Model
         $total = (int) $this->tasks_count;
 
         return $total === 0 ? 0 : (int) floor(((int) $this->done_tasks_count / $total) * 100);
+    }
+
+    /**
+     * Whether a Super Admin has signed the project off.
+     */
+    public function isApproved(): bool
+    {
+        return $this->approved_at !== null;
     }
 
     public function isManagedBy(User $user): bool
@@ -173,6 +182,27 @@ class Project extends Model
     public function editor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'updated_by')->withTrashed();
+    }
+
+    /**
+     * The Super Admin who approved the project.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function approver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approved_by')->withTrashed();
+    }
+
+    /**
+     * Projects no Super Admin has approved yet, completed ones excepted.
+     *
+     * @param  Builder<Project>  $query
+     */
+    #[Scope]
+    protected function awaitingApproval(Builder $query): void
+    {
+        $query->whereNull('approved_at')->where('status', '!=', ProjectStatus::Completed);
     }
 
     /**

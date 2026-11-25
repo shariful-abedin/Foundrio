@@ -24,7 +24,9 @@
     <x-workspace.page-header class="mt-6" :eyebrow="$profile?->designation ?? 'Employee'" :title="$employee->name">
         <x-slot:actions>
             <x-admin.account-status :active="$employee->is_active" />
-            <x-workspace.action :href="route('admin.tasks.create', ['employee' => $employee->id])" icon="plus">Assign task</x-workspace.action>
+            @can('create', \App\Models\Task::class)
+                <x-workspace.action :href="route('admin.tasks.create', ['employee' => $employee->id])" icon="plus">Assign task</x-workspace.action>
+            @endcan
             @can('updateEmployee', $employee)
                 <x-workspace.action :href="route('admin.employees.edit', $employee)" icon="edit" variant="outline">Edit</x-workspace.action>
             @endcan

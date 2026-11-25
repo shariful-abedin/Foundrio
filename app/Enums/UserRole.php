@@ -9,8 +9,10 @@ use LogicException;
  * added here without changing the users table.
  *
  * Super administrators, administrators and employees are company staff and
- * sign in at /admin/login. Super administrator accounts can only be created
- * from the command line (`php artisan user:create --role=super_admin`).
+ * sign in at /admin/login. Super administrators work in their own panel
+ * (/super-admin) and may also use the admin panel. Super administrator
+ * accounts can only be created from the command line
+ * (`php artisan user:create --role=super_admin`).
  *
  * User is retired: the public user area has been removed and such accounts
  * can neither sign in nor be created. The value remains only so an existing
@@ -47,7 +49,8 @@ enum UserRole: string
     public function homeRoute(): string
     {
         return match ($this) {
-            self::SuperAdmin, self::Admin => 'admin.dashboard',
+            self::SuperAdmin => 'super-admin.dashboard',
+            self::Admin => 'admin.dashboard',
             self::Employee => 'employee.dashboard',
             self::User => 'admin.login',
         };
@@ -60,7 +63,8 @@ enum UserRole: string
     public function areaPath(): string
     {
         return match ($this) {
-            self::SuperAdmin, self::Admin => 'admin',
+            self::SuperAdmin => 'super-admin',
+            self::Admin => 'admin',
             self::Employee => 'employee',
             self::User => throw new LogicException('The retired User role has no area.'),
         };
@@ -76,14 +80,18 @@ enum UserRole: string
 
     /**
      * URL path prefixes this role may be returned to after signing in: its
-     * own area and the pages every staff role shares. None for the retired
-     * User role.
+     * own area and the pages every staff role shares (plus the admin panel,
+     * which super administrators also use). None for the retired User role.
      *
      * @return list<string>
      */
     public function workspacePaths(): array
     {
-        return $this->isStaff() ? [$this->areaPath(), self::SHARED_WORKSPACE_PATH] : [];
+        return match (true) {
+            $this === self::SuperAdmin => [$this->areaPath(), self::Admin->areaPath(), self::SHARED_WORKSPACE_PATH],
+            $this->isStaff() => [$this->areaPath(), self::SHARED_WORKSPACE_PATH],
+            default => [],
+        };
     }
 
     /**

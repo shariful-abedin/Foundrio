@@ -146,4 +146,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/tasks/{task}/updates', TaskUpdateController::class)->middleware('throttle:uploads')->name('tasks.updates.store');
         Route::get('/files/{attachment}', TaskAttachmentController::class)->name('files.show');
     });
+
+    // Super Admin panel: its own routes, controllers and views.
+    require __DIR__.'/super-admin.php';
 });

@@ -16,7 +16,7 @@ class StoreTaskCommentRequest extends FormRequest
      */
     public function authorize(): Response
     {
-        return Gate::inspect('view', $this->route('task'));
+        return Gate::inspect('comment', $this->route('task'));
     }
 
     /**

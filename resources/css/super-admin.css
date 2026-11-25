@@ -1,0 +1,400 @@
+/*
+|--------------------------------------------------------------------------
+| Super Admin panel
+|--------------------------------------------------------------------------
+| A separate stylesheet (its own Vite entry), so nothing here can change the
+| public site or the admin and employee panels, and their CSS cannot leak in.
+| Only the Super Admin views and the shared icon component are scanned.
+|
+| Design: soft, low-brightness off-white canvas with quiet colour fields,
+| frosted-glass surfaces, charcoal text and the Foundrio brass accent.
+| Inline style attributes are blocked by the Content-Security-Policy, so
+| every visual is a class; bar lengths use <progress> and SVG attributes.
+*/
+@import 'tailwindcss' source(none);
+
+@source '../views/layouts/super-admin.blade.php';
+@source '../views/super-admin';
+@source '../views/components/super-admin';
+@source '../views/components/icon.blade.php';
+@source '../../app/View/Components/SuperAdmin';
+
+@theme {
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+    /* Surfaces and text. Muted text (ink-3) keeps 4.5:1 on white and on glass. */
+    --color-canvas: #e8eaee;
+    --color-ink: #1b1e23;
+    --color-ink-2: #454b56;
+    --color-ink-3: #636a77;
+    --color-line: rgb(27 30 35 / 0.09);
+    --color-line-strong: rgb(27 30 35 / 0.16);
+
+    /* Foundrio brass, deepened for AA on light surfaces. */
+    --color-accent: #87652c;
+    --color-accent-strong: #6b4f22;
+    --color-accent-soft: #f2eadb;
+
+    /* Status: reserved for state, always shown with a label. */
+    --color-success: #0f7a4f;
+    --color-success-soft: #e1f3ea;
+    --color-warning: #9a5800;
+    --color-warning-soft: #fcefd9;
+    --color-danger: #b42318;
+    --color-danger-soft: #fde7e4;
+    --color-info: #1f5fbf;
+    --color-info-soft: #e4edfb;
+
+    /* Data series in fixed order (validated: scripts/validate_palette.js, light, surface #f6f7f9). */
+    --color-series-1: #2a78d6;
+    --color-series-2: #eb6834;
+    --color-series-3: #1baf7a;
+    --color-series-4: #eda100;
+
+    --shadow-glass: inset 0 1px 0 0 rgb(255 255 255 / 0.65), 0 1px 2px 0 rgb(22 27 38 / 0.04), 0 14px 34px -16px rgb(22 27 38 / 0.2);
+    --shadow-float: inset 0 1px 0 0 rgb(255 255 255 / 0.7), 0 24px 48px -20px rgb(22 27 38 / 0.32);
+    --shadow-button: 0 1px 2px 0 rgb(22 27 38 / 0.12), inset 0 1px 0 0 rgb(255 255 255 / 0.12);
+
+    --ease-soft: cubic-bezier(0.22, 0.7, 0.18, 1);
+
+    --animate-rise: rise 0.5s var(--ease-soft) both;
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        scroll-behavior: smooth;
+        scroll-padding-top: 5.5rem;
+    }
+
+    body {
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    /* Quiet colour fields behind the glass: what the blur has to work with. */
+    body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            radial-gradient(42rem 30rem at 8% -6%, rgb(196 170 120 / 0.28), transparent 70%),
+            radial-gradient(38rem 32rem at 100% 12%, rgb(120 150 205 / 0.22), transparent 70%),
+            radial-gradient(40rem 30rem at 55% 105%, rgb(130 190 170 / 0.18), transparent 70%),
+            linear-gradient(180deg, #eceef2 0%, #e5e8ec 100%);
+    }
+
+    ::selection {
+        background-color: rgb(135 101 44 / 0.2);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+}
+
+/* Frosted glass surfaces. */
+@utility glass {
+    background-color: rgb(255 255 255 / 0.62);
+    border: 1px solid rgb(255 255 255 / 0.75);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+
+@utility glass-strong {
+    background-color: rgb(255 255 255 / 0.82);
+    border: 1px solid rgb(255 255 255 / 0.85);
+    box-shadow: var(--shadow-float);
+    backdrop-filter: blur(26px) saturate(170%);
+    -webkit-backdrop-filter: blur(26px) saturate(170%);
+}
+
+@utility glass-subtle {
+    background-color: rgb(255 255 255 / 0.4);
+    border: 1px solid rgb(255 255 255 / 0.6);
+}
+
+@layer components {
+    .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -4rem;
+        z-index: 100;
+        padding: 0.6rem 1rem;
+        border-radius: 0.75rem;
+        background: var(--color-ink);
+        color: #fff;
+        font-size: 0.875rem;
+        transition: top 0.2s var(--ease-soft);
+    }
+
+    .skip-link:focus {
+        top: 1rem;
+    }
+
+    /* Tables */
+    .sa-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.875rem;
+    }
+
+    .sa-table thead th {
+        position: sticky;
+        top: 0;
+        padding: 0.7rem 1rem;
+        background: rgb(246 247 249 / 0.9);
+        border-bottom: 1px solid var(--color-line);
+        color: var(--color-ink-3);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-align: left;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .sa-table tbody td {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--color-line);
+        vertical-align: middle;
+    }
+
+    .sa-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .sa-table tbody tr {
+        transition: background-color 0.2s var(--ease-soft);
+    }
+
+    .sa-table tbody tr:hover {
+        background-color: rgb(255 255 255 / 0.55);
+    }
+
+    .sa-table .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Native progress bars: CSP-safe lengths. */
+    .sa-meter {
+        display: block;
+        width: 100%;
+        height: 0.45rem;
+        appearance: none;
+        overflow: hidden;
+        border: 0;
+        border-radius: 9999px;
+        background-color: rgb(27 30 35 / 0.08);
+        color: var(--color-series-1);
+    }
+
+    .sa-meter::-webkit-progress-bar {
+        border-radius: 9999px;
+        background-color: rgb(27 30 35 / 0.08);
+    }
+
+    .sa-meter::-webkit-progress-value {
+        border-radius: 9999px;
+        background-color: currentColor;
+        transition: width 0.6s var(--ease-soft);
+    }
+
+    .sa-meter::-moz-progress-bar {
+        border-radius: 9999px;
+        background-color: currentColor;
+    }
+
+    .sa-meter-success {
+        color: var(--color-success);
+    }
+
+    .sa-meter-warning {
+        color: #d98a00;
+    }
+
+    .sa-meter-danger {
+        color: var(--color-danger);
+    }
+
+    .sa-meter-accent {
+        color: var(--color-accent);
+    }
+
+    .sa-meter-series-2 {
+        color: var(--color-series-2);
+    }
+
+    /* Charts */
+    .sa-chart-point {
+        cursor: default;
+        outline: none;
+    }
+
+    .sa-chart-point .sa-chart-guide,
+    .sa-chart-point .sa-chart-dot {
+        opacity: 0;
+        transition: opacity 0.15s var(--ease-soft);
+    }
+
+    .sa-chart-point:hover .sa-chart-guide,
+    .sa-chart-point:focus-visible .sa-chart-guide,
+    .sa-chart-point:hover .sa-chart-dot,
+    .sa-chart-point:focus-visible .sa-chart-dot {
+        opacity: 1;
+    }
+
+    .sa-chart-point:focus-visible .sa-chart-hit {
+        stroke: var(--color-accent);
+        stroke-width: 1.5;
+    }
+
+    .sa-chart-bar {
+        transition: opacity 0.15s var(--ease-soft);
+    }
+
+    .sa-chart-point:hover .sa-chart-bar,
+    .sa-chart-point:focus-visible .sa-chart-bar {
+        opacity: 0.82;
+    }
+
+    .chart-tooltip {
+        position: fixed;
+        z-index: 60;
+        max-width: 18rem;
+        padding: 0.55rem 0.75rem;
+        border: 1px solid rgb(255 255 255 / 0.8);
+        border-radius: 0.75rem;
+        background-color: rgb(255 255 255 / 0.92);
+        color: var(--color-ink);
+        font-size: 0.8125rem;
+        line-height: 1.45;
+        pointer-events: none;
+        box-shadow: var(--shadow-float);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Sidebar on small screens: hidden until opened with the menu button. */
+    @media (width < 64rem) {
+        [data-sa-sidebar] {
+            transform: translateX(-105%);
+            transition: transform 0.3s var(--ease-soft);
+        }
+
+        /* :target keeps the menu link working without JavaScript. */
+        [data-sa-sidebar][data-open],
+        [data-sa-sidebar]:target {
+            transform: none;
+        }
+    }
+
+    /* Disclosure markers */
+    details > summary {
+        list-style: none;
+    }
+
+    details > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    details[open] > summary .sa-chevron {
+        transform: rotate(180deg);
+    }
+
+    /* Toggle switch (a styled checkbox). */
+    .sa-switch {
+        position: relative;
+        display: inline-flex;
+        width: 2.5rem;
+        height: 1.45rem;
+        flex-shrink: 0;
+        appearance: none;
+        cursor: pointer;
+        border-radius: 9999px;
+        background-color: rgb(27 30 35 / 0.16);
+        transition: background-color 0.2s var(--ease-soft);
+    }
+
+    .sa-switch::after {
+        content: '';
+        position: absolute;
+        top: 0.175rem;
+        left: 0.175rem;
+        width: 1.1rem;
+        height: 1.1rem;
+        border-radius: 9999px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgb(22 27 38 / 0.25);
+        transition: transform 0.2s var(--ease-soft);
+    }
+
+    .sa-switch:checked {
+        background-color: var(--color-accent);
+    }
+
+    .sa-switch:checked::after {
+        transform: translateX(1.05rem);
+    }
+
+    .sa-switch:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}
+
+@media print {
+    body::before,
+    [data-sa-sidebar],
+    [data-sa-topbar] {
+        display: none !important;
+    }
+
+    .glass,
+    .glass-strong {
+        background: #fff;
+        box-shadow: none;
+        backdrop-filter: none;
+    }
+}

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\AuditEvent;
+use App\Enums\Department;
 use App\Enums\UserRole;
 use App\Models\EmployeeProfile;
 use App\Models\User;
@@ -74,6 +75,58 @@ class EmployeeAccounts
         });
 
         $this->logger->log(AuditEvent::EmployeeUpdated, "Updated employee account of {$employee->name}", $employee, actor: $actor);
+    }
+
+    /**
+     * Move the employee to another managing administrator (or none) and,
+     * optionally, another department. Used by the Super Admin panel, where
+     * it can override an administrator's arrangement. Returns the changes.
+     *
+     * @return array<string, array{from: string|null, to: string|null}>
+     */
+    public function transfer(User $actor, User $employee, ?User $manager, ?Department $department, string $reason): array
+    {
+        // An employee without a staff profile gets one; the department is
+        // then required by the request (TransferEmployeeRequest).
+        $employeeProfile = $employee->employeeProfile()->with('manager')->firstOrNew();
+        $employeeProfile->employee_code ??= EmployeeProfile::codeFor($employee);
+        $employeeProfile->designation ??= 'Employee';
+
+        $changes = [];
+
+        if ($employeeProfile->managed_by !== $manager?->id) {
+            $changes['manager'] = ['from' => $employeeProfile->manager?->name, 'to' => $manager?->name];
+            $employeeProfile->managed_by = $manager?->id;
+        }
+
+        if ($department !== null && $employeeProfile->department !== $department) {
+            $changes['department'] = ['from' => $employeeProfile->department?->label(), 'to' => $department->label()];
+            $employeeProfile->department = $department;
+        }
+
+        if ($changes === []) {
+            return [];
+        }
+
+        $employeeProfile->save();
+
+        $this->logger->log(AuditEvent::EmployeeTransferred, "Transferred employee {$employee->name}", $employee, [
+            'changes' => $changes,
+            'reason' => $reason,
+        ], $actor);
+
+        return $changes;
+    }
+
+    /**
+     * Remove (soft delete) the account: the employee can no longer sign in,
+     * and their tasks and history stay on record.
+     */
+    public function delete(User $actor, User $employee): void
+    {
+        $employee->delete();
+
+        $this->logger->log(AuditEvent::EmployeeDeleted, "Deleted employee account of {$employee->name}", $employee, ['email' => $employee->email], $actor);
     }
 
     /**

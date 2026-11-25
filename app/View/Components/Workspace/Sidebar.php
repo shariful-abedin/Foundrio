@@ -63,11 +63,22 @@ class Sidebar extends Component
             $people[] = ['label' => 'Administrators', 'route' => 'admin.admins.index', 'active' => 'admin.admins.*', 'icon' => 'shield'];
         }
 
+        $overview = [
+            ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'icon' => 'grid'],
+        ];
+
+        // Reports can be switched off for administrators (Role & Permission Management).
+        if ($user->can('view-reports')) {
+            $overview[] = ['label' => 'Reports', 'route' => 'admin.reports.index', 'active' => 'admin.reports.*', 'icon' => 'chart'];
+        }
+
+        // Super administrators work in their own panel; this is their way back to it.
+        if ($user->isSuperAdmin()) {
+            array_unshift($overview, ['label' => 'Super Admin panel', 'route' => 'super-admin.dashboard', 'active' => 'super-admin.*', 'icon' => 'shield']);
+        }
+
         $sections = [
-            ['label' => 'Overview', 'items' => [
-                ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'icon' => 'grid'],
-                ['label' => 'Reports', 'route' => 'admin.reports.index', 'active' => 'admin.reports.*', 'icon' => 'chart'],
-            ]],
+            ['label' => 'Overview', 'items' => $overview],
             ['label' => 'Work', 'items' => [
                 ['label' => 'Project inquiries', 'route' => 'admin.inquiries.index', 'active' => 'admin.inquiries.*', 'icon' => 'consult', 'badge' => $this->unreadInquiries()],
                 ['label' => 'Projects', 'route' => 'admin.projects.index', 'active' => 'admin.projects.*', 'icon' => 'folder'],
@@ -96,9 +107,13 @@ class Sidebar extends Component
         return Inquiry::query()->quoteRequests()->whereNull('read_at')->count();
     }
 
+    /**
+     * The dashboard of this workspace: the admin dashboard for super
+     * administrators and administrators, the employee dashboard otherwise.
+     */
     public function homeRoute(): string
     {
-        return $this->user->role->homeRoute();
+        return $this->user->hasAdministrativeRole() ? 'admin.dashboard' : $this->user->role->homeRoute();
     }
 
     /**

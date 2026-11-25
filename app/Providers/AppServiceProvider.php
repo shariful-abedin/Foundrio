@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Enums\Permission;
 use App\Models\ActivityLog;
 use App\Models\EmployeeProfile;
 use App\Models\FinancialTransaction;
@@ -129,7 +130,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('access-admin-panel', fn (User $user): bool => $user->hasAdministrativeRole() && $user->is_active);
         Gate::define('access-employee-panel', fn (User $user): bool => $user->isEmployee() && $user->is_active);
         Gate::define('manage-website-content', fn (User $user): bool => $user->hasAdministrativeRole());
-        Gate::define('view-reports', fn (User $user): bool => $user->hasAdministrativeRole());
+        // A Super Admin can switch reports off for administrators (App\Enums\Permission).
+        Gate::define('view-reports', fn (User $user): bool => $user->hasAdministrativeRole() && $user->hasPermission(Permission::ReportsView));
         Gate::define('view-company-finances', fn (User $user): bool => $user->isSuperAdmin());
         Gate::define('view-audit-log', fn (User $user): bool => $user->isSuperAdmin());
     }

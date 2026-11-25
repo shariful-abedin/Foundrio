@@ -12,7 +12,9 @@
         :description="$isSuperAdmin ? 'Every company project, its responsible administrator and its progress.' : 'The projects you are responsible for and their progress.'"
     >
         <x-slot:actions>
-            <x-workspace.action :href="route('admin.projects.create')" icon="plus">New project</x-workspace.action>
+            @can('create', \App\Models\Project::class)
+                <x-workspace.action :href="route('admin.projects.create')" icon="plus">New project</x-workspace.action>
+            @endcan
         </x-slot:actions>
     </x-workspace.page-header>
 

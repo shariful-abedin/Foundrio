@@ -32,7 +32,7 @@ class StoreTaskUpdateRequest extends FormRequest
      */
     public function authorize(): Response
     {
-        return Gate::inspect('view', $this->route('task'));
+        return Gate::inspect('postUpdate', $this->route('task'));
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use App\Enums\AuditEvent;
+use App\Http\Middleware\EnsureAccountIsActive;
 use App\Models\User;
 use App\Services\ActivityLogger;
 use Illuminate\Auth\Events\Failed;
@@ -32,6 +33,11 @@ class RecordAuthenticationActivity
             'last_login_at' => now(),
             'last_login_ip' => request()->ip(),
         ])->saveQuietly();
+
+        // Lets a Super Admin's "force logout" end sessions that began before it.
+        if (request()->hasSession()) {
+            request()->session()->put(EnsureAccountIsActive::SIGNED_IN_AT, now()->getTimestamp());
+        }
 
         $this->logger->log(AuditEvent::Login, 'Signed in', $event->user, actor: $event->user);
     }

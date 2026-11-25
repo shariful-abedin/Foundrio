@@ -78,6 +78,7 @@
         </div>
 
         <aside class="grid grid-cols-1 content-start gap-8 xl:col-span-4" aria-label="Manage this inquiry">
+            @can('update', $inquiry)
             <section class="rounded-xl border border-paper/10 bg-charcoal p-6 shadow-card" aria-labelledby="status-title">
                 <h2 id="status-title" class="text-base font-semibold text-paper">Inquiry status</h2>
                 <form method="POST" action="{{ route('admin.inquiries.status', $inquiry) }}" class="mt-5 grid gap-4" data-submit-state>
@@ -96,6 +97,7 @@
                     <x-form.submit variant="primary" busy-label="Saving…">Update status</x-form.submit>
                 </form>
             </section>
+            @endcan
 
             <section class="rounded-xl border border-paper/10 bg-charcoal p-6 shadow-card" aria-labelledby="record-title">
                 <h2 id="record-title" class="text-base font-semibold text-paper">Record</h2>
@@ -115,6 +117,7 @@
                 </dl>
             </section>
 
+            @can('delete', $inquiry)
             <section class="rounded-xl border border-red-400/30 bg-red-500/5 p-6" aria-labelledby="delete-title">
                 <h2 id="delete-title" class="text-base font-semibold text-red-200">Delete inquiry</h2>
                 <p class="mt-3 text-sm leading-relaxed text-paper/65">The inquiry will be removed from the admin panel. This cannot be undone from here.</p>
@@ -143,6 +146,7 @@
                     <x-form.submit variant="danger" busy-label="Deleting…">Delete inquiry</x-form.submit>
                 </form>
             </section>
+            @endcan
         </aside>
     </div>
 @endsection

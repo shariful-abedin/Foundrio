@@ -7,6 +7,7 @@ use App\Http\Requests\Workspace\StoreTaskUpdateRequest;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Gate;
 
 /**
  * The task page is shared by the admin panel and the employee area; what a
@@ -30,12 +31,19 @@ trait RendersTaskPage
                 ->limit(25),
         ]);
 
+        // Status changes can be switched off for a role (Role & Permission
+        // Management); the policy's message then explains why.
+        $statusDecision = Gate::forUser($viewer)->inspect('changeStatus', $task);
+
         return view('workspace.tasks.show', [
             'task' => $task,
             'viewer' => $viewer,
-            'statusOptions' => collect($task->status->allowedTransitionsFor($viewer->role))
-                ->mapWithKeys(fn ($status): array => [$status->value => $status->label()])
-                ->all(),
+            'statusOptions' => $statusDecision->allowed()
+                ? collect($task->status->allowedTransitionsFor($viewer->role))
+                    ->mapWithKeys(fn ($status): array => [$status->value => $status->label()])
+                    ->all()
+                : [],
+            'statusLockedMessage' => $statusDecision->allowed() ? null : $statusDecision->message(),
             'allowedExtensions' => StoreTaskUpdateRequest::ALLOWED_EXTENSIONS,
             'maxFiles' => StoreTaskUpdateRequest::MAX_FILES,
         ]);

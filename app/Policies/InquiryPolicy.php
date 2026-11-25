@@ -2,13 +2,15 @@
 
 namespace App\Policies;
 
+use App\Enums\Permission;
 use App\Models\Inquiry;
 use App\Models\User;
 
 /**
  * Inquiries hold clients' personal details, so only administrators and super
  * administrators may see or manage them. Visitors create inquiries through
- * the public form, which needs no account.
+ * the public form, which needs no account. A Super Admin can revoke managing
+ * (updating and deleting) inquiries from administrators.
  */
 class InquiryPolicy
 {
@@ -33,7 +35,7 @@ class InquiryPolicy
      */
     public function update(User $user, Inquiry $inquiry): bool
     {
-        return $user->hasAdministrativeRole();
+        return $user->hasAdministrativeRole() && $user->hasPermission(Permission::InquiriesManage);
     }
 
     /**
@@ -41,6 +43,6 @@ class InquiryPolicy
      */
     public function delete(User $user, Inquiry $inquiry): bool
     {
-        return $user->hasAdministrativeRole();
+        return $user->hasAdministrativeRole() && $user->hasPermission(Permission::InquiriesManage);
     }
 }

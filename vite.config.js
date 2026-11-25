@@ -6,7 +6,14 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/portal.js'],
+            input: [
+                'resources/css/app.css',
+                'resources/js/app.js',
+                'resources/js/portal.js',
+                // The Super Admin panel has its own stylesheet and script.
+                'resources/css/super-admin.css',
+                'resources/js/super-admin.js',
+            ],  
             refresh: true,
             // Fonts are downloaded at build time and served from /build, so
             // visitors never make requests to a third-party font CDN.

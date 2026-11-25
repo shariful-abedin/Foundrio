@@ -25,7 +25,9 @@
     <x-workspace.page-header class="mt-6" :eyebrow="'Project '.$project->reference()" :title="$project->name" :description="$project->summary">
         <x-slot:actions>
             <x-admin.status-badge :status="$project->status" />
-            <x-workspace.action :href="route('admin.tasks.create', ['project' => $project->id])" icon="plus">Add task</x-workspace.action>
+            @can('create', \App\Models\Task::class)
+                <x-workspace.action :href="route('admin.tasks.create', ['project' => $project->id])" icon="plus">Add task</x-workspace.action>
+            @endcan
             @can('update', $project)
                 <x-workspace.action :href="route('admin.projects.edit', $project)" icon="edit" variant="outline">Edit</x-workspace.action>
             @endcan
@@ -51,7 +53,9 @@
                 <h2 id="tasks-title" class="font-display text-xl font-semibold tracking-tight">Tasks</h2>
                 @if ($tasks->isEmpty())
                     <x-workspace.empty icon="tasks" title="No tasks in this project yet" class="mt-6">
-                        <a href="{{ route('admin.tasks.create', ['project' => $project->id]) }}" class="text-brass underline-offset-4 hover:underline">Assign the first task</a>
+                        @can('create', \App\Models\Task::class)
+                            <a href="{{ route('admin.tasks.create', ['project' => $project->id]) }}" class="text-brass underline-offset-4 hover:underline">Assign the first task</a>
+                        @endcan
                     </x-workspace.empty>
                 @else
                     <x-workspace.task-table :tasks="$tasks" route="admin.tasks.show" caption="Tasks in this project" class="mt-6" />

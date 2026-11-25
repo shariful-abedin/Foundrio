@@ -11,7 +11,9 @@
         :description="auth()->user()->isSuperAdmin() ? 'Every task in the company. Open work comes first, nearest deadline first.' : 'Tasks you are responsible for. Open work comes first, nearest deadline first.'"
     >
         <x-slot:actions>
-            <x-workspace.action :href="route('admin.tasks.create')" icon="plus">Assign task</x-workspace.action>
+            @can('create', \App\Models\Task::class)
+                <x-workspace.action :href="route('admin.tasks.create')" icon="plus">Assign task</x-workspace.action>
+            @endcan
         </x-slot:actions>
     </x-workspace.page-header>
 

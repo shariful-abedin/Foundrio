@@ -3,6 +3,7 @@
 namespace App\Services\Auth;
 
 use App\Models\User;
+use App\Services\SystemSettings;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Cache\RateLimiter;
 use Illuminate\Http\Request;
@@ -18,7 +19,8 @@ use Symfony\Component\HttpFoundation\Response;
  * Each email address gets MAX_FAILED_ATTEMPTS attempts in a window of
  * DECAY_SECONDS that starts with its first failed attempt. Once they are used
  * up, further attempts are refused before any password is checked, until the
- * window ends. A successful login clears the count, and so does
+ * window ends. A Super Admin can change both limits (login rules, stored by
+ * App\Services\SystemSettings); the constants are the defaults. A successful login clears the count, and so does
  * clearFailedAttempts() once the owner has proved control of the address.
  *
  * The count is kept server-side by Laravel's rate limiter (in the cache),
@@ -35,6 +37,7 @@ class AuthenticationProxy implements AuthenticationService
     public function __construct(
         private RealAuthenticationService $realService,
         private RateLimiter $limiter,
+        private ?SystemSettings $settings = null,
     ) {}
 
     public function authenticate(Request $request): ?User
@@ -43,7 +46,7 @@ class AuthenticationProxy implements AuthenticationService
 
         // The attempt is counted before the password is checked, so a burst of
         // parallel requests cannot all get in under the limit.
-        if ($this->limiter->hit($key, self::DECAY_SECONDS) > self::MAX_FAILED_ATTEMPTS) {
+        if ($this->limiter->hit($key, $this->decaySeconds()) > $this->maxFailedAttempts()) {
             $this->refuse($request, $key);
         }
 
@@ -68,6 +71,24 @@ class AuthenticationProxy implements AuthenticationService
     public function clearFailedAttempts(string $email): void
     {
         $this->limiter->clear($this->throttleKeyFor($email));
+    }
+
+    /**
+     * Failed attempts allowed per window: the login rule a Super Admin set,
+     * or MAX_FAILED_ATTEMPTS.
+     */
+    public function maxFailedAttempts(): int
+    {
+        return $this->settings?->maxFailedAttempts() ?? self::MAX_FAILED_ATTEMPTS;
+    }
+
+    /**
+     * Length of the lockout window in seconds: the login rule a Super Admin
+     * set, or DECAY_SECONDS.
+     */
+    public function decaySeconds(): int
+    {
+        return $this->settings?->lockoutSeconds() ?? self::DECAY_SECONDS;
     }
 
     private function throttleKey(Request $request): string

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\ConfirmRecentPassword;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsurePasswordIsChanged;
 use App\Http\Middleware\EnsureUserHasRole;
@@ -42,6 +43,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
             'password.changed' => EnsurePasswordIsChanged::class,
+            'super-admin.confirm' => ConfirmRecentPassword::class,
         ]);
 
         // Only staff have accounts, so guests reaching any signed-in page are

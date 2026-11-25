@@ -28,7 +28,9 @@ class RealAuthenticationService implements AuthenticationService
             return null;
         }
 
-        if (! $user->is_active || ! Hash::check($request->string('password')->toString(), $user->password)) {
+        // A deactivated account, or one a Super Admin has blocked, gets the
+        // same generic failure as a wrong password.
+        if (! $user->is_active || $user->isBlocked() || ! Hash::check($request->string('password')->toString(), $user->password)) {
             return null;
         }
 
