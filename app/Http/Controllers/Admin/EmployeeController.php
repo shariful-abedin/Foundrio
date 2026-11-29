@@ -9,6 +9,7 @@ use App\Http\Requests\Admin\DestroyEmployeeRequest;
 use App\Http\Requests\Admin\StoreEmployeeRequest;
 use App\Http\Requests\Admin\UpdateEmployeeRequest;
 use App\Models\ActivityLog;
+use App\Models\Designation;
 use App\Models\Task;
 use App\Models\User;
 use App\Services\ActivityLogger;
@@ -80,6 +81,7 @@ class EmployeeController extends Controller
 
         return view('admin.employees.create', [
             'departments' => Department::options(),
+            'designations' => Designation::groupedOptions(),
             'managers' => $this->managerOptions($request->user()),
         ]);
     }
@@ -123,6 +125,7 @@ class EmployeeController extends Controller
         return view('admin.employees.edit', [
             'employee' => $employee->load('employeeProfile'),
             'departments' => Department::options(),
+            'designations' => Designation::groupedOptions($employee->employeeProfile?->designation),
             'managers' => $this->managerOptions($request->user()),
         ]);
     }

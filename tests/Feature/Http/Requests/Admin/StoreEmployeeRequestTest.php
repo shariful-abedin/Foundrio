@@ -81,6 +81,21 @@ describe('StoreEmployeeRequest::profileRules (protected, via rules)', function (
         expect($result->errors)->toHaveKeys(['phone', 'joined_on', 'department']);
     });
 
+    // Expected: a title from the designation list passes; anything typed by hand is refused.
+    it('accepts only a designation from the list', function (string $designation, bool $passes) {
+        $result = $this->submitFormRequest(StoreEmployeeRequest::class, newEmployeeForm(['designation' => $designation]), User::factory()->admin()->create());
+
+        expect($result->passed())->toBe($passes);
+
+        if (! $passes) {
+            expect($result->error('designation'))->toBe('Choose a designation from the list.');
+        }
+    })->with([
+        'a listed title' => ['Quantity Surveyor', true],
+        'a title that is not listed' => ['Chief Wizard', false],
+        'a listed title in the wrong case' => ['site engineer', false],
+    ]);
+
     // Expected: a super admin may choose an active administrator as manager, but not a deactivated one.
     it('lets the super administrator choose only an active administrator as manager', function () {
         $superAdmin = User::factory()->superAdmin()->create();

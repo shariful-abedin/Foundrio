@@ -5,9 +5,9 @@
         <x-icon name="arrow-left" class="size-4" />{{ $employee->name }}
     </a>
 
-    <x-super-admin.page-header class="mt-4" eyebrow="Employee" title="Edit details" description="Your changes override the administrator’s. The password is never changed here." />
+    <x-super-admin.page-header class="mt-4" title="Edit details" description="Your changes override the administrator’s. The password is never changed here." />
 
-    <form method="POST" action="{{ route('super-admin.employees.update', $employee) }}" class="mt-8 grid max-w-4xl gap-6" data-submit-state>
+    <form method="POST" action="{{ route('super-admin.employees.update', $employee) }}" class="mt-4 grid max-w-4xl gap-4" data-submit-state>
         @csrf
         @method('PUT')
         @include('super-admin.employees.partials.form', ['employee' => $employee])

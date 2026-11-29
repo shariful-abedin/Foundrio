@@ -42,6 +42,22 @@ class UpdateEmployeeRequest extends StoreEmployeeRequest
     }
 
     /**
+     * Every managed designation plus the employee's current title, so a
+     * title that is not on the list (e.g. "Employee", given automatically on
+     * a transfer) can be kept while other details change.
+     *
+     * @return list<string>
+     */
+    protected function allowedDesignations(): array
+    {
+        /** @var User $employee */
+        $employee = $this->route('employee');
+        $current = $employee->employeeProfile?->designation;
+
+        return array_values(array_unique([...parent::allowedDesignations(), ...($current !== null ? [$current] : [])]));
+    }
+
+    /**
      * The account fields to store. The password is left as it is.
      *
      * @return array{name: string, email: string}

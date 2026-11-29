@@ -190,14 +190,14 @@ describe('update', function () {
         $response = $this->actingAs(User::factory()->superAdmin()->create())->put(route('admin.employees.update', $employee), [
             'name' => 'Renamed Employee',
             'email' => $employee->email,
-            'designation' => 'Lead Architect',
+            'designation' => 'Principal Architect',
             'department' => 'architecture',
             'manager_id' => $newManager->id,
         ]);
 
         $response->assertRedirect(route('admin.employees.show', $employee));
         expect($employee->fresh())->name->toBe('Renamed Employee')
-            ->and($employee->employeeProfile->fresh())->designation->toBe('Lead Architect')->managed_by->toBe($newManager->id);
+            ->and($employee->employeeProfile->fresh())->designation->toBe('Principal Architect')->managed_by->toBe($newManager->id);
     });
 
     it('lets an administrator edit an employee they manage, keeping the password and the manager', function () {
@@ -349,5 +349,30 @@ describe('EmployeeController::create', function () {
     // Expected: the request is refused with HTTP 403 Forbidden.
     it('refuses employees', function () {
         $this->actingAs(User::factory()->employee()->create())->get(route('admin.employees.create'))->assertForbidden();
+    });
+
+    // Expected: both panels show designation as a dropdown grouped by department, not a text box.
+    it('offers the designation as a dropdown grouped by department', function (string $role, string $routeName) {
+        $this->actingAs(User::factory()->{$role}()->create())->get(route($routeName))
+            ->assertOk()
+            ->assertSee('<select', false)
+            ->assertSee('name="designation"', false)
+            ->assertSee('<optgroup label="Construction">', false)
+            ->assertSee('<option value="Site Engineer"', false)
+            ->assertDontSee('placeholder="e.g. Site Engineer"', false);
+    })->with([
+        'admin panel' => ['admin', 'admin.employees.create'],
+        'super admin panel' => ['superAdmin', 'super-admin.employees.create'],
+    ]);
+
+    // Expected: editing an employee with an unlisted title keeps that title selected.
+    it('keeps an unlisted designation selected when editing', function () {
+        $administrator = User::factory()->admin()->create();
+        $employee = User::factory()->managedBy($administrator)->create();
+        $employee->employeeProfile->update(['designation' => 'draftsman']);
+
+        $this->actingAs($administrator)->get(route('admin.employees.edit', $employee))
+            ->assertOk()
+            ->assertSeeInOrder(['<optgroup label="Current designation">', '<option value="draftsman" selected'], false);
     });
 });

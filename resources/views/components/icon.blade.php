@@ -123,6 +123,11 @@
             <circle cx="12" cy="8" r="4" />
             <path d="M4.5 21a7.5 7.5 0 0 1 15 0" />
             @break
+        @case('id-badge')
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <circle cx="9" cy="11" r="2" />
+            <path d="M5.8 16.2a3.6 3.6 0 0 1 6.4 0M14.5 10h4M14.5 13.5h3" />
+            @break
         @case('shield')
             <path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z" />
             <path d="m9 12 2 2 4-4" />

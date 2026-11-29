@@ -5,6 +5,7 @@ namespace App\Http\Requests\Admin;
 use App\Actions\Fortify\PasswordValidationRules;
 use App\Enums\Department;
 use App\Enums\UserRole;
+use App\Models\Designation;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -52,7 +53,7 @@ class StoreEmployeeRequest extends FormRequest
     protected function profileRules(): array
     {
         return [
-            'designation' => ['required', 'string', 'max:100'],
+            'designation' => ['required', 'string', 'max:100', Rule::in($this->allowedDesignations())],
             'department' => ['required', Rule::enum(Department::class)],
             'phone' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+()\-\s]+$/'],
             'joined_on' => ['nullable', 'date', 'before_or_equal:today'],
@@ -64,12 +65,23 @@ class StoreEmployeeRequest extends FormRequest
     }
 
     /**
+     * The titles the designation dropdown may send: every managed designation.
+     *
+     * @return list<string>
+     */
+    protected function allowedDesignations(): array
+    {
+        return Designation::names();
+    }
+
+    /**
      * @return array<string, string>
      */
     public function messages(): array
     {
         return [
             'email.unique' => __('An account with this email address already exists.'),
+            'designation.in' => __('Choose a designation from the list.'),
             'phone.regex' => __('Use only digits, spaces and the characters + ( ) -.'),
             'manager_id.exists' => __('Choose an active administrator.'),
             'manager_id.prohibited' => __('Employees you create are always managed by you.'),

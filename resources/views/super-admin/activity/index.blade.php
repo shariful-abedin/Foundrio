@@ -1,20 +1,20 @@
 @extends('layouts.super-admin', ['title' => 'Activity log'])
 
 @section('content')
-    <x-super-admin.page-header eyebrow="Governance" title="Activity log" description="The append-only audit trail: who did what, to which record, when and from where. Entries can never be edited or deleted.">
+    <x-super-admin.page-header title="Activity log">
         <x-slot:actions>
             <x-super-admin.button :href="route('super-admin.reports.export', array_filter(['report' => 'activity', 'format' => 'pdf', 'from' => $from, 'to' => $to]))" variant="secondary" icon="download">PDF</x-super-admin.button>
             <x-super-admin.button :href="route('super-admin.reports.export', array_filter(['report' => 'activity', 'format' => 'xlsx', 'from' => $from, 'to' => $to]))" variant="secondary" icon="download">Excel</x-super-admin.button>
         </x-slot:actions>
     </x-super-admin.page-header>
 
-    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <x-super-admin.stat label="Entries matching" :value="number_format($entries->total())" icon="clock" />
         <x-super-admin.stat label="Recorded today" :value="number_format($todayCount)" icon="calendar" tone="info" />
         <x-super-admin.stat label="Sensitive operations (30 days)" :value="number_format($sensitiveCount)" icon="lock" tone="accent" :href="route('super-admin.activity.index', ['sensitive' => 1])" />
     </div>
 
-    <x-super-admin.filters class="mt-6" :action="route('super-admin.activity.index')" :search="$search" search-placeholder="Search descriptions" :active="$search !== '' || $userId || $group || $from || $to || $sensitiveOnly">
+    <x-super-admin.filters class="mt-3" :action="route('super-admin.activity.index')" :search="$search" search-placeholder="Search descriptions" :active="$search !== '' || $userId || $group || $from || $to || $sensitiveOnly">
         <x-super-admin.select name="user" label="Staff member" compact :options="$staff" :selected="$userId" placeholder="Anyone" />
         <x-super-admin.select name="group" label="Area" compact :options="$groups" :selected="$group" placeholder="All areas" />
         <div class="grid gap-1.5"><label for="activity-from" class="sr-only">From</label><input id="activity-from" type="date" name="from" value="{{ $from }}" class="h-10 rounded-xl border border-line-strong bg-white/85 px-3 text-sm focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none"></div>
@@ -26,7 +26,7 @@
 
     <x-super-admin.card class="mt-4" :padded="false">
         @if ($entries->isEmpty())
-            <div class="p-6"><x-super-admin.empty title="No entries found" icon="clock">Try another filter or a wider period.</x-super-admin.empty></div>
+            <div class="p-4"><x-super-admin.empty title="No entries found" icon="clock">Try another filter or a wider period.</x-super-admin.empty></div>
         @else
             <div class="overflow-x-auto">
                 <table class="sa-table">
@@ -69,5 +69,5 @@
         @endif
     </x-super-admin.card>
 
-    <div class="mt-6">{{ $entries->links('super-admin.partials.pagination') }}</div>
+    <div class="mt-3">{{ $entries->links('super-admin.partials.pagination') }}</div>
 @endsection

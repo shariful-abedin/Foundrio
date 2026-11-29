@@ -8,6 +8,7 @@ use App\Http\Controllers\SuperAdmin\AdministratorStatusController;
 use App\Http\Controllers\SuperAdmin\BackupController;
 use App\Http\Controllers\SuperAdmin\CompanyLogoController;
 use App\Http\Controllers\SuperAdmin\DashboardController;
+use App\Http\Controllers\SuperAdmin\DesignationController;
 use App\Http\Controllers\SuperAdmin\EmployeeController;
 use App\Http\Controllers\SuperAdmin\EmployeeStatusController;
 use App\Http\Controllers\SuperAdmin\EmployeeTransferController;
@@ -54,6 +55,9 @@ Route::prefix('super-admin')->name('super-admin.')->middleware(['role:super_admi
     Route::patch('/admins/{administrator}/status', AdministratorStatusController::class)->name('admins.status');
     Route::put('/admins/{administrator}/password', AdministratorPasswordController::class)->middleware('super-admin.confirm')->name('admins.password');
     Route::delete('/admins/{administrator}', [AdministratorController::class, 'destroy'])->middleware('super-admin.confirm')->name('admins.destroy');
+
+    // Designations: the job titles offered in the employee forms (shared with the admin panel's page).
+    Route::resource('designations', DesignationController::class)->except('show');
 
     // Employees: hire, edit (override), transfer, (de)activate, remove.
     Route::get('/employees', [EmployeeController::class, 'index'])->name('employees.index');

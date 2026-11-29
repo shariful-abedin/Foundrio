@@ -10,6 +10,11 @@
 
 @section('content')
     <x-workspace.page-header eyebrow="Super Admin" :title="'Welcome, '.$user->name" description="The whole company at a glance: people, projects, tasks and finances.">
+        <x-slot:meta>
+            <p class="mt-3 inline-flex items-center gap-2 text-sm text-paper/55 admin:mt-2">
+                <x-icon name="calendar" class="size-4 text-brass" />{{ now()->format('l, j F Y') }}
+            </p>
+        </x-slot:meta>
         <x-slot:actions>
             <x-workspace.action :href="route('admin.employees.create')" icon="plus" variant="outline">Add employee</x-workspace.action>
             <x-workspace.action :href="route('admin.admins.create')" icon="plus" variant="outline">Add admin</x-workspace.action>
@@ -22,19 +27,19 @@
     <section class="mt-10" aria-labelledby="company-figures-title">
         <h2 id="company-figures-title" class="text-base font-semibold text-paper">Company at a glance</h2>
         <ul class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <li><x-workspace.stat label="Total employees" :value="$employeeCount" :note="$activeEmployeeCount.' active'" icon="users" :href="route('admin.employees.index')" /></li>
+            <li><x-workspace.stat label="Total employees" :value="$employeeCount" :note="$activeEmployeeCount.' active'" icon="users" tone="info" :href="route('admin.employees.index')" /></li>
             <li><x-workspace.stat label="Total admins" :value="$adminCount" note="Administrator accounts" icon="shield" :href="route('admin.admins.index')" /></li>
             <li><x-workspace.stat label="Active projects" :value="$projectSummary['ongoing']" :note="$projectSummary['pending'].' pending start'" icon="folder" :href="route('admin.projects.index')" /></li>
-            <li><x-workspace.stat label="Completed projects" :value="$projectSummary['completed']" :note="$projectSummary['total'].' projects in total'" icon="quality" :href="route('admin.projects.index', ['status' => 'completed'])" /></li>
-            <li><x-workspace.stat label="Pending tasks" :value="$taskSummary['open']" :note="$taskSummary['overdue'].' overdue · '.$taskSummary['in_progress'].' in progress'" icon="tasks" :href="route('admin.tasks.index')" :alert="$taskSummary['overdue'] > 0" /></li>
-            <li><x-workspace.stat label="Completed tasks" :value="$taskSummary['done']" :note="$taskSummary['total'].' tasks in total'" icon="check-square" :href="route('admin.tasks.index', ['status' => TaskStatus::Completed->value])" /></li>
-            <li><x-workspace.stat label="Total revenue" :value="$money($finances['revenue'])" note="All recorded income" icon="wallet" :href="route('admin.finance.index', ['type' => 'revenue'])" /></li>
-            <li><x-workspace.stat label="Total expenses" :value="$money($finances['expenses'])" note="All recorded spending" icon="wallet" :href="route('admin.finance.index', ['type' => 'expense'])" /></li>
-            <li><x-workspace.stat label="Company balance" :value="$money($finances['balance'])" :note="$isInDeficit ? 'Expenses exceed revenue' : 'Revenue minus expenses'" icon="chart" :href="route('admin.finance.index')" :alert="$isInDeficit" /></li>
+            <li><x-workspace.stat label="Completed projects" :value="$projectSummary['completed']" :note="$projectSummary['total'].' projects in total'" icon="quality" tone="success" :href="route('admin.projects.index', ['status' => 'completed'])" /></li>
+            <li><x-workspace.stat label="Pending tasks" :value="$taskSummary['open']" :note="$taskSummary['overdue'].' overdue · '.$taskSummary['in_progress'].' in progress'" icon="tasks" tone="warning" :href="route('admin.tasks.index')" :alert="$taskSummary['overdue'] > 0" /></li>
+            <li><x-workspace.stat label="Completed tasks" :value="$taskSummary['done']" :note="$taskSummary['total'].' tasks in total'" icon="check-square" tone="success" :href="route('admin.tasks.index', ['status' => TaskStatus::Completed->value])" /></li>
+            <li><x-workspace.stat label="Total revenue" :value="$money($finances['revenue'])" note="All recorded income" icon="wallet" tone="success" :href="route('admin.finance.index', ['type' => 'revenue'])" /></li>
+            <li><x-workspace.stat label="Total expenses" :value="$money($finances['expenses'])" note="All recorded spending" icon="wallet" tone="warning" :href="route('admin.finance.index', ['type' => 'expense'])" /></li>
+            <li><x-workspace.stat label="Company balance" :value="$money($finances['balance'])" :note="$isInDeficit ? 'Expenses exceed revenue' : 'Revenue minus expenses'" icon="chart" tone="info" :href="route('admin.finance.index')" :alert="$isInDeficit" /></li>
         </ul>
     </section>
 
-    <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
+    <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12 xl:items-start">
         <x-workspace.panel title="Revenue and expenses, last six months" class="xl:col-span-8">
             <x-slot:actions>
                 <a href="{{ route('admin.reports.index') }}#finance" class="link-arrow text-paper/70 transition-colors hover:text-paper">

@@ -28,7 +28,7 @@
         </x-slot:meta>
     </x-super-admin.page-header>
 
-    <div class="mt-8 grid grid-cols-1 gap-4 xl:grid-cols-12">
+    <div class="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div class="grid min-w-0 content-start gap-4 xl:col-span-8">
             @if ($changes)
                 <x-super-admin.card title="What changed" icon="swap" :padded="false">

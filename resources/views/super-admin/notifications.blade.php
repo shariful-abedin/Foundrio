@@ -1,7 +1,7 @@
 @extends('layouts.super-admin', ['title' => 'Notifications'])
 
 @section('content')
-    <x-super-admin.page-header eyebrow="Inbox" title="Notifications" :description="$unreadCount > 0 ? $unreadCount.' unread. Security alerts and approval requests arrive here, as switched on in Settings.' : 'Security alerts and approval requests arrive here, as switched on in Settings.'">
+    <x-super-admin.page-header title="Notifications" :description="$unreadCount > 0 ? $unreadCount.' unread. Security alerts and approval requests arrive here, as switched on in Settings.' : 'Security alerts and approval requests arrive here, as switched on in Settings.'">
         <x-slot:actions>
             <x-super-admin.button :href="route('super-admin.settings.edit').'#notifications'" variant="secondary" icon="cog">Notification settings</x-super-admin.button>
             @if ($unreadCount > 0)
@@ -13,9 +13,9 @@
         </x-slot:actions>
     </x-super-admin.page-header>
 
-    <x-super-admin.card class="mt-8" :padded="false">
+    <x-super-admin.card class="mt-4" :padded="false">
         @if ($notifications->isEmpty())
-            <div class="p-6">
+            <div class="p-4">
                 <x-super-admin.empty title="You are all caught up" icon="bell">New security alerts and projects awaiting approval will appear here.</x-super-admin.empty>
             </div>
         @else
@@ -43,5 +43,5 @@
         @endif
     </x-super-admin.card>
 
-    <div class="mt-6">{{ $notifications->links('super-admin.partials.pagination') }}</div>
+    <div class="mt-3">{{ $notifications->links('super-admin.partials.pagination') }}</div>
 @endsection

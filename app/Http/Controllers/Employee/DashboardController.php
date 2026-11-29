@@ -25,6 +25,7 @@ class DashboardController extends Controller
         return view('employee.dashboard', [
             'user' => $user,
             'summary' => $metrics->taskSummary(Task::query()->assignedTo($user)),
+            'tasksByStatus' => $metrics->tasksByStatus(Task::query()->assignedTo($user)),
             'upcomingTasks' => Task::query()->assignedTo($user)->open()->with('project')->byUrgency()->limit(6)->get(),
             'currentProjects' => Project::query()
                 ->involving($user)

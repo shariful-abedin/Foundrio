@@ -1,19 +1,19 @@
 @extends('layouts.super-admin', ['title' => 'Employees'])
 
 @section('content')
-    <x-super-admin.page-header eyebrow="Organisation" title="Employees" description="Every employee in the company. Hire, transfer, activate or remove accounts and override an administrator’s decisions.">
+    <x-super-admin.page-header title="Employees">
         <x-slot:actions>
             <x-super-admin.button :href="route('super-admin.employees.create')" icon="plus">Hire employee</x-super-admin.button>
         </x-slot:actions>
     </x-super-admin.page-header>
 
-    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <x-super-admin.stat label="Employees" :value="$totals['all']" icon="users" tone="info" />
         <x-super-admin.stat label="Active accounts" :value="$totals['active']" icon="check-circle" tone="success" />
         <x-super-admin.stat label="Without an administrator" :value="$totals['unassigned']" icon="flag" :tone="$totals['unassigned'] > 0 ? 'warning' : 'neutral'" :href="$totals['unassigned'] > 0 ? route('super-admin.employees.index', ['manager' => 'none']) : null" />
     </div>
 
-    <x-super-admin.filters class="mt-6" :action="route('super-admin.employees.index')" :search="$search" search-placeholder="Search by name, email or staff code" :active="$search !== '' || $department || $status || $manager">
+    <x-super-admin.filters class="mt-3" :action="route('super-admin.employees.index')" :search="$search" search-placeholder="Search by name, email or staff code" :active="$search !== '' || $department || $status || $manager">
         <x-super-admin.select name="department" label="Department" compact :options="$departments" :selected="$department?->value" placeholder="All departments" />
         <x-super-admin.select name="manager" label="Administrator" compact :options="$managers" :selected="$manager" placeholder="Any administrator" />
         <x-super-admin.select name="status" label="Status" compact :options="['active' => 'Active', 'inactive' => 'Inactive', 'blocked' => 'Blocked']" :selected="$status" placeholder="Any status" />
@@ -21,7 +21,7 @@
 
     <x-super-admin.card class="mt-4" :padded="false">
         @if ($employees->isEmpty())
-            <div class="p-6"><x-super-admin.empty title="No employees found" icon="users">Try another search or filter, or hire a new employee.</x-super-admin.empty></div>
+            <div class="p-4"><x-super-admin.empty title="No employees found" icon="users">Try another search or filter, or hire a new employee.</x-super-admin.empty></div>
         @else
             <div class="overflow-x-auto">
                 <table class="sa-table">
@@ -72,5 +72,5 @@
         @endif
     </x-super-admin.card>
 
-    <div class="mt-6">{{ $employees->links('super-admin.partials.pagination') }}</div>
+    <div class="mt-3">{{ $employees->links('super-admin.partials.pagination') }}</div>
 @endsection

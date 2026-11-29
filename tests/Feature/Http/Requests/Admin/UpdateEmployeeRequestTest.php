@@ -25,7 +25,7 @@ function editEmployeeForm(User $employee, array $overrides = []): array
     return [
         'name' => 'Arif Hossain',
         'email' => $employee->email,
-        'designation' => 'Senior Site Engineer',
+        'designation' => 'Site Supervisor',
         'department' => 'civil_engineering',
         ...$overrides,
     ];
@@ -62,6 +62,19 @@ describe('UpdateEmployeeRequest::rules', function () {
         $result = $this->submitFormRequest(UpdateEmployeeRequest::class, editEmployeeForm($employee), $administrator, ['employee' => $employee], 'PUT');
 
         expect($result->passed())->toBeTrue();
+    });
+
+    // Expected: a title saved before the list existed can be kept, but not swapped for another unlisted one.
+    it('keeps an employee\'s unlisted designation but refuses a new unlisted one', function () {
+        $administrator = User::factory()->admin()->create();
+        $employee = User::factory()->managedBy($administrator)->create();
+        $employee->employeeProfile->update(['designation' => 'draftsman']);
+
+        $kept = $this->submitFormRequest(UpdateEmployeeRequest::class, editEmployeeForm($employee, ['designation' => 'draftsman']), $administrator, ['employee' => $employee], 'PUT');
+        $changed = $this->submitFormRequest(UpdateEmployeeRequest::class, editEmployeeForm($employee, ['designation' => 'Chief Wizard']), $administrator, ['employee' => $employee], 'PUT');
+
+        expect($kept->passed())->toBeTrue()
+            ->and($changed->error('designation'))->toBe('Choose a designation from the list.');
     });
 
     // Expected: an address that belongs to another account is refused.

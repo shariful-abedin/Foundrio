@@ -1,7 +1,7 @@
 @props([
     'name',
     'label',
-    // Choices as value => label.
+    // Choices as value => label, or group label => [value => label] for option groups.
     'options' => [],
     'selected' => null,
     // Shown as an empty first choice; with `required`, the browser asks for a real one.
@@ -39,7 +39,15 @@
                 <option value="">{{ $placeholder }}</option>
             @endif
             @foreach ($options as $value => $optionLabel)
-                <option value="{{ $value }}" @selected((string) $value === (string) $selected)>{{ $optionLabel }}</option>
+                @if (is_array($optionLabel))
+                    <optgroup label="{{ $value }}">
+                        @foreach ($optionLabel as $groupValue => $groupLabel)
+                            <option value="{{ $groupValue }}" @selected((string) $groupValue === (string) $selected)>{{ $groupLabel }}</option>
+                        @endforeach
+                    </optgroup>
+                @else
+                    <option value="{{ $value }}" @selected((string) $value === (string) $selected)>{{ $optionLabel }}</option>
+                @endif
             @endforeach
         </select>
 

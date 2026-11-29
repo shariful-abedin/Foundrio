@@ -11,6 +11,9 @@
         @if ($description)
             <p class="mt-3 max-w-3xl text-paper/60 admin:mt-1.5">{{ $description }}</p>
         @endif
+        @isset($meta)
+            {{ $meta }}
+        @endisset
     </div>
 
     @isset($actions)

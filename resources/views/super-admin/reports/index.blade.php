@@ -1,9 +1,9 @@
 @extends('layouts.super-admin', ['title' => 'Reports & exports'])
 
 @section('content')
-    <x-super-admin.page-header eyebrow="Governance" title="Reports & exports" description="Each report is generated from live data when you download it, as a branded PDF or an Excel workbook. Every export is recorded in the audit log." />
+    <x-super-admin.page-header title="Reports & exports" />
 
-    <div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div class="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
         @foreach ($reports as $report)
             @php
                 $type = $report['type'];

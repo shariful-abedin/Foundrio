@@ -6,14 +6,14 @@
         <x-icon name="arrow-left" class="size-4" />Finance
     </a>
 
-    <x-super-admin.page-header class="mt-4" eyebrow="Finance" title="Ledger" description="Every payment received and every expense, newest first. Entries are voided, never erased, so the audit trail stays complete.">
+    <x-super-admin.page-header class="mt-4" title="Ledger" description="Every payment received and every expense, newest first. Entries are voided, never erased, so the audit trail stays complete.">
         <x-slot:actions>
             <x-super-admin.button :href="route('super-admin.finance.transactions.create', ['type' => 'revenue'])" variant="secondary" icon="plus">Record payment</x-super-admin.button>
             <x-super-admin.button :href="route('super-admin.finance.transactions.create', ['type' => 'expense'])" icon="plus">Record expense</x-super-admin.button>
         </x-slot:actions>
     </x-super-admin.page-header>
 
-    <x-super-admin.filters class="mt-6" :action="route('super-admin.finance.transactions.index')" :search="$search" search-placeholder="Search descriptions" :active="$search !== '' || $type || $category || $projectId || $from || $to">
+    <x-super-admin.filters class="mt-3" :action="route('super-admin.finance.transactions.index')" :search="$search" search-placeholder="Search descriptions" :active="$search !== '' || $type || $category || $projectId || $from || $to">
         <x-super-admin.select name="type" label="Type" compact :options="$types" :selected="$type?->value" placeholder="Any type" />
         <x-super-admin.select name="category" label="Category" compact :options="$categories" :selected="$category?->value" placeholder="Any category" />
         <x-super-admin.select name="project" label="Project" compact :options="$projects" :selected="$projectId" placeholder="Any project" />
@@ -23,7 +23,7 @@
 
     <x-super-admin.card class="mt-4" :padded="false">
         @if ($transactions->isEmpty())
-            <div class="p-6"><x-super-admin.empty title="No ledger entries found" icon="wallet">Record a payment or an expense to start the ledger.</x-super-admin.empty></div>
+            <div class="p-4"><x-super-admin.empty title="No ledger entries found" icon="wallet">Record a payment or an expense to start the ledger.</x-super-admin.empty></div>
         @else
             <div class="overflow-x-auto">
                 <table class="sa-table">
@@ -52,7 +52,7 @@
                                     {{ $transaction->type === \App\Enums\TransactionType::Revenue ? '+' : '−' }} BDT {{ Number::format((float) $transaction->amount, 2) }}
                                 </td>
                                 <td class="text-right">
-                                    <details data-sa-menu class="relative inline-block text-left">
+                                    <details data-menu class="relative inline-block text-left">
                                         <summary class="inline-flex h-8 cursor-pointer items-center rounded-lg px-2.5 text-xs font-semibold text-ink-3 transition hover:bg-white hover:text-danger">Void</summary>
                                         <form method="POST" action="{{ route('super-admin.finance.transactions.destroy', $transaction) }}" class="glass-strong absolute right-0 z-20 mt-1 grid w-72 gap-3 rounded-2xl p-4 text-left" data-submit-state>
                                             @csrf
@@ -71,5 +71,5 @@
         @endif
     </x-super-admin.card>
 
-    <div class="mt-6">{{ $transactions->links('super-admin.partials.pagination') }}</div>
+    <div class="mt-3">{{ $transactions->links('super-admin.partials.pagination') }}</div>
 @endsection

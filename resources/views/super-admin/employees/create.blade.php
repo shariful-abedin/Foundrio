@@ -5,9 +5,9 @@
         <x-icon name="arrow-left" class="size-4" />Employees
     </a>
 
-    <x-super-admin.page-header class="mt-4" eyebrow="Organisation" title="Hire an employee" description="Creates the employee’s account and staff profile with a temporary password. They sign in at /admin/login and must choose their own password first." />
+    <x-super-admin.page-header class="mt-4" title="Hire an employee" description="Creates the employee’s account and staff profile with a temporary password. They sign in at /admin/login and must choose their own password first." />
 
-    <form method="POST" action="{{ route('super-admin.employees.store') }}" class="mt-8 grid max-w-4xl gap-6" data-submit-state>
+    <form method="POST" action="{{ route('super-admin.employees.store') }}" class="mt-4 grid max-w-4xl gap-4" data-submit-state>
         @csrf
         @include('super-admin.employees.partials.form', ['employee' => null])
 

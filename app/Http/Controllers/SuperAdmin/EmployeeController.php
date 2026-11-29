@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\DestroyEmployeeRequest;
 use App\Http\Requests\Admin\StoreEmployeeRequest;
 use App\Http\Requests\Admin\UpdateEmployeeRequest;
 use App\Models\ActivityLog;
+use App\Models\Designation;
 use App\Models\Task;
 use App\Models\User;
 use App\Services\EmployeeAccounts;
@@ -89,6 +90,7 @@ class EmployeeController extends Controller
 
         return view('super-admin.employees.create', [
             'departments' => Department::options(),
+            'designations' => Designation::groupedOptions(),
             'managers' => $this->managerOptions(),
         ]);
     }
@@ -129,6 +131,7 @@ class EmployeeController extends Controller
         return view('super-admin.employees.edit', [
             'employee' => $employee->load('employeeProfile'),
             'departments' => Department::options(),
+            'designations' => Designation::groupedOptions($employee->employeeProfile?->designation),
             'managers' => $this->managerOptions(),
         ]);
     }

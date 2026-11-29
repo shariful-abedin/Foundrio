@@ -5,9 +5,9 @@
         <x-icon name="arrow-left" class="size-4" />Ledger
     </a>
 
-    <x-super-admin.page-header class="mt-4" eyebrow="Finance" title="Record a ledger entry" description="A payment received is revenue; money spent is an expense. Tie it to a project to track that project’s budget." />
+    <x-super-admin.page-header class="mt-4" title="Record a ledger entry" description="A payment received is revenue; money spent is an expense. Tie it to a project to track that project’s budget." />
 
-    <form method="POST" action="{{ route('super-admin.finance.transactions.store') }}" class="mt-8 grid max-w-3xl gap-6" data-submit-state>
+    <form method="POST" action="{{ route('super-admin.finance.transactions.store') }}" class="mt-4 grid max-w-3xl gap-4" data-submit-state>
         @csrf
 
         <x-super-admin.card title="Entry" icon="wallet">

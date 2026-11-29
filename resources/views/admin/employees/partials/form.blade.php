@@ -26,7 +26,7 @@
 
 <x-workspace.panel title="Staff details">
     <div class="grid gap-6 md:grid-cols-2">
-        <x-form.input tone="dark" name="designation" label="Designation" :value="old('designation', $profile?->designation)" placeholder="e.g. Site Engineer" required maxlength="100" />
+        <x-form.select tone="dark" name="designation" label="Designation" :options="$designations" :selected="old('designation', $profile?->designation)" placeholder="Choose a designation" required />
         <x-form.select tone="dark" name="department" label="Department" :options="$departments" :selected="old('department', $profile?->department?->value)" placeholder="Choose a department" required />
         <x-form.input tone="dark" name="phone" type="tel" label="Phone" :value="old('phone', $profile?->phone)" maxlength="30" autocomplete="off" />
         <x-form.input tone="dark" name="joined_on" type="date" label="Joined on" :value="old('joined_on', $profile?->joined_on?->toDateString())" max="{{ now()->toDateString() }}" />

@@ -328,6 +328,29 @@
         transform: rotate(180deg);
     }
 
+    /* Sidebar groups slide open and shut where the browser can animate <details>. */
+    [data-sa-sidebar] {
+        interpolate-size: allow-keywords;
+    }
+
+    [data-sa-sidebar] details[data-sa-nav-group]::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition:
+            block-size 0.22s var(--ease-soft),
+            content-visibility 0.22s allow-discrete;
+    }
+
+    [data-sa-sidebar] details[data-sa-nav-group][open]::details-content {
+        block-size: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-sa-sidebar] details[data-sa-nav-group]::details-content {
+            transition: none;
+        }
+    }
+
     /* Toggle switch (a styled checkbox). */
     .sa-switch {
         position: relative;

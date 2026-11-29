@@ -29,7 +29,7 @@ class UpdateCompanyLogoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'logo' => ['required', File::image()->types(['png', 'jpg', 'jpeg', 'webp'])->max(1024), 'dimensions:min_width=32,min_height=32,max_width=4000,max_height=4000'],
+            'logo' => ['required', File::image()->types(['png', 'jpg', 'jpeg', 'webp'])->max(10240), 'dimensions:min_width=32,min_height=32,max_width=4000,max_height=4000'],
         ];
     }
 }

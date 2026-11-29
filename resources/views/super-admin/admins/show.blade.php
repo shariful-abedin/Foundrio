@@ -5,7 +5,7 @@
         <x-icon name="arrow-left" class="size-4" />Administrators
     </a>
 
-    <div class="glass mt-4 flex flex-col gap-5 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+    <div class="glass mt-4 flex flex-col gap-5 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div class="flex min-w-0 items-center gap-4">
             <x-super-admin.avatar :user="$administrator" size="lg" />
             <div class="min-w-0">
@@ -32,18 +32,18 @@
         </div>
     </div>
 
-    <div class="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <x-super-admin.stat label="Employees managed" :value="$administrator->managed_profiles_count" icon="users" tone="info" />
         <x-super-admin.stat label="Projects responsible for" :value="$administrator->managed_projects_count" icon="folder" tone="success" />
         <x-super-admin.stat label="Tasks created" :value="$administrator->created_tasks_count" icon="tasks" />
         <x-super-admin.stat label="Last sign-in" :value="$administrator->last_login_at?->format('j M') ?? 'Never'" :hint="$administrator->last_login_at ? $administrator->last_login_at->diffForHumans().' · '.($administrator->last_login_ip ?? '') : 'Has not signed in yet'" icon="clock" />
     </div>
 
-    <div class="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12">
+    <div class="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div class="grid min-w-0 content-start gap-4 xl:col-span-8">
             <x-super-admin.card title="Team" :description="$employees->count().' employees report to '.$administrator->name.'.'" icon="users" :padded="false">
                 @if ($employees->isEmpty())
-                    <div class="p-6"><x-super-admin.empty title="No employees yet" icon="users">Transfer employees from their profile pages to put them under this administrator.</x-super-admin.empty></div>
+                    <div class="p-4"><x-super-admin.empty title="No employees yet" icon="users">Transfer employees from their profile pages to put them under this administrator.</x-super-admin.empty></div>
                 @else
                     <div class="overflow-x-auto">
                         <table class="sa-table">
@@ -108,7 +108,7 @@
                 <p class="mt-3 text-xs leading-relaxed text-ink-3">You may be asked to confirm your own password first.</p>
             </x-super-admin.card>
 
-            <section class="rounded-3xl border border-danger/20 bg-danger-soft/40 p-5 backdrop-blur-xl sm:p-6" aria-labelledby="delete-title">
+            <section class="rounded-2xl border border-danger/20 bg-danger-soft/40 p-5 backdrop-blur-xl sm:p-6" aria-labelledby="delete-title">
                 <h2 id="delete-title" class="flex items-center gap-2 font-display text-base font-semibold text-[#8a1a12]"><x-super-admin.icon name="trash" class="size-4.5" />Delete administrator</h2>
                 <p class="mt-2 text-sm leading-relaxed text-ink-2">The account is removed and can no longer sign in. Their employees and projects move to the administrator you choose, so no work is lost. History stays in the audit log.</p>
                 <form method="POST" action="{{ route('super-admin.admins.destroy', $administrator) }}" class="mt-4 grid gap-4" data-submit-state>

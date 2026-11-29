@@ -45,7 +45,7 @@ it('sends each role from the role-neutral dashboard link to its own dashboard', 
 
     $response->assertRedirect(route($routeName));
 })->with([
-    'super administrator' => [fn () => User::factory()->superAdmin()->create(), 'admin.dashboard'],
+    'super administrator' => [fn () => User::factory()->superAdmin()->create(), 'super-admin.dashboard'],
     'administrator' => [fn () => User::factory()->admin()->create(), 'admin.dashboard'],
     'employee' => [fn () => User::factory()->employee()->create(), 'employee.dashboard'],
 ]);

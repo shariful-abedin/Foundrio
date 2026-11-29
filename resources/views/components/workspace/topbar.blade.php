@@ -24,14 +24,7 @@
                 @endif
             </a>
 
-            <a href="{{ route('workspace.profile.show') }}" class="flex items-center gap-3 rounded-lg py-1 pr-2 pl-1 transition-colors hover:bg-paper/4">
-                <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brass/12 font-display text-sm font-semibold text-brass" aria-hidden="true">{{ $user->initials() }}</span>
-                <span class="hidden leading-tight xl:block">
-                    <span class="block text-sm font-semibold text-paper">{{ $user->name }}</span>
-                    <span class="block text-xs text-paper/60">{{ $user->role->label() }}</span>
-                </span>
-                <span class="sr-only xl:hidden">{{ $user->name }}, my profile</span>
-            </a>
+            <x-workspace.account-menu :user="$user" />
         </div>
     </div>
 </header>

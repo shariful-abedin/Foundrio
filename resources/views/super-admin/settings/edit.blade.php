@@ -1,15 +1,15 @@
 @extends('layouts.super-admin', ['title' => 'Settings'])
 
 @section('content')
-    <x-super-admin.page-header eyebrow="System" title="Settings" description="Company details and logo for the panel and exported reports, who gets notified about what, and the server application email is sent through." />
+    <x-super-admin.page-header title="Settings" />
 
-    <nav class="glass mt-6 inline-flex flex-wrap gap-1 rounded-2xl p-1.5" aria-label="Settings sections">
+    <nav class="glass mt-3 inline-flex flex-wrap gap-1 rounded-2xl p-1.5" aria-label="Settings sections">
         @foreach (['company' => 'Company', 'notifications' => 'Notifications', 'mail' => 'Email server'] as $anchor => $label)
             <a href="#{{ $anchor }}" class="rounded-xl px-3.5 py-2 text-sm font-medium text-ink-2 transition hover:bg-white hover:text-ink">{{ $label }}</a>
         @endforeach
     </nav>
 
-    <div class="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12">
+    <div class="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-12">
         <x-super-admin.card id="company" title="Company information" description="Shown in the panel and on every exported report. Empty fields fall back to the details published on the website." icon="building" class="xl:col-span-8">
             <form method="POST" action="{{ route('super-admin.settings.company') }}" class="grid gap-5 sm:grid-cols-2" data-submit-state>
                 @csrf
@@ -23,7 +23,7 @@
             </form>
         </x-super-admin.card>
 
-        <x-super-admin.card title="Logo" description="PNG, JPEG or WebP up to 1 MB. It is re-drawn on upload, which removes any hidden content." icon="sparkle" class="xl:col-span-4">
+        <x-super-admin.card title="Logo" description="PNG, JPEG or WebP up to 10 MB. It is re-drawn on upload, which removes any hidden content." icon="sparkle" class="xl:col-span-4">
             <div class="flex items-center gap-4">
                 <div class="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ring-1 ring-line">
                     @if ($logoVersion)

@@ -7,7 +7,7 @@
         <x-icon name="arrow-left" class="size-4" />Employees
     </a>
 
-    <div class="glass mt-4 flex flex-col gap-5 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+    <div class="glass mt-4 flex flex-col gap-5 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div class="flex min-w-0 items-center gap-4">
             <x-super-admin.avatar :user="$employee" size="lg" />
             <div class="min-w-0">
@@ -34,18 +34,18 @@
         </div>
     </div>
 
-    <div class="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <x-super-admin.stat label="Open tasks" :value="$employee->open_tasks_count" :hint="$employee->assigned_tasks_count.' assigned in total'" icon="tasks" tone="info" />
         <x-super-admin.stat label="Overdue" :value="$employee->overdue_tasks_count" icon="alert" :tone="$employee->overdue_tasks_count > 0 ? 'danger' : 'neutral'" />
         <x-super-admin.stat label="Completion rate" :value="$employee->completionRate() === null ? '—' : $employee->completionRate().'%'" :hint="$employee->done_tasks_count.' tasks done'" icon="check-circle" tone="success" />
         <x-super-admin.stat label="On time" :value="$employee->onTimeRate() === null ? '—' : $employee->onTimeRate().'%'" hint="Done tasks finished by their deadline" icon="clock" />
     </div>
 
-    <div class="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12">
+    <div class="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div class="grid min-w-0 content-start gap-4 xl:col-span-8">
             <x-super-admin.card title="Current work" description="Open tasks first, nearest deadline first. Tasks open in the admin workspace." icon="tasks" :padded="false">
                 @if ($tasks->isEmpty())
-                    <div class="p-6"><x-super-admin.empty title="No tasks assigned" icon="tasks" /></div>
+                    <div class="p-4"><x-super-admin.empty title="No tasks assigned" icon="tasks" /></div>
                 @else
                     <div class="overflow-x-auto">
                         <table class="sa-table">
@@ -116,7 +116,7 @@
                 @include('super-admin.partials.account-security', ['account' => $employee])
             </x-super-admin.card>
 
-            <section class="rounded-3xl border border-danger/20 bg-danger-soft/40 p-5 backdrop-blur-xl sm:p-6" aria-labelledby="remove-title">
+            <section class="rounded-2xl border border-danger/20 bg-danger-soft/40 p-5 backdrop-blur-xl sm:p-6" aria-labelledby="remove-title">
                 <h2 id="remove-title" class="flex items-center gap-2 font-display text-base font-semibold text-[#8a1a12]"><x-super-admin.icon name="trash" class="size-4.5" />Remove employee</h2>
                 <p class="mt-2 text-sm leading-relaxed text-ink-2">They can no longer sign in. Their tasks, work updates and history stay on record.</p>
                 <form method="POST" action="{{ route('super-admin.employees.destroy', $employee) }}" class="mt-4 grid gap-4" data-submit-state>

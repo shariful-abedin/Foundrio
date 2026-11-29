@@ -1,9 +1,9 @@
 @extends('layouts.super-admin', ['title' => 'Roles & permissions'])
 
 @section('content')
-    <x-super-admin.page-header eyebrow="Organisation" title="Roles & permissions" description="Choose what administrators and employees may do. Changes apply immediately to the admin panel, the employee area and the API, through the same policies that already limit each role to its own team and tasks." />
+    <x-super-admin.page-header title="Roles & permissions" description="Choose what administrators and employees may do. Changes apply immediately to the admin panel, the employee area and the API, through the same policies that already limit each role to its own team and tasks." />
 
-    <div class="mt-8 grid grid-cols-1 gap-4 xl:grid-cols-12">
+    <div class="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-12">
         <form method="POST" action="{{ route('super-admin.permissions.update') }}" class="grid min-w-0 content-start gap-4 xl:col-span-8" data-submit-state>
             @csrf
             @method('PUT')
@@ -16,7 +16,7 @@
                     :icon="$roleMatrix['role'] === \App\Enums\UserRole::Admin ? 'shield' : 'users'"
                     :id="'role-'.$roleValue"
                 >
-                    <div class="grid gap-6">
+                    <div class="grid gap-4">
                         @foreach ($groups as $group => $rows)
                             <fieldset>
                                 <legend class="text-xs font-semibold tracking-[0.12em] text-ink-3 uppercase">{{ $group }}</legend>

@@ -7,7 +7,7 @@
 @endphp
 
 @section('content')
-    <x-super-admin.page-header eyebrow="Operations" title="Finance" :description="'Company finances for '.$from->format('j M Y').' – '.$to->format('j M Y').'. Budgets come from projects; payments and spending from the ledger.'">
+    <x-super-admin.page-header title="Finance" :description="'Company finances for '.$from->format('j M Y').' – '.$to->format('j M Y').'. Budgets come from projects; payments and spending from the ledger.'">
         <x-slot:actions>
             <x-super-admin.button :href="route('super-admin.reports.export', ['report' => 'financial', 'format' => 'pdf', 'from' => $from->toDateString(), 'to' => $to->toDateString()])" variant="secondary" icon="download">PDF</x-super-admin.button>
             <x-super-admin.button :href="route('super-admin.reports.export', ['report' => 'financial', 'format' => 'xlsx', 'from' => $from->toDateString(), 'to' => $to->toDateString()])" variant="secondary" icon="download">Excel</x-super-admin.button>
@@ -16,7 +16,7 @@
         </x-slot:actions>
     </x-super-admin.page-header>
 
-    <form method="GET" action="{{ route('super-admin.finance.index') }}" class="glass mt-6 flex flex-col gap-3 rounded-2xl p-3 sm:flex-row sm:items-end">
+    <form method="GET" action="{{ route('super-admin.finance.index') }}" class="glass mt-3 flex flex-col gap-3 rounded-2xl p-3 sm:flex-row sm:items-end">
         <x-super-admin.field name="from" type="date" label="From" :value="$from->toDateString()" />
         <x-super-admin.field name="to" type="date" label="To" :value="$to->toDateString()" />
         <x-super-admin.button type="submit" variant="secondary" icon="filter" class="sm:mb-px">Apply period</x-super-admin.button>
@@ -27,7 +27,7 @@
         </div>
     </form>
 
-    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <x-super-admin.stat label="Revenue in period" :value="$money($summary['revenue'])" :hint="'All time '.$money($allTime['revenue'])" icon="trending-up" tone="success" />
         <x-super-admin.stat label="Expenses in period" :value="$money($summary['expenses'])" :hint="'All time '.$money($allTime['expenses'])" icon="trending-down" tone="warning" />
         <x-super-admin.stat label="Net result" :value="$money($net)" :hint="$net >= 0 ? 'Surplus for the period' : 'Deficit for the period'" icon="wallet" :tone="$net >= 0 ? 'success' : 'danger'" />
@@ -42,7 +42,7 @@
         />
     </x-super-admin.card>
 
-    <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div class="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
         <x-super-admin.card title="Revenue by category" icon="trending-up">
             @if ($revenueByCategory->isEmpty())
                 <x-super-admin.empty title="No revenue in this period" icon="wallet" />
@@ -61,7 +61,7 @@
 
     <x-super-admin.card class="mt-4" id="budgets" title="Project budgets" description="All time: the approved budget against payments received and money spent. Projects over budget come first." icon="folder" :padded="false">
         @if ($budgets->isEmpty())
-            <div class="p-6"><x-super-admin.empty title="No projects yet" icon="folder" /></div>
+            <div class="p-4"><x-super-admin.empty title="No projects yet" icon="folder" /></div>
         @else
             <div class="overflow-x-auto">
                 <table class="sa-table">

@@ -43,12 +43,8 @@
             </span>
         </a>
 
-        <form method="POST" action="{{ route('admin.logout') }}" class="lg:mt-5 admin:lg:mt-2">
-            @csrf
-            <button type="submit" class="flex min-h-11 items-center gap-3 px-2 text-sm font-medium text-paper/70 transition-colors hover:text-paper lg:w-full lg:border lg:border-paper/15 lg:px-4 lg:hover:border-brass admin:lg:min-h-10 admin:lg:rounded-lg admin:lg:border-transparent admin:lg:px-3 admin:lg:hover:border-transparent admin:lg:hover:bg-paper/4">
-                <x-icon name="logout" class="size-4.5 shrink-0 text-brass admin:text-paper/45" />
-                Logout
-            </button>
-        </form>
+        {{-- Below lg the top bar (which carries the account menu) is hidden, so the
+             sidebar's mobile row shows the same menu, signing out included. --}}
+        <x-workspace.account-menu :user="$user" label-from="sm" class="lg:hidden" />
     </div>
 </aside>

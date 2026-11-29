@@ -1,13 +1,13 @@
 @extends('layouts.super-admin', ['title' => 'Projects'])
 
 @section('content')
-    <x-super-admin.page-header eyebrow="Operations" title="Projects" description="Every company project. Approve new projects, reassign them, override decisions and close them from each project’s page.">
+    <x-super-admin.page-header title="Projects">
         <x-slot:actions>
             <x-super-admin.button :href="route('admin.projects.create')" variant="secondary" icon="plus">New project (admin workspace)</x-super-admin.button>
         </x-slot:actions>
     </x-super-admin.page-header>
 
-    <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-5">
+    <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
         <x-super-admin.stat label="All projects" :value="$summary['total']" icon="folder" />
         <x-super-admin.stat label="Active" :value="$summary['ongoing']" icon="trending-up" tone="info" :href="route('super-admin.projects.index', ['status' => 'under_construction'])" />
         <x-super-admin.stat label="Pending" :value="$summary['pending']" icon="clock" :href="route('super-admin.projects.index', ['status' => 'pending'])" />
@@ -15,7 +15,7 @@
         <x-super-admin.stat label="Awaiting approval" :value="$awaitingApproval" icon="flag" :tone="$awaitingApproval > 0 ? 'warning' : 'neutral'" :href="route('super-admin.projects.index', ['approval' => 'pending'])" class="col-span-2 lg:col-span-1" />
     </div>
 
-    <x-super-admin.filters class="mt-6" :action="route('super-admin.projects.index')" :search="$search" search-placeholder="Search by name, client or location" :active="$search !== '' || $status || $manager || $approval">
+    <x-super-admin.filters class="mt-3" :action="route('super-admin.projects.index')" :search="$search" search-placeholder="Search by name, client or location" :active="$search !== '' || $status || $manager || $approval">
         <x-super-admin.select name="status" label="Status" compact :options="$statuses" :selected="$status?->value" placeholder="Any status" />
         <x-super-admin.select name="manager" label="Administrator" compact :options="$managers" :selected="$manager" placeholder="Any administrator" />
         <x-super-admin.select name="approval" label="Approval" compact :options="['pending' => 'Awaiting approval', 'approved' => 'Approved']" :selected="$approval" placeholder="Any approval" />
@@ -24,11 +24,11 @@
     @if ($projects->isEmpty())
         <x-super-admin.card class="mt-4"><x-super-admin.empty title="No projects found" icon="folder">Try another search or filter.</x-super-admin.empty></x-super-admin.card>
     @else
-        <ul class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
+        <ul class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 2xl:grid-cols-3">
             @foreach ($projects as $project)
                 @php $isLate = $project->due_date?->isPast() && $project->status !== \App\Enums\ProjectStatus::Completed; @endphp
                 <li>
-                    <a href="{{ route('super-admin.projects.show', $project) }}" class="glass group flex h-full flex-col gap-4 rounded-3xl p-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-float)]">
+                    <a href="{{ route('super-admin.projects.show', $project) }}" class="glass group flex h-full flex-col gap-4 rounded-2xl p-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-float)]">
                         <div class="flex items-start justify-between gap-3">
                             <div class="min-w-0">
                                 <p class="text-xs font-semibold text-ink-3">{{ $project->reference() }} · {{ $project->category->label() }}</p>
@@ -61,5 +61,5 @@
         </ul>
     @endif
 
-    <div class="mt-6">{{ $projects->links('super-admin.partials.pagination') }}</div>
+    <div class="mt-3">{{ $projects->links('super-admin.partials.pagination') }}</div>
 @endsection

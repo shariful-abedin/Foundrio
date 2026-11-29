@@ -1,4 +1,5 @@
 import { initChartTooltips } from './portal/chart-tooltips';
+import { initMenus } from './portal/menu';
 import { initPasswordToggles } from './portal/password-toggle';
 import { initSubmitStates } from './portal/submit-state';
 import { initWorkspaceNav } from './portal/workspace-nav';
@@ -8,4 +9,5 @@ import { initWorkspaceNav } from './portal/workspace-nav';
 initPasswordToggles();
 initSubmitStates();
 initChartTooltips();
+initMenus();
 initWorkspaceNav();

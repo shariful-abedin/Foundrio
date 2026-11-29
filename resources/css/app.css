@@ -756,6 +756,19 @@
         border-radius: 0.5rem;
         box-shadow: var(--shadow-card-raised);
     }
+
+    /* Dropdown menus are <details>: hide the native marker, turn the chevron. */
+    [data-panel] details > summary {
+        list-style: none;
+    }
+
+    [data-panel] details > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    [data-panel] details[open] > summary .menu-chevron {
+        transform: rotate(180deg);
+    }
 }
 
 @layer utilities {

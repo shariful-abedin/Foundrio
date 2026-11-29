@@ -19,6 +19,7 @@ enum Permission: string
 {
     case EmployeesCreate = 'employees.create';
     case EmployeesUpdate = 'employees.update';
+    case DesignationsManage = 'designations.manage';
     case ProjectsCreate = 'projects.create';
     case ProjectsUpdate = 'projects.update';
     case TasksCreate = 'tasks.create';
@@ -36,6 +37,7 @@ enum Permission: string
         return match ($this) {
             self::EmployeesCreate => 'Add employees',
             self::EmployeesUpdate => 'Edit and (de)activate employees',
+            self::DesignationsManage => 'Manage designations',
             self::ProjectsCreate => 'Create projects',
             self::ProjectsUpdate => 'Edit projects and post progress notes',
             self::TasksCreate => 'Create and assign tasks',
@@ -54,6 +56,7 @@ enum Permission: string
         return match ($this) {
             self::EmployeesCreate => 'Create employee accounts, who are then managed by the administrator.',
             self::EmployeesUpdate => 'Change the details of managed employees and activate or deactivate their accounts.',
+            self::DesignationsManage => 'Add, rename and delete the job titles offered when adding or editing an employee.',
             self::ProjectsCreate => 'Start new company projects.',
             self::ProjectsUpdate => 'Edit the projects they are responsible for, change the team and post progress notes.',
             self::TasksCreate => 'Create tasks and assign them to managed employees.',
@@ -73,7 +76,7 @@ enum Permission: string
     public function group(): string
     {
         return match ($this) {
-            self::EmployeesCreate, self::EmployeesUpdate => 'People',
+            self::EmployeesCreate, self::EmployeesUpdate, self::DesignationsManage => 'People',
             self::ProjectsCreate, self::ProjectsUpdate => 'Projects',
             self::TasksCreate, self::TasksUpdate, self::TasksDelete,
             self::TasksChangeStatus, self::TasksComment, self::TasksPostUpdates => 'Tasks',

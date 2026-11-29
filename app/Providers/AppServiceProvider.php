@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Enums\Permission;
 use App\Models\ActivityLog;
+use App\Models\Designation;
 use App\Models\EmployeeProfile;
 use App\Models\FinancialTransaction;
 use App\Models\Inquiry;
@@ -78,6 +79,7 @@ class AppServiceProvider extends ServiceProvider
         Relation::enforceMorphMap([
             'user' => User::class,
             'employee_profile' => EmployeeProfile::class,
+            'designation' => Designation::class,
             'task' => Task::class,
             'task_submission' => TaskSubmission::class,
             'task_attachment' => TaskAttachment::class,

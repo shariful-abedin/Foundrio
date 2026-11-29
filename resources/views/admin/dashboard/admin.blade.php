@@ -4,6 +4,11 @@
 
 @section('content')
     <x-workspace.page-header eyebrow="Administration" :title="'Welcome, '.$user->name" description="Your employees, projects and the tasks you are responsible for.">
+        <x-slot:meta>
+            <p class="mt-3 inline-flex items-center gap-2 text-sm text-paper/55 admin:mt-2">
+                <x-icon name="calendar" class="size-4 text-brass" />{{ now()->format('l, j F Y') }}
+            </p>
+        </x-slot:meta>
         <x-slot:actions>
             @can('createEmployee', \App\Models\User::class)
                 <x-workspace.action :href="route('admin.employees.create')" icon="plus" variant="outline">Add employee</x-workspace.action>
@@ -22,16 +27,16 @@
     <section class="mt-10" aria-labelledby="my-figures-title">
         <h2 id="my-figures-title" class="text-base font-semibold text-paper">Your figures</h2>
         <ul class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <li><x-workspace.stat label="My employees" :value="$employeeCount" note="Employees you manage" icon="users" :href="route('admin.employees.index')" /></li>
+            <li><x-workspace.stat label="My employees" :value="$employeeCount" note="Employees you manage" icon="users" tone="info" :href="route('admin.employees.index')" /></li>
             <li><x-workspace.stat label="Active projects" :value="$projectSummary['ongoing']" :note="$projectSummary['pending'].' pending start'" icon="folder" :href="route('admin.projects.index')" /></li>
-            <li><x-workspace.stat label="Completed projects" :value="$projectSummary['completed']" :note="$projectSummary['total'].' projects in total'" icon="quality" :href="route('admin.projects.index', ['status' => 'completed'])" /></li>
-            <li><x-workspace.stat label="Pending tasks" :value="$taskSummary['open']" :note="$taskSummary['in_progress'].' in progress'" icon="tasks" :href="route('admin.tasks.index')" /></li>
-            <li><x-workspace.stat label="Completed tasks" :value="$taskSummary['done']" :note="$taskSummary['total'].' tasks in total'" icon="check-square" :href="route('admin.tasks.index', ['status' => TaskStatus::Completed->value])" /></li>
+            <li><x-workspace.stat label="Completed projects" :value="$projectSummary['completed']" :note="$projectSummary['total'].' projects in total'" icon="quality" tone="success" :href="route('admin.projects.index', ['status' => 'completed'])" /></li>
+            <li><x-workspace.stat label="Pending tasks" :value="$taskSummary['open']" :note="$taskSummary['in_progress'].' in progress'" icon="tasks" tone="warning" :href="route('admin.tasks.index')" /></li>
+            <li><x-workspace.stat label="Completed tasks" :value="$taskSummary['done']" :note="$taskSummary['total'].' tasks in total'" icon="check-square" tone="success" :href="route('admin.tasks.index', ['status' => TaskStatus::Completed->value])" /></li>
             <li><x-workspace.stat label="Overdue tasks" :value="$taskSummary['overdue']" note="Open past their deadline" icon="alert" :href="route('admin.tasks.index', ['overdue' => 1])" :alert="$taskSummary['overdue'] > 0" /></li>
         </ul>
     </section>
 
-    <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
+    <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12 xl:items-start">
         <x-workspace.panel title="Tasks by status" class="xl:col-span-5">
             <x-chart.bars
                 caption="Number of your tasks in each status"

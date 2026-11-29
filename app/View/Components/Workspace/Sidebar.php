@@ -2,6 +2,7 @@
 
 namespace App\View\Components\Workspace;
 
+use App\Models\Designation;
 use App\Models\Inquiry;
 use App\Models\User;
 use Closure;
@@ -58,6 +59,10 @@ class Sidebar extends Component
         $people = [
             ['label' => $user->isSuperAdmin() ? 'Employees' : 'My employees', 'route' => 'admin.employees.index', 'active' => 'admin.employees.*', 'icon' => 'users'],
         ];
+
+        if ($user->can('viewAny', Designation::class)) {
+            $people[] = ['label' => 'Designations', 'route' => 'admin.designations.index', 'active' => 'admin.designations.*', 'icon' => 'id-badge'];
+        }
 
         if ($user->isSuperAdmin()) {
             $people[] = ['label' => 'Administrators', 'route' => 'admin.admins.index', 'active' => 'admin.admins.*', 'icon' => 'shield'];

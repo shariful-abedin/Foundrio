@@ -36,16 +36,19 @@ it('sends guests from any admin page to the admin sign-in page', function (strin
     'deletion' => ['DELETE', '/admin/inquiries/{inquiry}'],
 ]);
 
-it('signs each staff role in on the same page and opens the dashboard of its role', function (User $user, string $dashboardPath) {
+// The Super Admin dashboard greets by time of day and first name, so the clock is fixed to the morning.
+it('signs each staff role in on the same page and opens the dashboard of its role', function (User $user, string $dashboardPath, string $heading) {
+    $this->travelTo(now()->setTime(9, 0));
+
     $response = $this->post(route('admin.login.store'), ['email' => $user->email, 'password' => 'password']);
 
     $response->assertRedirect(url($dashboardPath));
     $this->assertAuthenticatedAs($user);
-    $this->get($dashboardPath)->assertOk()->assertSeeText("Welcome, {$user->name}");
+    $this->get($dashboardPath)->assertOk()->assertSeeText(strtr($heading, [':name' => $user->name, ':first' => strtok($user->name, ' ')]));
 })->with([
-    'super administrator' => [fn () => User::factory()->superAdmin()->create(), '/admin/dashboard'],
-    'administrator' => [fn () => User::factory()->admin()->create(), '/admin/dashboard'],
-    'employee' => [fn () => User::factory()->managedBy(null)->create(), '/employee/dashboard'],
+    'super administrator' => [fn () => User::factory()->superAdmin()->create(), '/super-admin/dashboard', 'Good morning, :first'],
+    'administrator' => [fn () => User::factory()->admin()->create(), '/admin/dashboard', 'Welcome, :name'],
+    'employee' => [fn () => User::factory()->managedBy(null)->create(), '/employee/dashboard', 'Welcome, :name'],
 ]);
 
 it('takes the role from the account, ignoring a role sent with the sign-in form', function () {

@@ -35,17 +35,17 @@
         </x-slot:actions>
     </x-super-admin.page-header>
 
-    <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <x-super-admin.stat label="Progress" :value="$project->progress().'%'" :hint="$project->done_tasks_count.' of '.$project->tasks_count.' tasks done'" icon="chart" tone="info" />
         <x-super-admin.stat label="Budget" :value="$money($finances['budget'])" :hint="$finances['utilization'] === null ? 'No budget set' : $finances['utilization'].'% used'" icon="wallet" :tone="$finances['utilization'] !== null && $finances['utilization'] > 100 ? 'danger' : 'accent'" />
         <x-super-admin.stat label="Payments received" :value="$money($finances['revenue'])" icon="trending-up" tone="success" />
         <x-super-admin.stat label="Spent" :value="$money($finances['expenses'])" icon="trending-down" :tone="$finances['utilization'] !== null && $finances['utilization'] > 100 ? 'danger' : 'neutral'" />
     </div>
 
-    <div class="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12">
+    <div class="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div class="grid min-w-0 content-start gap-4 xl:col-span-8">
             <x-super-admin.card title="Overview" icon="folder">
-                <div class="grid gap-6 lg:grid-cols-2">
+                <div class="grid gap-4 lg:grid-cols-2">
                     <div>
                         <div class="flex items-center justify-between text-sm"><span class="text-ink-3">Task progress</span><span class="font-semibold tabular-nums">{{ $project->progress() }}%</span></div>
                         <x-super-admin.meter class="mt-2" :value="$project->progress()" :label="'Task progress'" />
@@ -76,7 +76,7 @@
 
             <x-super-admin.card title="Tasks" description="Open work first. Tasks open in the admin workspace." icon="tasks" :padded="false">
                 @if ($tasks->isEmpty())
-                    <div class="p-6"><x-super-admin.empty title="No tasks in this project" icon="tasks" /></div>
+                    <div class="p-4"><x-super-admin.empty title="No tasks in this project" icon="tasks" /></div>
                 @else
                     <div class="overflow-x-auto">
                         <table class="sa-table">
@@ -97,7 +97,7 @@
                 @endif
             </x-super-admin.card>
 
-            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
                 <x-super-admin.card title="Team" icon="users">
                     @if ($project->members->isEmpty())
                         <p class="text-sm text-ink-3">No team members yet.</p>
@@ -180,7 +180,7 @@
             </x-super-admin.card>
 
             @unless ($isCompleted)
-                <section class="rounded-3xl border border-danger/20 bg-danger-soft/40 p-5 backdrop-blur-xl sm:p-6" aria-labelledby="close-title">
+                <section class="rounded-2xl border border-danger/20 bg-danger-soft/40 p-5 backdrop-blur-xl sm:p-6" aria-labelledby="close-title">
                     <h2 id="close-title" class="flex items-center gap-2 font-display text-base font-semibold text-[#8a1a12]"><x-super-admin.icon name="x-circle" class="size-4.5" />Close project</h2>
                     <p class="mt-2 text-sm leading-relaxed text-ink-2">Marks the project completed and posts your reason on its timeline for the team.</p>
                     <form method="POST" action="{{ route('super-admin.projects.close', $project) }}" class="mt-4 grid gap-4" data-submit-state>

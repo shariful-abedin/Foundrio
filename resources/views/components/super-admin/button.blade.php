@@ -26,7 +26,7 @@
         @if ($icon)
             <x-super-admin.icon :name="$icon" class="size-4 shrink-0" />
         @endif
-        <span>{{ $slot }}</span>
+        <span class="inline-flex items-center gap-1.5">{{ $slot }}</span>
     </a>
 @else
     <button
@@ -37,6 +37,6 @@
         @if ($icon)
             <x-super-admin.icon :name="$icon" class="size-4 shrink-0" />
         @endif
-        <span @if ($type === 'submit') data-submit-label @endif>{{ $slot }}</span>
+        <span class="inline-flex items-center gap-1.5" @if ($type === 'submit') data-submit-label @endif>{{ $slot }}</span>
     </button>
 @endif

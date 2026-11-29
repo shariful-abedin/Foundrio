@@ -53,13 +53,14 @@ describe('AuditEvent::group', function () {
 });
 
 describe('AuditEvent::groupOptions', function () {
-    // Expected: exactly the seven filter groups, from "Sign-in & security" to
+    // Expected: exactly the eight filter groups, from "Sign-in & security" to
     // "Inquiries", in that order.
     it('offers every filterable area with a readable label', function () {
         expect(AuditEvent::groupOptions())->toBe([
             'auth' => 'Sign-in & security',
             'admin' => 'Administrator accounts',
             'employee' => 'Employee accounts',
+            'designation' => 'Designations',
             'project' => 'Projects',
             'task' => 'Tasks',
             'finance' => 'Finance',

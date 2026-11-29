@@ -5,9 +5,9 @@
         <x-icon name="arrow-left" class="size-4" />{{ $administrator->name }}
     </a>
 
-    <x-super-admin.page-header class="mt-4" eyebrow="Administrator" title="Edit details" description="Change the name or sign-in email address. The password is reset separately from the administrator’s page." />
+    <x-super-admin.page-header class="mt-4" title="Edit details" description="Change the name or sign-in email address. The password is reset separately from the administrator’s page." />
 
-    <form method="POST" action="{{ route('super-admin.admins.update', $administrator) }}" class="mt-8 grid max-w-3xl gap-6" data-submit-state>
+    <form method="POST" action="{{ route('super-admin.admins.update', $administrator) }}" class="mt-4 grid max-w-3xl gap-4" data-submit-state>
         @csrf
         @method('PUT')
 

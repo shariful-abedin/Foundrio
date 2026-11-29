@@ -24,6 +24,10 @@ enum AuditEvent: string
     case EmployeeDeleted = 'employee.deleted';
     case EmployeeTransferred = 'employee.transferred';
 
+    case DesignationCreated = 'designation.created';
+    case DesignationUpdated = 'designation.updated';
+    case DesignationDeleted = 'designation.deleted';
+
     case AdminCreated = 'admin.created';
     case AdminUpdated = 'admin.updated';
     case AdminDeactivated = 'admin.deactivated';
@@ -110,6 +114,7 @@ enum AuditEvent: string
             'auth' => 'Sign-in & security',
             'admin' => 'Administrator accounts',
             'employee' => 'Employee accounts',
+            'designation' => 'Designations',
             'project' => 'Projects',
             'task' => 'Tasks',
             'finance' => 'Finance',

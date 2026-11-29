@@ -1,4 +1,4 @@
-{{-- Shared by hire and edit. Expects $departments, $managers and optionally $employee. --}}
+{{-- Shared by hire and edit. Expects $departments, $designations, $managers and optionally $employee. --}}
 @php $profile = $employee?->employeeProfile; @endphp
 
 <x-super-admin.card title="Account" icon="user">
@@ -15,7 +15,7 @@
 
 <x-super-admin.card title="Role in the company" icon="building">
     <div class="grid gap-5 sm:grid-cols-2">
-        <x-super-admin.field name="designation" label="Designation" :value="$profile?->designation" required maxlength="100" placeholder="e.g. Site Engineer" />
+        <x-super-admin.select name="designation" label="Designation" :options="$designations" :selected="$profile?->designation" placeholder="Choose a designation" required />
         <x-super-admin.select name="department" label="Department" :options="$departments" :selected="$profile?->department?->value" placeholder="Choose a department" required />
         <x-super-admin.select name="manager_id" label="Administrator" :options="$managers" :selected="$profile?->managed_by" placeholder="No administrator" hint="The administrator who assigns their work." />
         <x-super-admin.field name="joined_on" type="date" label="Joined on" :value="$profile?->joined_on?->toDateString()" :max="now()->toDateString()" />

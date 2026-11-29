@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\AdministratorController;
 use App\Http\Controllers\Admin\AdministratorStatusController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\DesignationController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\EmployeeStatusController;
 use App\Http\Controllers\Admin\FinancialTransactionController;
@@ -95,6 +96,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
 
         Route::resource('employees', EmployeeController::class)->except('destroy');
+        Route::resource('designations', DesignationController::class)->except('show');
         Route::patch('/employees/{employee}/status', EmployeeStatusController::class)->name('employees.status');
         Route::resource('projects', AdminProjectController::class)->except('destroy');
         Route::post('/projects/{project}/updates', ProjectUpdateController::class)->name('projects.updates.store');

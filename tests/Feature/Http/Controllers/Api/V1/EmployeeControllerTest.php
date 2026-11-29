@@ -109,14 +109,14 @@ describe('update', function () {
 
         $response = $this->actingAs($administrator)->putJson(route('api.v1.employees.update', $employee), apiEmployeeInput([
             'email' => 'Renamed@Example.com',
-            'designation' => 'Lead Engineer',
+            'designation' => 'Construction Manager',
             'password' => 'Ignored!Passw0rd',
             'password_confirmation' => 'Ignored!Passw0rd',
         ]));
 
         $response->assertOk()
             ->assertJsonPath('data.email', 'renamed@example.com')
-            ->assertJsonPath('data.designation', 'Lead Engineer')
+            ->assertJsonPath('data.designation', 'Construction Manager')
             ->assertJsonPath('data.manager.id', $administrator->id);
         expect($employee->fresh()->password)->toBe($passwordHash);
         $this->assertDatabaseHas('activity_logs', ['event' => AuditEvent::EmployeeUpdated->value, 'subject_id' => $employee->id]);

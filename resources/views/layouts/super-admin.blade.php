@@ -24,10 +24,10 @@
 
         <x-super-admin.sidebar :user="$superAdmin" :unread-notifications="$unreadNotifications" />
 
-        <div class="flex min-h-screen flex-col lg:pl-72">
+        <div class="flex min-h-screen flex-col lg:pl-64">
             <x-super-admin.topbar :user="$superAdmin" :title="$title" :unread-notifications="$unreadNotifications" />
 
-            <main id="main" tabindex="-1" class="grow px-3 pt-6 pb-16 outline-none sm:px-4 lg:px-6">
+            <main id="main" tabindex="-1" class="grow px-3 pt-4 pb-8 outline-none lg:px-5">
                 <div class="mx-auto w-full max-w-[96rem]">
                     @if (session('status'))
                         <x-super-admin.alert class="mb-6">{{ session('status') }}</x-super-admin.alert>
@@ -43,7 +43,7 @@
                 </div>
             </main>
 
-            <footer class="px-3 pb-6 sm:px-4 lg:px-6">
+            <footer class="px-3 pb-3 lg:px-5">
                 <div class="mx-auto flex w-full max-w-[96rem] flex-wrap items-center justify-between gap-3 px-2 text-xs text-ink-3">
                     <p>&copy; {{ now()->year }} {{ config('site.name') }} · Super Admin console</p>
                     <p class="inline-flex items-center gap-1.5"><x-super-admin.icon name="lock" class="size-3.5" />Every sensitive action is recorded in the audit log.</p>

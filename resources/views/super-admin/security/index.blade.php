@@ -1,16 +1,16 @@
 @extends('layouts.super-admin', ['title' => 'Security'])
 
 @section('content')
-    <x-super-admin.page-header eyebrow="Governance" title="Security centre" description="Login rules, account restrictions and sign-in problems. Blocking or signing out an account takes effect on its very next request." />
+    <x-super-admin.page-header title="Security centre" />
 
-    <div class="mt-8 grid grid-cols-2 gap-4 xl:grid-cols-4">
+    <div class="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
         <x-super-admin.stat label="Failed sign-ins (7 days)" :value="$stats['failed']" icon="x-circle" :tone="$stats['failed'] > 0 ? 'warning' : 'neutral'" :href="route('super-admin.activity.index', ['group' => 'auth'])" />
         <x-super-admin.stat label="Lockouts (7 days)" :value="$stats['lockouts']" icon="lock" :tone="$stats['lockouts'] > 0 ? 'danger' : 'neutral'" />
         <x-super-admin.stat label="Blocked accounts" :value="$stats['blocked']" icon="alert" :tone="$stats['blocked'] > 0 ? 'danger' : 'neutral'" :href="route('super-admin.security.index', ['status' => 'blocked'])" />
         <x-super-admin.stat label="Two-factor enabled" :value="$stats['two_factor'].' / '.$stats['staff']" hint="Staff accounts using an authenticator app" icon="shield" tone="success" />
     </div>
 
-    <div class="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12">
+    <div class="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div class="grid min-w-0 content-start gap-4 xl:col-span-8">
             <x-super-admin.filters :action="route('super-admin.security.index')" :search="$search" search-placeholder="Search staff by name or email" :active="$search !== '' || $role || $status">
                 <x-super-admin.select name="role" label="Role" compact :options="['super_admin' => 'Super Admin', 'admin' => 'Administrator', 'employee' => 'Employee']" :selected="$role?->value" placeholder="Any role" />
@@ -19,7 +19,7 @@
 
             <x-super-admin.card title="Staff accounts" description="Open an account to block, unblock or end all of its sessions." icon="users" :padded="false">
                 @if ($accounts->isEmpty())
-                    <div class="p-6"><x-super-admin.empty title="No accounts found" icon="users" /></div>
+                    <div class="p-4"><x-super-admin.empty title="No accounts found" icon="users" /></div>
                 @else
                     <ul class="divide-y divide-line">
                         @foreach ($accounts as $account)

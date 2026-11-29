@@ -5,9 +5,9 @@
         <x-icon name="arrow-left" class="size-4" />Administrators
     </a>
 
-    <x-super-admin.page-header class="mt-4" eyebrow="Organisation" title="Add an administrator" description="The account starts with a temporary password that you share privately. They must choose their own password the first time they sign in at /admin/login." />
+    <x-super-admin.page-header class="mt-4" title="Add an administrator" description="The account starts with a temporary password that you share privately. They must choose their own password the first time they sign in at /admin/login." />
 
-    <form method="POST" action="{{ route('super-admin.admins.store') }}" class="mt-8 grid max-w-3xl gap-6" data-submit-state>
+    <form method="POST" action="{{ route('super-admin.admins.store') }}" class="mt-4 grid max-w-3xl gap-4" data-submit-state>
         @csrf
 
         <x-super-admin.card title="Account" icon="user">

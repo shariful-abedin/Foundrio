@@ -1,26 +1,26 @@
 @extends('layouts.super-admin', ['title' => 'Administrators'])
 
 @section('content')
-    <x-super-admin.page-header eyebrow="Organisation" title="Administrators" description="Create, edit, disable and delete administrator accounts, reset their passwords and see what each one manages. Super Admin accounts are never managed here.">
+    <x-super-admin.page-header title="Administrators">
         <x-slot:actions>
             <x-super-admin.button :href="route('super-admin.admins.create')" icon="plus">Add administrator</x-super-admin.button>
         </x-slot:actions>
     </x-super-admin.page-header>
 
-    <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <x-super-admin.stat label="All administrators" :value="$totals['all']" icon="shield" tone="accent" />
         <x-super-admin.stat label="Active" :value="$totals['active']" icon="check-circle" tone="success" />
         <x-super-admin.stat label="Disabled" :value="$totals['disabled']" icon="x-circle" />
         <x-super-admin.stat label="Blocked" :value="$totals['blocked']" icon="lock" :tone="$totals['blocked'] > 0 ? 'danger' : 'neutral'" />
     </div>
 
-    <x-super-admin.filters class="mt-6" :action="route('super-admin.admins.index')" :search="$search" search-placeholder="Search by name or email" :active="$search !== '' || $status">
+    <x-super-admin.filters class="mt-3" :action="route('super-admin.admins.index')" :search="$search" search-placeholder="Search by name or email" :active="$search !== '' || $status">
         <x-super-admin.select name="status" label="Status" compact :options="['active' => 'Active', 'disabled' => 'Disabled', 'blocked' => 'Blocked']" :selected="$status" placeholder="Any status" />
     </x-super-admin.filters>
 
     <x-super-admin.card class="mt-4" :padded="false">
         @if ($administrators->isEmpty())
-            <div class="p-6">
+            <div class="p-4">
                 <x-super-admin.empty title="No administrators found" icon="shield">
                     @if ($search !== '' || $status)
                         Try another search or filter.
@@ -72,5 +72,5 @@
         @endif
     </x-super-admin.card>
 
-    <div class="mt-6">{{ $administrators->links('super-admin.partials.pagination') }}</div>
+    <div class="mt-3">{{ $administrators->links('super-admin.partials.pagination') }}</div>
 @endsection

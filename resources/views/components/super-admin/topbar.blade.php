@@ -4,9 +4,9 @@
     'unreadNotifications' => 0,
 ])
 
-<header data-sa-topbar class="sticky top-0 z-30 px-3 pt-3 sm:px-4 lg:px-6">
-    <div class="glass flex h-16 items-center gap-3 rounded-2xl px-3 sm:px-4">
-        <a href="#sa-sidebar" data-sa-menu-toggle aria-controls="sa-sidebar" aria-expanded="false" class="flex size-10 items-center justify-center rounded-xl text-ink-2 transition hover:bg-white/70 hover:text-ink lg:hidden">
+<header data-sa-topbar class="sticky top-0 z-30 border-b border-line bg-white">
+    <div class="flex h-14 items-center gap-3 px-3 sm:px-4">
+        <a href="#sa-sidebar" data-sa-menu-toggle aria-controls="sa-sidebar" aria-expanded="false" class="flex size-10 items-center justify-center rounded-lg text-ink-2 transition hover:bg-ink/5 hover:text-ink lg:hidden">
             <x-super-admin.icon name="menu" class="size-5" />
             <span class="sr-only">Open navigation</span>
         </a>
@@ -22,12 +22,12 @@
         </nav>
 
         <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <a href="{{ route('super-admin.reports.index') }}" class="hidden h-10 items-center gap-2 rounded-xl px-3 text-sm font-medium text-ink-2 transition hover:bg-white/70 hover:text-ink md:inline-flex">
+            <a href="{{ route('super-admin.reports.index') }}" class="hidden h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-ink-2 transition hover:bg-ink/5 hover:text-ink md:inline-flex">
                 <x-super-admin.icon name="chart" class="size-4.5 text-ink-3" />
                 Reports
             </a>
 
-            <a href="{{ route('super-admin.notifications.index') }}" class="relative flex size-10 items-center justify-center rounded-xl text-ink-2 transition hover:bg-white/70 hover:text-ink">
+            <a href="{{ route('super-admin.notifications.index') }}" class="relative flex size-10 items-center justify-center rounded-lg text-ink-2 transition hover:bg-ink/5 hover:text-ink">
                 <x-super-admin.icon name="bell" class="size-5" />
                 <span class="sr-only">Notifications{{ $unreadNotifications > 0 ? ', '.$unreadNotifications.' unread' : '' }}</span>
                 @if ($unreadNotifications > 0)
@@ -35,8 +35,8 @@
                 @endif
             </a>
 
-            <details data-sa-menu class="relative">
-                <summary class="flex cursor-pointer items-center gap-2.5 rounded-xl py-1 pr-2 pl-1 transition hover:bg-white/70">
+            <details data-menu class="relative">
+                <summary class="flex cursor-pointer items-center gap-2.5 rounded-lg py-1 pr-2 pl-1 transition hover:bg-ink/5">
                     <x-super-admin.avatar :user="$user" />
                     <span class="hidden text-left leading-tight xl:block">
                         <span class="block text-sm font-semibold">{{ $user->name }}</span>
@@ -46,7 +46,7 @@
                     <span class="sr-only xl:hidden">Account menu for {{ $user->name }}</span>
                 </summary>
 
-                <div class="glass-strong absolute right-0 mt-2 w-64 origin-top-right animate-rise rounded-2xl p-2" role="menu">
+                <div class="absolute right-0 mt-2 w-64 origin-top-right animate-rise rounded-xl border border-line bg-white p-2 shadow-[var(--shadow-float)]" role="menu">
                     <div class="px-3 py-2.5">
                         <p class="truncate text-sm font-semibold">{{ $user->name }}</p>
                         <p class="truncate text-xs text-ink-3">{{ $user->email }}</p>
@@ -57,19 +57,19 @@
                         @endif
                     </div>
                     <div class="my-1 h-px bg-line"></div>
-                    <a role="menuitem" href="{{ route('workspace.profile.show') }}" class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink-2 transition hover:bg-white hover:text-ink">
+                    <a role="menuitem" href="{{ route('workspace.profile.show') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-2 transition hover:bg-ink/5 hover:text-ink">
                         <x-icon name="user" class="size-4.5 text-ink-3" />Profile, password & 2FA
                     </a>
-                    <a role="menuitem" href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink-2 transition hover:bg-white hover:text-ink">
+                    <a role="menuitem" href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-2 transition hover:bg-ink/5 hover:text-ink">
                         <x-super-admin.icon name="building" class="size-4.5 text-ink-3" />Admin workspace
                     </a>
-                    <a role="menuitem" href="{{ route('home') }}" class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink-2 transition hover:bg-white hover:text-ink">
+                    <a role="menuitem" href="{{ route('home') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-2 transition hover:bg-ink/5 hover:text-ink">
                         <x-icon name="arrow-up-right" class="size-4.5 text-ink-3" />View website
                     </a>
                     <div class="my-1 h-px bg-line"></div>
                     <form method="POST" action="{{ route('admin.logout') }}">
                         @csrf
-                        <button type="submit" role="menuitem" class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-danger transition hover:bg-danger-soft">
+                        <button type="submit" role="menuitem" class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-danger transition hover:bg-danger-soft">
                             <x-super-admin.icon name="logout" class="size-4.5" />Sign out
                         </button>
                     </form>

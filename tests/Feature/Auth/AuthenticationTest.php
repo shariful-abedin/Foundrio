@@ -69,7 +69,7 @@ it('sends each role to its own area after signing in', function (User $user, str
     $response->assertRedirect(route($home));
     $this->assertAuthenticatedAs($user);
 })->with([
-    'super administrator' => [fn () => User::factory()->superAdmin()->create(), 'admin.dashboard'],
+    'super administrator' => [fn () => User::factory()->superAdmin()->create(), 'super-admin.dashboard'],
     'administrator' => [fn () => User::factory()->admin()->create(), 'admin.dashboard'],
     'employee' => [fn () => User::factory()->employee()->create(), 'employee.dashboard'],
 ]);

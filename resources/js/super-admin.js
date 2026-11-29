@@ -1,4 +1,5 @@
 import { initChartTooltips } from './portal/chart-tooltips';
+import { initMenus } from './portal/menu';
 import { initPasswordToggles } from './portal/password-toggle';
 import { initSubmitStates } from './portal/submit-state';
 
@@ -8,6 +9,7 @@ initPasswordToggles();
 initSubmitStates();
 initChartTooltips();
 initSidebar();
+initNavGroups();
 initMenus();
 initConfirmPhrases();
 
@@ -60,32 +62,41 @@ function initSidebar() {
 }
 
 /**
- * Dropdown menus built on <details>: close on an outside click or Escape.
+ * Sidebar groups are <details> dropdowns. Which ones the viewer left open is
+ * remembered in this browser; the group holding the current page always
+ * opens. Storage can be unavailable (private mode), so every access is
+ * guarded and the server-rendered state stays as the fallback.
  */
-function initMenus() {
-    const menus = [...document.querySelectorAll('details[data-sa-menu]')];
+function initNavGroups() {
+    const groups = [...document.querySelectorAll('details[data-sa-nav-group]')];
+    const storageKey = 'sa-nav-groups';
 
-    if (!menus.length) {
+    if (!groups.length) {
         return;
     }
 
-    document.addEventListener('click', (event) => {
-        menus.forEach((menu) => {
-            if (menu.open && !menu.contains(event.target)) {
-                menu.open = false;
-            }
-        });
-    });
+    let saved = {};
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') {
-            return;
+    try {
+        saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+    } catch {
+        saved = {};
+    }
+
+    groups.forEach((group) => {
+        const key = group.dataset.saNavGroup;
+
+        if (!group.hasAttribute('data-sa-nav-current') && typeof saved[key] === 'boolean') {
+            group.open = saved[key];
         }
 
-        menus.forEach((menu) => {
-            if (menu.open) {
-                menu.open = false;
-                menu.querySelector('summary')?.focus();
+        group.addEventListener('toggle', () => {
+            saved[key] = group.open;
+
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(saved));
+            } catch {
+                // Not remembered this time; the sidebar still works.
             }
         });
     });

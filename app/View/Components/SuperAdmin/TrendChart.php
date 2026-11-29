@@ -18,7 +18,7 @@ class TrendChart extends Component
 {
     public const WIDTH = 720;
 
-    public const HEIGHT = 250;
+    public const HEIGHT = 190;
 
     private const TOP = 14;
 

@@ -10,8 +10,9 @@ use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 use Laravel\Fortify\Contracts\TwoFactorLoginResponse as TwoFactorLoginResponseContract;
 
 /**
- * Sends each role to its own area: super administrators and administrators
- * to /admin/dashboard, employees to /employee/dashboard. A previously
+ * Sends each role to its own area: super administrators to
+ * /super-admin/dashboard, administrators to /admin/dashboard and employees
+ * to /employee/dashboard (UserRole::homeRoute()). A previously
  * intended URL is honoured only when it belongs to the signed-in user's
  * area (or the pages all staff share), so a link to an admin page never
  * bounces an employee into a 403.

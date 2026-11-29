@@ -1,4 +1,6 @@
 {{-- Project inquiries from the public "Start a project" form, shown on both admin dashboards. --}}
+@use('App\Enums\InquiryStatus')
+
 <section class="mt-14" aria-labelledby="inquiries-title">
     <div class="flex flex-wrap items-end justify-between gap-4">
         <h2 id="inquiries-title" class="font-display text-xl font-semibold tracking-tight">Recent project inquiries</h2>
@@ -10,25 +12,48 @@
         @endif
     </div>
 
-    <dl class="mt-6 grid gap-px overflow-hidden rounded-xl border border-paper/10 bg-paper/10 shadow-card sm:grid-cols-2 xl:grid-cols-4">
-        <div class="bg-charcoal p-5">
-            <dt class="text-sm font-medium text-paper/70">Inquiries received</dt>
-            <dd class="mt-2 font-display text-2xl font-semibold tabular-nums">{{ $inquirySummary['total'] }}</dd>
-        </div>
-        <div class="bg-charcoal p-5">
-            <dt class="text-sm font-medium text-paper/70">New inquiries</dt>
-            <dd class="mt-2 font-display text-2xl font-semibold tabular-nums">{{ $inquirySummary['new'] }}</dd>
-            <dd class="mt-1 text-sm text-paper/55">{{ trans_choice('{0} None unread|{1} :count not yet opened|[2,*] :count not yet opened', $inquirySummary['unread']) }}</dd>
-        </div>
-        <div class="bg-charcoal p-5">
-            <dt class="text-sm font-medium text-paper/70">In progress</dt>
-            <dd class="mt-2 font-display text-2xl font-semibold tabular-nums">{{ $inquirySummary['in_progress'] }}</dd>
-        </div>
-        <div class="bg-charcoal p-5">
-            <dt class="text-sm font-medium text-paper/70">Completed</dt>
-            <dd class="mt-2 font-display text-2xl font-semibold tabular-nums">{{ $inquirySummary['completed'] }}</dd>
-        </div>
-    </dl>
+    {{-- The same cards as the figures above, so the whole dashboard reads as one set. --}}
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <li>
+            <x-workspace.stat
+                label="Inquiries received"
+                :value="$inquirySummary['total']"
+                note="Quote requests from the website"
+                icon="consult"
+                tone="info"
+                :href="route('admin.inquiries.index')"
+            />
+        </li>
+        <li>
+            <x-workspace.stat
+                label="New inquiries"
+                :value="$inquirySummary['new']"
+                :note="trans_choice('{0} None unread|{1} :count not yet opened|[2,*] :count not yet opened', $inquirySummary['unread'])"
+                icon="mail"
+                :href="route('admin.inquiries.index', ['status' => InquiryStatus::New->value])"
+            />
+        </li>
+        <li>
+            <x-workspace.stat
+                label="In progress"
+                :value="$inquirySummary['in_progress']"
+                note="Being handled right now"
+                icon="clock"
+                tone="warning"
+                :href="route('admin.inquiries.index', ['status' => InquiryStatus::InProgress->value])"
+            />
+        </li>
+        <li>
+            <x-workspace.stat
+                label="Completed"
+                :value="$inquirySummary['completed']"
+                note="Answered and closed"
+                icon="check-square"
+                tone="success"
+                :href="route('admin.inquiries.index', ['status' => InquiryStatus::Completed->value])"
+            />
+        </li>
+    </ul>
 
     @if ($recentInquiries->isEmpty())
         <x-workspace.empty icon="consult" title="No project inquiries yet" class="mt-6">

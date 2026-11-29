@@ -56,13 +56,13 @@ describe('LoginResponse::toResponse', function () {
         expect($request->session()->has('url.intended'))->toBeFalse();
     });
 
-    // Expected: super admin and admin go to the admin dashboard, an employee to the employee dashboard.
+    // Expected: each role goes to its own dashboard: super admin, admin and employee.
     it('sends each role to its own dashboard when nothing was requested', function (string $role, string $home) {
         $response = (new LoginResponse)->toResponse(requestAfterSignIn(User::factory()->{$role}()->make()));
 
         expect($response->getTargetUrl())->toBe(route($home));
     })->with([
-        ['superAdmin', 'admin.dashboard'],
+        ['superAdmin', 'super-admin.dashboard'],
         ['admin', 'admin.dashboard'],
         ['employee', 'employee.dashboard'],
     ]);
