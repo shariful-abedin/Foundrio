@@ -7,7 +7,7 @@
         <meta name="robots" content="noindex, nofollow">
         <meta name="theme-color" content="#e8eaee">
 
-        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <x-site.favicon />
         @fonts
         @vite(['resources/css/super-admin.css', 'resources/js/super-admin.js'])
     </head>

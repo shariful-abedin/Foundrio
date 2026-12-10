@@ -27,6 +27,7 @@ describe('FinancialTransaction::creator', function () {
     // Expected: the creator is still returned after their account is deleted, so the
     // ledger keeps its history.
     it('still finds a creator whose account was deleted', function () {
+        User::factory()->superAdmin()->create(['name' => 'Original Super Admin']);
         $creator = User::factory()->superAdmin()->create(['name' => 'Former Ledger Keeper']);
         $entry = FinancialTransaction::factory()->create(['created_by' => $creator->id]);
         $creator->delete();

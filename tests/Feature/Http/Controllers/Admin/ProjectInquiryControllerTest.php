@@ -81,7 +81,7 @@ it('searches by client name, project title or email', function (string $term) {
 
 it('finds an inquiry by its ID', function (Closure $searchTerm) {
     $wanted = Inquiry::factory()->create(['subject' => 'Riverside office tower']);
-    Inquiry::factory()->create(['subject' => 'Lakeside villa']);
+    Inquiry::factory()->create(['subject' => 'Lakeside villa', 'name' => 'Lakeside Client', 'email' => 'lakeside@example.com']);
 
     $response = $this->actingAs(User::factory()->admin()->create())->get(route('admin.inquiries.index', ['search' => $searchTerm($wanted)]));
 

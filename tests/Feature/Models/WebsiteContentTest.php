@@ -26,6 +26,7 @@ describe('WebsiteContent::editor', function () {
 
     // Expected: the editor is still returned after their account is soft-deleted.
     it('still names the editor after their account has been deleted', function () {
+        User::factory()->superAdmin()->create(['name' => 'Original Super Admin']);
         $administrator = User::factory()->superAdmin()->create();
         $content = websiteContentEditedBy($administrator);
 

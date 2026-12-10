@@ -25,10 +25,13 @@ describe('UserRole::label', function () {
 });
 
 describe('UserRole::homeRoute', function () {
-    // Expected: the home route is "admin.dashboard" for super admins and admins.
-    it('sends both administrator roles to the admin dashboard', function (UserRole $role) {
-        expect($role->homeRoute())->toBe('admin.dashboard');
-    })->with([UserRole::SuperAdmin, UserRole::Admin]);
+    // Expected: "super-admin.dashboard" for super admins, "admin.dashboard" for admins.
+    it('sends each administrator role to its own dashboard', function (UserRole $role, string $route) {
+        expect($role->homeRoute())->toBe($route);
+    })->with([
+        [UserRole::SuperAdmin, 'super-admin.dashboard'],
+        [UserRole::Admin, 'admin.dashboard'],
+    ]);
 
     // Expected: the home route is "employee.dashboard".
     it('sends employees to their own dashboard', function () {
@@ -42,11 +45,11 @@ describe('UserRole::homeRoute', function () {
 });
 
 describe('UserRole::areaPath', function () {
-    // Expected: "admin" for both administrator roles, "employee" for employees.
+    // Expected: "super-admin" for super admins, "admin" for admins, "employee" for employees.
     it('gives administrators and employees their URL prefix', function (UserRole $role, string $path) {
         expect($role->areaPath())->toBe($path);
     })->with([
-        [UserRole::SuperAdmin, 'admin'],
+        [UserRole::SuperAdmin, 'super-admin'],
         [UserRole::Admin, 'admin'],
         [UserRole::Employee, 'employee'],
     ]);
@@ -70,14 +73,18 @@ describe('UserRole::taskRoute', function () {
 });
 
 describe('UserRole::workspacePaths', function () {
-    // Expected: [own area, "workspace"] for every staff role.
+    // Expected: [own area, "workspace"] for admins and employees.
     it('lets staff return to their own area and the shared workspace', function (UserRole $role, string $area) {
         expect($role->workspacePaths())->toBe([$area, UserRole::SHARED_WORKSPACE_PATH]);
     })->with([
-        [UserRole::SuperAdmin, 'admin'],
         [UserRole::Admin, 'admin'],
         [UserRole::Employee, 'employee'],
     ]);
+
+    // Expected: ["super-admin", "admin", "workspace"], since super admins also use the admin panel.
+    it('lets super admins return to their own panel, the admin panel and the shared workspace', function () {
+        expect(UserRole::SuperAdmin->workspacePaths())->toBe(['super-admin', 'admin', UserRole::SHARED_WORKSPACE_PATH]);
+    });
 
     // Expected: an empty list.
     it('gives the retired User role nowhere to return to', function () {

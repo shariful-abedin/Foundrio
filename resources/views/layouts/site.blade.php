@@ -10,7 +10,7 @@
             :description="$description ?? config('site.description')"
         />
 
-        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <x-site.favicon />
         @stack('preloads')
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])

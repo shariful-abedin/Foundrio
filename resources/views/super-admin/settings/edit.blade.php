@@ -32,7 +32,7 @@
                         <x-super-admin.icon name="building" class="size-8 text-ink-3" />
                     @endif
                 </div>
-                <p class="text-sm text-ink-3">{{ $logoVersion ? 'Used in the sidebar and on PDF reports.' : 'No logo uploaded; the Foundrio mark is used.' }}</p>
+                <p class="text-sm text-ink-3">{{ $logoVersion ? 'Shown on the website, the sign-in pages, every panel, the browser tab and PDF reports.' : 'No logo uploaded; the Foundrio mark is used.' }}</p>
             </div>
             <form method="POST" action="{{ route('super-admin.settings.logo.store') }}" enctype="multipart/form-data" class="mt-5 grid gap-3" data-submit-state>
                 @csrf

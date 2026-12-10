@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\TaskController as AdminTaskController;
 use App\Http\Controllers\Auth\ChangePasswordController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\BrandingLogoController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
@@ -42,6 +43,9 @@ Route::get('/projects/{slug}', [ProjectController::class, 'show'])->where('slug'
 
 Route::get('/team', TeamController::class)->name('team');
 Route::get('/contact', ContactController::class)->name('contact');
+
+// The company logo the Super Admin uploads (Settings), for every page and the browser tab.
+Route::get('/branding/logo.png', BrandingLogoController::class)->name('branding.logo');
 
 Route::get('/start-a-project', [ProjectInquiryController::class, 'create'])->name('project-inquiry.create');
 Route::post('/start-a-project', [ProjectInquiryController::class, 'store'])->middleware('throttle:inquiries')->name('project-inquiry.store');

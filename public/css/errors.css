@@ -1,0 +1,902 @@
+/*
+|--------------------------------------------------------------------------
+| Foundrio error pages
+|--------------------------------------------------------------------------
+| Loaded only by resources/views/errors/page.blade.php. Every rule is scoped
+| under body.error-page and every class carries the `error-page-` prefix,
+| so nothing here can reach the public website or the panels. The palette
+| mirrors the site's design tokens (resources/css/app.css) without
+| importing that file, so the error pages render even without a Vite build.
+*/
+
+.error-page {
+    --error-page-ink: #0c0d0e;
+    --error-page-charcoal: #141618;
+    --error-page-graphite: #22252a;
+    --error-page-steel: #3a3e44;
+    --error-page-concrete: #8b8e92;
+    --error-page-stone: #b8b4ac;
+    --error-page-bone: #e9e5de;
+    --error-page-paper: #f5f3ef;
+    --error-page-brass: #b8996a;
+
+    --error-page-accent: var(--error-page-brass);
+    --error-page-accent-soft: rgb(184 153 106 / 0.14);
+    --error-page-accent-glow: rgb(184 153 106 / 0.16);
+
+    --error-page-rule: rgb(233 229 222 / 0.09);
+    --error-page-line: rgb(233 229 222 / 0.8);
+    --error-page-line-thin: rgb(233 229 222 / 0.42);
+    --error-page-line-guide: rgb(233 229 222 / 0.2);
+    --error-page-panel: #1a1d21;
+    --error-page-panel-light: #23272c;
+
+    --error-page-font-display: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --error-page-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --error-page-font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+
+    --error-page-ease: cubic-bezier(0.22, 0.7, 0.18, 1);
+    --error-page-ease-swing: cubic-bezier(0.45, 0, 0.55, 1);
+
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: var(--error-page-ink);
+    color: var(--error-page-bone);
+    font-family: var(--error-page-font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Server-side errors (5xx) swap the brass accent for a warmer site-hazard amber. */
+.error-page--server {
+    --error-page-accent: #d6a24a;
+    --error-page-accent-soft: rgb(214 162 74 / 0.14);
+    --error-page-accent-glow: rgb(214 162 74 / 0.15);
+}
+
+.error-page *,
+.error-page *::before,
+.error-page *::after {
+    box-sizing: border-box;
+}
+
+.error-page :where(h1, p, dl, dd) {
+    margin: 0;
+}
+
+.error-page ::selection {
+    background-color: var(--error-page-accent);
+    color: var(--error-page-ink);
+}
+
+/*
+| Backdrop: blueprint grid, a soft accent glow and the outlined status code.
+*/
+.error-page-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.error-page-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgb(233 229 222 / 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(233 229 222 / 0.055) 1px, transparent 1px),
+        linear-gradient(to right, rgb(233 229 222 / 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(233 229 222 / 0.025) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 60% 40%, #000 20%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 75% at 60% 40%, #000 20%, transparent 100%);
+}
+
+.error-page-glow {
+    position: absolute;
+    top: -20vmax;
+    right: -15vmax;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--error-page-accent-glow) 0%, transparent 62%);
+    animation: error-page-breathe 9s var(--error-page-ease-swing) infinite;
+}
+
+.error-page-numeral {
+    position: absolute;
+    right: -0.04em;
+    bottom: -0.16em;
+    font-family: var(--error-page-font-display);
+    font-size: clamp(12rem, 34vw, 32rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(233 229 222 / 0.07);
+    user-select: none;
+}
+
+/*
+| Shell, header and footer.
+*/
+.error-page-shell {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    width: 100%;
+    max-width: 82rem;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
+
+.error-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--error-page-rule);
+}
+
+.error-page-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--error-page-paper);
+    text-decoration: none;
+    border-radius: 2px;
+}
+
+.error-page-brand-mark {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.error-page-brand-mark-accent {
+    fill: var(--error-page-brass);
+}
+
+.error-page-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.error-page-brand-name {
+    font-family: var(--error-page-font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.error-page-brand-descriptor {
+    font-size: 0.66rem;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--error-page-concrete);
+}
+
+.error-page-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid rgb(233 229 222 / 0.14);
+    border-radius: 999px;
+    font-family: var(--error-page-font-display);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--error-page-stone);
+    white-space: nowrap;
+}
+
+.error-page-status-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background-color: var(--error-page-accent);
+    box-shadow: 0 0 0 0 var(--error-page-accent);
+    animation: error-page-pulse 2.2s ease-out infinite;
+}
+
+.error-page-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--error-page-rule);
+    font-size: 0.78rem;
+    color: var(--error-page-concrete);
+}
+
+.error-page-footer-code {
+    font-family: var(--error-page-font-display);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+/*
+| Main: message column and drawing sheet.
+*/
+.error-page-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    padding-block: clamp(2.5rem, 7vh, 5.5rem);
+}
+
+.error-page-content > * {
+    animation: error-page-rise 0.9s var(--error-page-ease) both;
+}
+
+.error-page-content > :nth-child(2) { animation-delay: 0.08s; }
+.error-page-content > :nth-child(3) { animation-delay: 0.16s; }
+.error-page-content > :nth-child(4) { animation-delay: 0.24s; }
+.error-page-content > :nth-child(5) { animation-delay: 0.32s; }
+.error-page-content > :nth-child(6) { animation-delay: 0.4s; }
+
+.error-page-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: var(--error-page-font-display);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--error-page-accent);
+}
+
+.error-page-eyebrow::before {
+    content: "";
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 1px;
+    background-color: currentColor;
+}
+
+.error-page-eyebrow-divider {
+    color: var(--error-page-steel);
+}
+
+.error-page-title {
+    margin-top: 1.4rem;
+    max-width: 15ch;
+    font-family: var(--error-page-font-display);
+    font-size: clamp(2.3rem, 5vw, 4.25rem);
+    font-weight: 600;
+    line-height: 1.03;
+    letter-spacing: -0.028em;
+    color: var(--error-page-paper);
+    text-wrap: balance;
+}
+
+.error-page-title em {
+    font-family: var(--error-page-font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--error-page-accent);
+}
+
+.error-page-message {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.7;
+    color: var(--error-page-stone);
+    text-wrap: pretty;
+}
+
+.error-page-note {
+    margin-top: 1.1rem;
+    max-width: 34rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--error-page-accent);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--error-page-concrete);
+}
+
+.error-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.4rem;
+}
+
+.error-page-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    margin: 0;
+    padding: 0 1.4rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: none;
+    font-family: var(--error-page-font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.25s var(--error-page-ease),
+        border-color 0.25s var(--error-page-ease),
+        color 0.25s var(--error-page-ease),
+        transform 0.25s var(--error-page-ease);
+}
+
+.error-page-button[hidden] {
+    display: none;
+}
+
+.error-page-button svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s var(--error-page-ease);
+}
+
+.error-page-button--primary {
+    background-color: var(--error-page-accent);
+    border-color: var(--error-page-accent);
+    color: var(--error-page-ink);
+}
+
+.error-page-button--primary:hover {
+    background-color: var(--error-page-paper);
+    border-color: var(--error-page-paper);
+}
+
+.error-page-button--ghost {
+    border-color: rgb(233 229 222 / 0.22);
+    color: var(--error-page-paper);
+}
+
+.error-page-button--ghost:hover {
+    border-color: var(--error-page-accent);
+    color: var(--error-page-accent);
+}
+
+.error-page-button:active {
+    transform: translateY(1px);
+}
+
+.error-page-button[data-error-page-back]:hover svg {
+    transform: translateX(-3px);
+}
+
+.error-page-button[data-error-page-reload]:hover svg {
+    transform: rotate(-90deg);
+}
+
+.error-page-brand:focus-visible,
+.error-page-button:focus-visible {
+    outline: 2px solid var(--error-page-accent);
+    outline-offset: 3px;
+}
+
+.error-page-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.75rem;
+    margin-top: 2.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--error-page-rule);
+}
+
+.error-page-meta dt {
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--error-page-concrete);
+}
+
+.error-page-meta dd {
+    margin-top: 0.4rem;
+    font-family: var(--error-page-font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--error-page-paper);
+}
+
+/*
+| The drawing sheet that frames each illustration.
+*/
+.error-page-figure {
+    position: relative;
+    animation: error-page-sheet-in 1.1s var(--error-page-ease) 0.15s both;
+}
+
+.error-page-sheet {
+    position: relative;
+    padding: clamp(0.9rem, 2.2vw, 1.6rem);
+    border: 1px solid rgb(233 229 222 / 0.14);
+    background:
+        linear-gradient(to right, rgb(233 229 222 / 0.035) 1px, transparent 1px) 0 0 / 20px 20px,
+        linear-gradient(to bottom, rgb(233 229 222 / 0.035) 1px, transparent 1px) 0 0 / 20px 20px,
+        linear-gradient(160deg, rgb(34 37 42 / 0.75), rgb(16 18 20 / 0.92));
+    box-shadow:
+        0 1px 0 0 rgb(233 229 222 / 0.05) inset,
+        0 50px 90px -45px rgb(0 0 0 / 0.85);
+}
+
+.error-page-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--error-page-accent);
+    border-style: solid;
+    border-width: 0;
+}
+
+.error-page-corner--tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+.error-page-corner--tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+.error-page-corner--bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+.error-page-corner--br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.error-page-illustration svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.error-page-titleblock {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(0.75rem, 2vw, 1.25rem);
+    border: 1px solid rgb(233 229 222 / 0.14);
+}
+
+.error-page-titleblock-cell {
+    min-width: 0;
+    padding: 0.55rem 0.75rem;
+    border-left: 1px solid rgb(233 229 222 / 0.14);
+    font-family: var(--error-page-font-display);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--error-page-paper);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.error-page-titleblock-cell:first-child {
+    border-left: 0;
+}
+
+.error-page-titleblock-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--error-page-font-sans);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--error-page-concrete);
+}
+
+.error-page-titleblock-cell--accent {
+    color: var(--error-page-accent);
+}
+
+/*
+| Illustration vocabulary (inline SVG). Presentation lives here rather than
+| in style attributes, which the site's Content-Security-Policy blocks.
+*/
+.error-page-ill-line,
+.error-page-ill-thin,
+.error-page-ill-guide,
+.error-page-ill-accent,
+.error-page-ill-accent-dash,
+.error-page-ill-wall,
+.error-page-ill-teeth,
+.error-page-ill-teeth-sm {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.error-page-ill-line { stroke: var(--error-page-line); stroke-width: 2; }
+.error-page-ill-thin { stroke: var(--error-page-line-thin); stroke-width: 1.25; }
+.error-page-ill-guide { stroke: var(--error-page-line-guide); stroke-width: 1; stroke-dasharray: 4 6; }
+.error-page-ill-accent { stroke: var(--error-page-accent); stroke-width: 2; }
+.error-page-ill-accent-dash { stroke: var(--error-page-accent); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.error-page-ill-wall { stroke: var(--error-page-line); stroke-width: 4.5; stroke-linecap: square; }
+.error-page-ill-teeth { stroke: var(--error-page-accent); stroke-width: 7; stroke-linecap: butt; }
+.error-page-ill-teeth-sm { stroke: var(--error-page-line-thin); stroke-width: 5; stroke-linecap: butt; }
+
+.error-page-ill-panel {
+    fill: var(--error-page-panel);
+    stroke: var(--error-page-line);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.error-page-ill-panel-light {
+    fill: var(--error-page-panel-light);
+    stroke: var(--error-page-line-thin);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+}
+
+.error-page-ill-panel-accent {
+    fill: var(--error-page-accent-soft);
+    stroke: var(--error-page-accent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.error-page-ill-fill-accent { fill: var(--error-page-accent); }
+.error-page-ill-fill-soft { fill: var(--error-page-accent-soft); }
+.error-page-ill-fill-paper { fill: var(--error-page-paper); }
+.error-page-ill-fill-ink { fill: var(--error-page-ink); }
+.error-page-ill-fill-dim { fill: rgb(233 229 222 / 0.16); }
+
+.error-page-ill-text {
+    fill: var(--error-page-accent);
+    font-family: var(--error-page-font-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.error-page-ill-text--ink { fill: var(--error-page-ink); }
+.error-page-ill-text--paper { fill: var(--error-page-paper); }
+
+.error-page-ill-label {
+    fill: rgb(233 229 222 / 0.5);
+    font-family: var(--error-page-font-display);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+}
+
+/*
+| Illustration motion. All of it stops under prefers-reduced-motion.
+*/
+.error-page-anim-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: error-page-draw 1.8s var(--error-page-ease) 0.35s forwards;
+}
+
+.error-page-anim-swing {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: error-page-swing 4.8s var(--error-page-ease-swing) infinite;
+}
+
+.error-page-anim-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: error-page-sway 3.6s var(--error-page-ease-swing) infinite;
+}
+
+.error-page-anim-blink {
+    animation: error-page-blink 1.6s ease-in-out infinite;
+}
+
+.error-page-anim-blink-slow {
+    animation: error-page-blink 3.2s ease-in-out infinite;
+}
+
+.error-page-anim-flicker {
+    animation: error-page-flicker 2.4s steps(1, end) infinite;
+}
+
+.error-page-anim-spin {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: error-page-spin 9s linear infinite;
+}
+
+.error-page-anim-spin-reverse {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: error-page-spin 6s linear infinite reverse;
+}
+
+.error-page-anim-hand {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: error-page-spin 6s linear infinite;
+}
+
+.error-page-anim-hand-slow {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: error-page-spin 60s linear infinite;
+}
+
+.error-page-anim-needle {
+    transform-box: fill-box;
+    transform-origin: 0 100%;
+    animation: error-page-needle 2.8s var(--error-page-ease-swing) infinite;
+}
+
+.error-page-anim-float {
+    animation: error-page-float 3.4s var(--error-page-ease-swing) infinite;
+}
+
+.error-page-anim-float-late {
+    animation: error-page-float 3.4s var(--error-page-ease-swing) 0.9s infinite;
+}
+
+.error-page-anim-float-later {
+    animation: error-page-float 3.4s var(--error-page-ease-swing) 1.8s infinite;
+}
+
+.error-page-anim-march {
+    animation: error-page-march 1.2s linear infinite;
+}
+
+.error-page-anim-lower {
+    animation: error-page-lower 5.5s var(--error-page-ease) infinite;
+}
+
+.error-page-anim-progress {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: error-page-progress 4.5s var(--error-page-ease-swing) infinite;
+}
+
+.error-page-anim-drain {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: error-page-drain 6s linear infinite;
+}
+
+.error-page-anim-fill {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: error-page-fill 6s linear infinite;
+}
+
+.error-page-anim-stamp {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    transform: rotate(-14deg);
+    animation: error-page-stamp 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) 0.9s both;
+}
+
+.error-page-anim-fall {
+    animation: error-page-fall 4s var(--error-page-ease-swing) infinite;
+}
+
+@keyframes error-page-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes error-page-sheet-in {
+    from { opacity: 0; transform: translateY(18px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes error-page-breathe {
+    0%, 100% { opacity: 0.75; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes error-page-pulse {
+    0% { box-shadow: 0 0 0 0 var(--error-page-accent-glow); }
+    70% { box-shadow: 0 0 0 0.55rem rgb(0 0 0 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(0 0 0 / 0); }
+}
+
+@keyframes error-page-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes error-page-swing {
+    0%, 100% { transform: rotate(-3.5deg); }
+    50% { transform: rotate(3.5deg); }
+}
+
+@keyframes error-page-sway {
+    0%, 100% { transform: rotate(-1.8deg); }
+    50% { transform: rotate(1.8deg); }
+}
+
+@keyframes error-page-needle {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(12deg); }
+}
+
+@keyframes error-page-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.18; }
+}
+
+@keyframes error-page-flicker {
+    0%, 18%, 22%, 60%, 64%, 100% { opacity: 1; }
+    20%, 62% { opacity: 0.1; }
+    40% { opacity: 0.5; }
+}
+
+@keyframes error-page-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes error-page-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes error-page-march {
+    to { stroke-dashoffset: -24; }
+}
+
+@keyframes error-page-lower {
+    0% { opacity: 0; transform: translateY(-70px); }
+    12% { opacity: 1; }
+    55%, 88% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(0); }
+}
+
+@keyframes error-page-progress {
+    0%, 100% { transform: scaleX(0.2); }
+    50% { transform: scaleX(0.92); }
+}
+
+@keyframes error-page-drain {
+    0% { transform: scaleY(1); }
+    100% { transform: scaleY(0.12); }
+}
+
+@keyframes error-page-fill {
+    0% { transform: scaleY(0.15); }
+    100% { transform: scaleY(1); }
+}
+
+@keyframes error-page-stamp {
+    0% { opacity: 0; transform: rotate(-14deg) scale(1.7); }
+    100% { opacity: 1; transform: rotate(-14deg) scale(1); }
+}
+
+@keyframes error-page-fall {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+}
+
+/*
+| Responsive layout.
+*/
+@media (max-width: 960px) {
+    .error-page-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+        padding-block: 2rem 3rem;
+    }
+
+    .error-page-figure {
+        order: -1;
+        width: 100%;
+        max-width: 34rem;
+    }
+
+    .error-page-title {
+        max-width: 18ch;
+    }
+}
+
+@media (max-width: 640px) {
+    .error-page-header {
+        padding-block: 1.1rem;
+    }
+
+    .error-page-brand-descriptor {
+        display: none;
+    }
+
+    .error-page-brand-mark {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .error-page-status {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.62rem;
+        letter-spacing: 0.16em;
+    }
+
+    .error-page-main {
+        gap: 2rem;
+        padding-block: 1.5rem 2.5rem;
+    }
+
+    .error-page-eyebrow {
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+    }
+
+    .error-page-eyebrow::before {
+        width: 1.5rem;
+    }
+
+    .error-page-actions {
+        flex-direction: column;
+    }
+
+    .error-page-button {
+        width: 100%;
+    }
+
+    .error-page-meta {
+        gap: 1rem 2rem;
+        margin-top: 2rem;
+    }
+
+    .error-page-titleblock {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .error-page-titleblock-cell:nth-child(3) {
+        border-left: 0;
+    }
+
+    .error-page-titleblock-cell:nth-child(n + 3) {
+        border-top: 1px solid rgb(233 229 222 / 0.14);
+    }
+
+    .error-page-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .error-page *,
+    .error-page *::before,
+    .error-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .error-page-anim-draw {
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+    }
+}
+
+@media print {
+    .error-page-backdrop,
+    .error-page-actions {
+        display: none;
+    }
+}

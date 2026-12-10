@@ -11,7 +11,7 @@
         <meta name="robots" content="noindex, nofollow">
         <meta name="theme-color" content="{{ config('site.theme_color') }}">
 
-        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <x-site.favicon />
         @fonts
         @vite(['resources/css/app.css', 'resources/js/portal.js'])
     </head>

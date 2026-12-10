@@ -5,18 +5,22 @@ namespace App\Services\SuperAdmin;
 use App\Models\User;
 use App\Services\SystemSettings;
 use GdImage;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 /**
- * The company logo shown in the Super Admin panel and on exported reports.
+ * The company logo: shown on the public website, the sign-in pages, every
+ * panel and the browser tab, and embedded in exported reports.
  *
  * An upload is never stored as sent: it is decoded and re-drawn with GD
  * (at most MAX_SIZE pixels on its longest side), which drops metadata and
  * anything that is not image data. A PNG copy keeps transparency for the
- * panel; a JPEG copy on white is embedded in PDF reports. Both live on the
- * private `local` disk and are served only to signed-in Super Admins.
+ * pages; a JPEG copy on white is embedded in PDF reports. Both live on the
+ * private `local` disk. Only the re-drawn PNG is ever served, publicly, by
+ * App\Http\Controllers\BrandingLogoController, since a website logo is
+ * public by nature; the upload itself never leaves the server.
  */
 class CompanyLogo
 {
@@ -30,7 +34,16 @@ class CompanyLogo
 
     public function exists(): bool
     {
-        return $this->settings->get('company.logo') !== null && Storage::disk('local')->exists(self::PNG);
+        try {
+            $version = $this->settings->get('company.logo');
+        } catch (QueryException) {
+            // Every page shows the logo, the public website included; if the
+            // settings cannot be read, it falls back to the built-in mark
+            // instead of failing the page.
+            return false;
+        }
+
+        return $version !== null && Storage::disk('local')->exists(self::PNG);
     }
 
     /**
@@ -39,6 +52,17 @@ class CompanyLogo
     public function version(): ?string
     {
         return $this->exists() ? (string) $this->settings->get('company.logo') : null;
+    }
+
+    /**
+     * The public address of the logo, with its version so a new upload is
+     * fetched straight away; null while no logo is uploaded.
+     */
+    public function publicUrl(): ?string
+    {
+        $version = $this->version();
+
+        return $version === null ? null : route('branding.logo', ['v' => $version]);
     }
 
     public function pngPath(): ?string
